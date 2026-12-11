@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>戰國魂攻城團｜wiki 自動發文管線與品牌閘門 v3.5（週更任務已建立・名城巡禮 48 城入隊・FB 半自動同步）</title>
+<style>
+:root{
+  --ink:#1C1A17; --ink2:#2E2A24; --verm:#B32B23; --verm-d:#8C211B;
+  --gold:#C8A24A; --gold-l:#E3CD94; --washi:#F4EFE3; --paper:#FBF8F1;
+  --muted:#6B6459; --line:#DCD3C2; --line2:#EAE3D5; --green:#4A6B52;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU","Source Han Serif TC",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Source Han Sans TC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--washi);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:var(--verm-d);text-decoration:none;border-bottom:1px solid rgba(179,43,35,.3)}
+a:hover{border-bottom-color:var(--verm)}
+.cover{background:var(--ink);color:var(--washi);position:relative;overflow:hidden;padding:0}
+.cover::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 88% 12%,rgba(200,162,74,.16),transparent 42%),radial-gradient(circle at 8% 92%,rgba(179,43,35,.20),transparent 46%);pointer-events:none}
+.cover-inner{position:relative;max-width:1180px;margin:0 auto;padding:64px 48px 56px}
+.crest{width:96px;height:96px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin-bottom:38px;position:relative}
+.crest::after{content:"";position:absolute;inset:7px;border:1px solid rgba(200,162,74,.45);border-radius:50%}
+.crest svg{width:52px;height:52px;stroke:var(--gold);fill:none;stroke-width:1.2}
+.kicker{font-size:12px;letter-spacing:.32em;color:var(--gold-l);text-transform:uppercase;margin:0 0 20px}
+h1.title{font-family:var(--serif);font-size:clamp(34px,5vw,58px);line-height:1.28;margin:0 0 18px;font-weight:700;letter-spacing:.03em}
+h1.title small{display:block;font-size:.46em;color:var(--gold-l);letter-spacing:.14em;margin-top:16px;font-weight:400}
+.lede{font-family:var(--serif);font-size:clamp(16px,2vw,20px);color:#D9D1C0;max-width:800px;margin:0 0 34px;line-height:1.9}
+.cover-meta{display:flex;flex-wrap:wrap;gap:10px 32px;border-top:1px solid rgba(244,239,227,.2);padding-top:22px;font-size:12.5px;letter-spacing:.08em;color:#A9A092}
+.cover-meta b{color:var(--gold-l);font-weight:500}
+.wrap{max-width:1180px;margin:0 auto;padding:0 48px;display:grid;grid-template-columns:212px minmax(0,1fr);gap:56px}
+.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:40px 0 60px;font-size:12.5px}
+.toc h4{font-size:11px;letter-spacing:.24em;color:var(--muted);margin:0 0 16px;font-weight:600}
+.toc a{display:block;padding:6px 0 6px 12px;border-left:2px solid var(--line);color:var(--muted);border-bottom:none;line-height:1.5}
+.toc a:hover{color:var(--verm);border-left-color:var(--verm);background:linear-gradient(90deg,rgba(179,43,35,.06),transparent)}
+.toc .num{color:var(--gold);margin-right:8px;font-family:var(--serif)}
+main{padding:44px 0 100px;min-width:0}
+section{scroll-margin-top:24px;margin-bottom:76px}
+.sec-head{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:28px}
+.sec-num{font-family:var(--serif);font-size:13px;color:var(--verm);letter-spacing:.2em;white-space:nowrap}
+h2{font-family:var(--serif);font-size:clamp(23px,3vw,30px);margin:0;font-weight:700;letter-spacing:.04em;line-height:1.4}
+.sec-sub{font-size:12.5px;color:var(--muted);margin-left:auto;text-align:right;white-space:nowrap}
+h3{font-family:var(--serif);font-size:19px;margin:38px 0 14px;font-weight:700;letter-spacing:.03em;display:flex;align-items:center;gap:10px}
+h3::before{content:"";width:5px;height:19px;background:var(--verm);display:block;flex:none}
+h4{font-size:15px;margin:26px 0 10px;font-weight:700;color:var(--ink2)}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin:5px 0}
+strong{font-weight:700}
+em{font-style:normal;background:linear-gradient(transparent 62%,rgba(200,162,74,.42) 62%);font-weight:600}
+code{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.88em;background:#EDE6D8;color:var(--verm-d);padding:2px 6px;border-radius:3px}
+.callout{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--gold);padding:20px 24px;margin:22px 0;border-radius:2px}
+.callout.primary{border-left-color:var(--verm);background:#FCF4F1}
+.callout.warn{border-left-color:#B7791F;background:#FBF5E7}
+.callout .lbl{font-size:11px;letter-spacing:.2em;color:var(--verm);font-weight:700;display:block;margin-bottom:8px}
+.callout p:last-child{margin-bottom:0}
+.card-grid{display:grid;gap:16px;margin:22px 0}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);padding:20px 20px 18px;border-radius:2px}
+.card .tag{font-size:10.5px;letter-spacing:.16em;color:var(--verm);font-weight:700;display:block;margin-bottom:10px}
+.card h4{margin:0 0 8px;font-family:var(--serif);font-size:17px}
+.card p{font-size:13.5px;color:var(--ink2);margin:0;line-height:1.75}
+.tw{overflow-x:auto;margin:20px 0;border:1px solid var(--line);background:var(--paper)}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+th{background:var(--ink);color:var(--washi);text-align:left;padding:11px 13px;font-weight:600;font-size:12px;letter-spacing:.06em;vertical-align:bottom}
+td{padding:11px 13px;border-bottom:1px solid var(--line2);vertical-align:top;line-height:1.65}
+tbody tr:nth-child(even){background:#F7F2E8}
+tbody tr:last-child td{border-bottom:none}
+td b{color:var(--verm-d)}
+.pill{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:20px;letter-spacing:.05em;font-weight:600;white-space:nowrap}
+.pill.r{background:#F6E0DC;color:var(--verm-d)}
+.pill.g{background:#DDE8DE;color:var(--green)}
+.pill.y{background:#F3E6C4;color:#7A5B14}
+.pill.k{background:#E4DED2;color:var(--muted)}
+.chk{list-style:none;padding:0;margin:16px 0}
+.chk li{position:relative;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line2);font-size:13.5px}
+.chk li::before{content:"";position:absolute;left:2px;top:12px;width:14px;height:14px;border:1.5px solid var(--gold);border-radius:2px}
+.chk li:last-child{border-bottom:none}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:22px 0}
+.flow .node{flex:1 1 150px;min-width:140px;background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--verm);padding:14px 14px 12px}
+.flow .node:nth-child(even){border-top-color:var(--gold)}
+.flow .node.hot{border-top-color:var(--green);background:#F0F5F0}
+.flow .node .n{font-size:10px;letter-spacing:.18em;color:var(--muted)}
+.flow .node b{display:block;font-family:var(--serif);font-size:15px;margin:5px 0 6px}
+.flow .node span{font-size:12px;color:var(--ink2);line-height:1.6;display:block}
+.prompt{background:#211F1B;color:#E8E1D2;border-radius:3px;padding:18px 20px;margin:14px 0;font-size:12.8px;line-height:1.8}
+.prompt .pl{display:block;font-size:10.5px;letter-spacing:.2em;color:var(--gold-l);margin-bottom:9px;font-weight:700}
+.prompt pre{margin:0;white-space:pre-wrap;font-family:var(--sans);font-size:12.8px}
+.prompt .copy-hint{font-size:11px;color:#8C8577;margin-top:10px;display:block}
+.prompt code{background:rgba(200,162,74,.16);color:var(--gold-l)}
+.term{background:#1B1A17;color:#DCD5C6;border-radius:3px;padding:16px 18px;margin:14px 0;font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:12px;line-height:1.75;white-space:pre-wrap;overflow-x:auto}
+.term .ok{color:#9FC7A4} .term .bad{color:#E69086} .term .dim{color:#8C8577}
+.src{font-size:12px;color:var(--muted);line-height:1.75}
+.src li{margin:6px 0}
+footer{background:var(--ink);color:#9C9587;padding:34px 48px;font-size:12px;text-align:center;letter-spacing:.06em}
+footer b{color:var(--gold-l)}
+@media(max-width:900px){
+  .wrap{grid-template-columns:1fr;gap:0;padding:0 22px}
+  .toc{position:static;max-height:none;padding:24px 0;border-bottom:1px solid var(--line);margin-bottom:8px;display:none}
+  main{padding:30px 0 70px}
+  .cover-inner{padding:44px 22px 40px}
+  .g2,.g3{grid-template-columns:1fr}
+  .sec-sub{display:none}
+}
+@media print{
+  body{background:#fff;font-size:11px}
+  .cover{background:#1C1A17 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .toc{display:none}
+  .wrap{display:block;padding:0 12px;max-width:none}
+  section{page-break-inside:avoid;margin-bottom:36px}
+  .card,.callout,.tw,.prompt,.term{page-break-inside:avoid}
+  th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-crest" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="20"/><path d="M32 8v48M8 32h48M15 15l34 34M49 15L15 49"/><circle cx="32" cy="32" r="6"/></symbol>
+</svg>
+
+<header class="cover">
+  <div class="cover-inner">
+    <div class="crest"><svg viewBox="0 0 64 64"><use href="#i-crest"/></svg></div>
+    <p class="kicker">Brand Guardian · Phase 3 / SOP Step 13 · API Edition</p>
+    <h1 class="title">wiki 自動發文管線<br>與品牌閘門
+      <small>v3.5　週更定時任務已建立（週一／週四 09:00）・試跑 W1 選題 201、閘門攔截驗證有效・名城巡禮 48 城入隊・FB 半自動同步</small>
+    </h1>
+    <p class="lede">後台第 5 類已建好且 <strong>英文 key 定案為 <code>fieldtrip</code></strong>（非暫名 <code>field-notes</code>），本地管線已同步改名。第六次實測：L3 樣本以 <code>fieldtrip</code> 試發回 <strong>201</strong>（id=4）。<strong>第七次實測：你後台目視回報內容顯示 <code>[object Object]</code></strong>——真因是 API 的 <code>body</code> 要的是 <strong>JSON 字串</strong>而非 JSON 物件；以 <code>--upsert --body-stringify</code> 重發同 slug 草稿回 <strong>200</strong>、<code>updated:true</code>。<strong>第八次實測：後台編輯器欄位「內文（Markdown）」曝光真格式</strong>——<code>body</code> 定案為 <strong>Markdown 字串</strong>（<code>blocks-v1</code> 退役為相容路徑）；新增 <code>upload-image</code>（<code>POST /api/wiki/images</code>、僅 WebP）上傳三張品牌封面，三篇草稿以 <code>--upsert</code>＋Markdown＋新封面全數修復（<code>updated:true</code>、id 不變）。<strong>三篇正式上線、公開頁全 200</strong>；週更任務 id=16097307 運行中，試跑全綠（詳<a href="#s13">第拾叁章</a>）。</p>
+    <div class="cover-meta">
+      <span><b>母品牌</b>　戰國魂攻城團</span>
+      <span><b>端點</b>　POST／GET /api/wiki/articles</span>
+      <span><b>技術棧</b>　Next.js＋Vercel＋REST API</span>
+      <span><b>版本</b>　v3.5　2026-11-21</span>
+      <span><b>定位</b>　v2.0 策略書第十三步／Phase 3 擴充</span>
+      <span><b>Token</b>　第拾章設定位置・第拾壹章八次實測</span>
+      <span><b>狀態</b>　3 篇已上線＋1 篇新草稿・週更任務運行中（id=16097307）</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<nav class="toc">
+  <h4>目錄</h4>
+  <a href="#s1"><span class="num">壹</span>翻案與直接回答</a>
+  <a href="#s2"><span class="num">貳</span>授權後複勘</a>
+  <a href="#s3"><span class="num">叁</span>API 規格的 8 個風險</a>
+  <a href="#s4"><span class="num">肆</span>改走 API 直發</a>
+  <a href="#s5"><span class="num">伍</span>七關管線（API 版）</a>
+  <a href="#s6"><span class="num">陸</span>MDX ↔ API 欄位對應</a>
+  <a href="#s7"><span class="num">柒</span>品牌閘門 G1–G10 與實測</a>
+  <a href="#s8"><span class="num">捌</span>API 沒做的事</a>
+  <a href="#s9"><span class="num">玖</span>上線前置（決策已確認）</a>
+  <a href="#s10"><span class="num">拾</span>WIKI_API_TOKEN 放哪裡</a>
+  <a href="#s11"><span class="num">拾壹</span>真實發文實測（八次）</a>
+  <a href="#s12"><span class="num">拾貳</span>三問區與 CTA 全站統一規格</a>
+  <a href="#s13"><span class="num">拾叁</span>正式上線與週更自動化</a>
+  <a href="#s14"><span class="num">拾肆</span>戰國名城巡禮（48 城矩陣）</a>
+</nav>
+
+<main>
+
+<section id="s1">
+  <div class="sec-head"><span class="sec-num">壹</span><h2>翻案與直接回答</h2><span class="sec-sub">CORRECTION</span></div>
+  <div class="callout warn">
+    <span class="lbl">先校正我上一版的判斷</span>
+    <p>v1.0 寫「站上沒有 CMS，也沒有可呼叫的發文 API」——<strong>這句錯了</strong>。我當時是從外部匿名打 <code>/api/</code>，沒帶 <code>Authorization: Bearer</code>，自然只看到 404。<strong>匿名探測看不見需要授權的端點</strong>，這是方法的邊界，不是你的站沒有 API。<strong>勘查所得的公開事實仍然有效</strong>，但「沒有 API」這個結論全部翻案，v2.0 策略書也一併改掉。</p>
+  </div>
+
+  <div class="callout primary">
+    <span class="lbl">所以答案是：可以，而且比上一版單純，但更要擋</span>
+    <p><strong>一、不用蓋內容層了。</strong>直接 <code>POST /api/wiki/articles</code> 就能發，後台你也有；Git-based MDX、Headless CMS 那一整段可以跳過。<br>
+    <strong>二、但 <code>status: published</code> 是「直接上線」。</strong>API 規格裡沒有待審、沒有預覽、沒有回滾狀態——只要 AI 自動跑並帶 published，就是貨真價實的無人值守全自動上線。上一版我用 Git commit 當防線，現在防線必須<strong>前移到 POST 之前</strong>。<br>
+    <strong>三、API 只負責「把文章放上去」。</strong>sitemap、llms.txt、Schema、hreflang、主動推送收錄，規格裡都沒有，還是要另外接，不然發了等於沒發。</p>
+  </div>
+
+  <div class="card-grid g3">
+    <div class="card"><span class="tag">能做</span><h4>AI 自動起草</h4><p>依長尾詞隊列產出 MDX，經閘門後轉成 API payload；強模型定調、便宜模型批量，Token 預算一樣壓在 100–200 元。</p></div>
+    <div class="card"><span class="tag">能做</span><h4>自動檢查與發文</h4><p>閘門跑完才組 payload；用戶端預設 <code>status: draft</code>、<code>upsert: false</code>、沒加 <code>--confirm</code> 一律乾跑，Token 只從環境變數讀。</p></div>
+    <div class="card"><span class="tag">不建議</span><h4>讓 AI 直接帶 published</h4><p>每篇仍留一位真人簽核（約 90 秒）。<code>reviewedBy</code> 沒填，閘門 G8 直接擋；即使填了，用戶端也要明確加 <code>--publish</code> 才會真的上線。</p></div>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="sec-head"><span class="sec-num">貳</span><h2>授權後複勘：哪些翻案、哪些沒變</h2><span class="sec-sub">2026-11-20</span></div>
+  <div class="tw"><table>
+    <thead><tr><th style="width:17%">項目</th><th style="width:26%">v1.0 匿名探測</th><th style="width:29%">你提供的實況</th><th style="width:28%">處置</th></tr></thead>
+    <tbody>
+      <tr><td><b>發文能力</b><br><span class="pill r">翻案</span></td><td>「沒有 CMS／沒有發文 API」</td><td><strong>有 REST API</strong>：POST 新增／更新、GET 列出（不含內文），Bearer Token 授權</td><td>技術路徑改為 API 直發；v2.0 策略書同步修正</td></tr>
+      <tr><td><b>後台</b><br><span class="pill r">翻案</span></td><td>推測沒有可操作的後台</td><td><strong>有後台，也可提供</strong></td><td>我先不進後台，用 API 就夠；避免帳密進對話</td></tr>
+      <tr><td><b>框架與部署</b></td><td colspan="2">Next.js App Router ＋ Vercel ISR 預渲染（<code>x-nextjs-stale-time: 300</code>、<code>generator: v0.app</code>）、wiki 子域對應 <code>/guide</code> 路由</td><td>不變。API 應是同一個 Next.js 專案的 route handler</td></tr>
+      <tr><td><b>文章專欄</b></td><td colspan="2"><code>/articles/</code> 有 CollectionPage，但 <code>ItemList</code> 為空；分類用 <code>?category=</code> query；沒有文章詳情頁</td><td><strong>沒變，仍然是空殼</strong>。這反而好：沒有舊文章要遷移，第一篇就能按模板走</td></tr>
+      <tr><td><b>sitemap</b></td><td colspan="2">全站僅 10 筆、共用主域一份 <code>sengokus.jp/sitemap.xml</code>、無任何文章詳情頁</td><td><strong>沒變</strong>。API 不會自動加，要另外接（第捌章）</td></tr>
+      <tr><td><b>違禁詞</b><br><span class="pill r">最急</span></td><td colspan="2">「最真實」藏在 <code>meta description</code>／<code>og:description</code>／JSON-LD，不只首頁文案</td><td><strong>沒變，而且更危險</strong>：<code>metaDescription</code> 正是 API 的必填欄位，AI 會直接沿用</td></tr>
+      <tr><td><b>GEO／Schema</b></td><td colspan="2"><code>llms.txt</code> 404、<code>hreflang</code> 0 處、<code>Organization.name</code> 仍是「攻城團」、母品牌未進 Schema</td><td><strong>沒變</strong>。API 欄位沒有這些，要靠後台模板補</td></tr>
+    </tbody>
+  </table></div>
+  <p style="font-size:13px;color:var(--muted)">換句話說：翻的是「怎麼把文章放上去」，沒翻的是「放上去之後品牌會不會走音、會不會被找到」。後面兩件事才是品牌守護者要顧的。</p>
+</section>
+
+<section id="s3">
+  <div class="sec-head"><span class="sec-num">叁</span><h2>API 規格帶來的 8 個品牌風險</h2><span class="sec-sub">RISK MAP</span></div>
+  <p>把規格逐條對上 v2.0 品牌憲法，有 8 個地方會讓自動化放大不一致。這張表是這版最核心的產出——<strong>每一條都已經寫進閘門或發文用戶端</strong>。</p>
+  <div class="tw"><table>
+    <thead><tr><th style="width:5%">#</th><th style="width:24%">規格</th><th style="width:36%">品牌風險</th><th style="width:35%">防護（已做）</th></tr></thead>
+    <tbody>
+      <tr><td><b>01</b><br><span class="pill r">最急</span></td><td><code>status: published</code> 直接發佈，沒有審核態</td><td>AI 一跑就上線，違禁詞、簡體、舊品牌名全部直接公告週知；也無法「先存草稿再看」</td><td><strong>G8 簽核</strong>＋用戶端預設強制 <code>draft</code>；要上線得同時過閘門、有簽核人、且明確加 <code>--publish</code></td></tr>
+      <tr><td><b>02</b><br><span class="pill r">最急</span></td><td>published 必填 <code>metaDescription</code>（200 字內）</td><td>實站違禁詞就藏在 meta；AI 起草會把它當語氣範本，等於每篇新文自帶「最真實」</td><td><strong>G1 掃描所有 frontmatter 字串值</strong>（含 metaDescription／metaTitle）＋<strong>G9</strong> 查 200 字上限</td></tr>
+      <tr><td><b>03</b><br><span class="pill g">已解決</span></td><td><code>category</code> 原僅 4 類</td><td>三層世界觀的 <strong>L3 實地探訪層沒有落點</strong></td><td><strong>決策 02 完成：後台第 5 類已上線，英文 key 定案 <code>fieldtrip</code></strong>（2026-11-21 實測 201）；API 並支援中文名稱自動轉換</td></tr>
+      <tr><td><b>04</b></td><td>沒有 <code>lang</code>／<code>hreflang</code>／<code>canonical</code>／Schema 欄位</td><td>新文章出生就缺 GEO 結構，母品牌進不了 <code>Organization.name</code>，AI 引用意願低</td><td>本地 frontmatter 保留這些欄位供稽核；<strong>請後台模板統一注入</strong> Article／FAQPage／BreadcrumbList 與 hreflang</td></tr>
+      <tr><td><b>05</b></td><td>沒有三問／CTA／同主題推薦欄位</td><td>API 發出去的頁可能「只講規則、沒說你是誰、也沒加入入口」——正是 SOP 的死胡同頁</td><td><code>wiki_publisher.py</code> <strong>自動把三問與統一 CTA 注入 body 尾端</strong>；G4 檢查欄位、G6 檢查「同主題推薦」區塊</td></tr>
+      <tr><td><b>06</b></td><td><code>upsert: true</code> 覆寫；slug 重複回 409</td><td>自動化重跑可能靜默覆蓋已上線文章；或 409 後盲目重試造成重複發文</td><td>預設 <code>false</code>；<code>--upsert</code> 要明確加；<strong>POST 失敗不重試</strong>，先跑 <code>list</code> 再決定；upsert＋published 給 WARN</td></tr>
+      <tr><td><b>07</b><br><span class="pill g">已解決</span></td><td><code>body</code>「與後台編輯器相同格式」</td><td>格式未明，轉錯會讓整篇排版壞掉，或注入的三問區變成純文字</td><td><strong>決策 01 已確認：JSON 結構</strong>。新增 <code>compile_body()</code> 把人讀 MDX 編譯成中性 JSON blocks；<code>--body-stringify</code> 可改送字串；<strong>G10 對編譯後內容再複掃一次</strong>。第一篇仍用 draft 目視驗證實際 schema</td></tr>
+      <tr><td><b>08</b></td><td><code>publishedAt</code> 可填未來時間（排程）</td><td>排程很方便，但「已排程」與「已上線」容易被混為一談，資料報表會算錯</td><td>G9 檢查 ISO 8601＋時區；排程文章在週報裡獨立標記，不計入當週收錄 KPI</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn">
+    <span class="lbl">另一個要守的：Token 本身就是品牌資產（並更正一處說法）</span>
+    <p>規格提到 401（Token 錯）、503（Token 未設定或太短）。我上一版寫「放在 WorkBuddy 設定／自動化環境的 Secrets」，<strong>查完官方文件後發現這句不夠精確</strong>：WorkBuddy 並沒有一個讓使用者任意新增自訂環境變數的通用設定頁，詳細位置與三種可行做法見<strong>第拾章</strong>。原則不變：<strong>不要貼在對話、不要寫進程式碼、不要進 Git</strong>；用戶端只從 <code>os.environ</code> 讀、不印出、不寫 log、不接受命令列參數，並新增 <code>env</code> 自檢子命令。後台帳密同理——用 API 就夠，我不進後台。</p>
+  </div>
+</section>
+
+<section id="s4">
+  <div class="sec-head"><span class="sec-num">肆</span><h2>改走 API 直發：三層防護</h2><span class="sec-sub">ARCHITECTURE</span></div>
+  <div class="tw"><table>
+    <thead><tr><th style="width:17%">路徑</th><th style="width:27%">v1.0 評估</th><th style="width:30%">有 API 之後</th><th style="width:26%">結論</th></tr></thead>
+    <tbody>
+      <tr><td><b>A・Git-based MDX</b></td><td>當時推薦：改 repo、加動態路由</td><td>不必了，等於繞遠路重做一個後台已有的功能</td><td><span class="pill k">放棄</span></td></tr>
+      <tr><td><b>B・Headless CMS</b></td><td>日後多人協作再升級</td><td>你已經有後台，再接 CMS 是重複投資</td><td><span class="pill k">放棄</span></td></tr>
+      <tr><td><b>C・API 直發</b></td><td>當時列為「安全負擔最高，不建議」</td><td><strong>變成現成端點</strong>：不用自建、不用開新寫入面、不用改站；只需在呼叫端加閘門</td><td><span class="pill g">採用</span></td></tr>
+    </tbody>
+  </table></div>
+  <p>當初不選 C，是因為「要自己開一個公網寫入端點」。現在端點是你們既有、已有 Bearer Token 授權的，那個顧慮消失了；剩下要做的只有<strong>在呼叫端把品牌憲法焊死</strong>。</p>
+
+  <div class="card-grid g3">
+    <div class="card"><span class="tag">LAYER 1 · 內容</span><h4>品牌閘門（G1–G9）</h4><p>違禁詞、繁簡、專名、三問、CTA、GEO、Emoji、簽核、<strong>API 欄位契約</strong>。任一組 BLOCK，連 payload 都不產生，更不會 POST。</p></div>
+    <div class="card"><span class="tag">LAYER 2 · 傳輸</span><h4>發文用戶端</h4><p>沒 <code>--confirm</code> 一律乾跑；沒 <code>--publish</code> 一律 <code>draft</code>；<code>upsert</code> 預設 false；POST 失敗不重試；Token 只在記憶體。</p></div>
+    <div class="card"><span class="tag">LAYER 3 · 人員</span><h4>真人簽核</h4><p><code>reviewedBy</code>／<code>reviewedAt</code> 必填，90 秒只簽名稱、數字來源、三問與 CTA。API 沒有審核態，這欄就是審核態。</p></div>
+  </div>
+  <div class="callout">
+    <span class="lbl">SOP 第十三步「方式三：AI 全自動」仍然不照抄</span>
+    <p>方法論建議全流程不用人管；但 API 的 published 是<strong>不可逆的直接上線</strong>，加上站上已有違禁詞、專名又多，全自動只會把不一致用更便宜更快的速度複製出去。所以自動化的部份一點沒少（起草、檢查、轉換、POST、收錄都能自動），只多一道 90 秒簽核。</p>
+  </div>
+</section>
+
+<section id="s5">
+  <div class="sec-head"><span class="sec-num">伍</span><h2>七關管線（API 版）</h2><span class="sec-sub">PIPELINE</span></div>
+  <div class="flow">
+    <div class="node"><span class="n">01 / TOPIC</span><b>選題</b><span>長尾詞隊列＋內容日曆，週 2–3 篇</span></div>
+    <div class="node"><span class="n">02 / DRAFT</span><b>AI 起草</b><span>MDX＋frontmatter，只餵真實來源</span></div>
+    <div class="node hot"><span class="n">03 / GATE</span><b>品牌閘門</b><span>G1–G9 全過，才准編譯 JSON</span></div>
+    <div class="node"><span class="n">04 / SIGN</span><b>人工簽核</b><span>填 reviewedBy／reviewedAt</span></div>
+    <div class="node"><span class="n">05 / POST</span><b>編譯＋發文</b><span>JSON blocks → G10 複掃 → list → POST</span></div>
+    <div class="node"><span class="n">06 / STRUCT</span><b>補 API 沒做的</b><span>sitemap、llms.txt、Schema、hreflang</span></div>
+    <div class="node"><span class="n">07 / PUSH</span><b>收錄與回流</b><span>主動推送、GA4／UTM、週報</span></div>
+  </div>
+
+  <div class="tw"><table>
+    <thead><tr><th style="width:6%">關</th><th style="width:22%">工具／指令</th><th style="width:43%">自動做的事</th><th style="width:29%">品牌守護點</th></tr></thead>
+    <tbody>
+      <tr><td><b>01</b></td><td>關鍵字矩陣＋內容日曆</td><td>取長尾詞（「斷糧兩旬會怎樣」「180 點怎麼分配」），配 L1／L2／L3 與所屬城郭。</td><td>一篇只攻一個意圖，不讓 AI 自己湊主題。</td></tr>
+      <tr><td><b>02</b></td><td>AI 起草 → <code>.mdx</code></td><td>依 <code>article-template.mdx</code> 產出；只餵 wiki 規則、旬戰報、實地路線，不編造兵力與城名。</td><td>文字包裝交 AI，事實由來源把關。</td></tr>
+      <tr><td><b>03</b><br><span class="pill r">核心</span></td><td><code>brand_gate.py</code> v1.2</td><td>掃描 frontmatter 全部字串值＋正文，跑 G1–G9（含 5 類 category 與 <code>bodyFormat: json</code> 值域）；BLOCK 回傳逐項原因給 AI 重寫。</td><td>品牌憲法在這裡第一次變成可執行的程式，且擋在 POST 之前。</td></tr>
+      <tr><td><b>04</b></td><td>簽核人</td><td>只看名稱、數字來源、三問與 CTA；填入 <code>reviewedBy</code>／<code>reviewedAt</code>。</td><td>沒簽核就 <code>published</code> 會被 G8 擋下。</td></tr>
+      <tr><td><b>05</b></td><td><code>wiki_publisher.py</code> v2.0</td><td><code>compile_body()</code> 把 MDX 正文編成 JSON blocks（含三問與 CTA）→ <strong>G10 複掃</strong> → <code>list</code> 查 slug → <code>publish --confirm</code> 才 POST；成功後寫內文快照。</td><td>預設 draft、upsert false、不重試、不快取 Token；401／409／503 給中文處置建議。</td></tr>
+      <tr><td><b>06</b></td><td>後台模板＋建置腳本</td><td>把新 URL 寫進統一 sitemap、重建 llms.txt、補 Article／FAQPage Schema 與 hreflang、帶出同主題推薦與 L2→L1 內鏈。</td><td>新頁出生就有 GEO 結構，不是死胡同頁。</td></tr>
+      <tr><td><b>07</b></td><td>推送 API＋GA4</td><td>百度資源平台主動推送、Google sitemap ping；GA4 跨網域追蹤、統一 UTM；週報彙總。</td><td>資料回流內容日曆，形成內容→廣告→落地頁→數據閉環。</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout primary">
+    <span class="lbl">第一篇的正確姿勢</span>
+    <p><code>list</code> 先看現況 → <code>check</code> 預覽 JSON payload → <code>publish --confirm</code> <strong>不加 --publish</strong>（存草稿）→ 到後台目視 <strong>JSON 結構是否正確渲染</strong>、三問區與 CTA → 確認無誤才 <code>--publish</code>。若後台其實要求字串，加 <code>--body-stringify</code>。<strong>不要一上來就讓 AI 帶 published。</strong></p>
+  </div>
+</section>
+
+<section id="s6">
+  <div class="sec-head"><span class="sec-num">陸</span><h2>MDX ↔ API 欄位對應</h2><span class="sec-sub">MAPPING</span></div>
+  <p><code>article-template.mdx</code> 的 frontmatter 分成兩區：<strong>送進 API 的 13 欄</strong>與<strong>只留本地治理的欄位</strong>。<code>wiki_publisher.py</code> 只組前者，後者供閘門、簽核與 GEO 追蹤使用，不會出現在請求裡。<strong>v2.1 起 <code>body</code> 不再是純文字，而是編譯後的 JSON 結構</strong>；<code>bodyFormat: json</code> 由 G5 值域把關。</p>
+  <div class="tw"><table>
+    <thead><tr><th style="width:24%">MDX frontmatter</th><th style="width:23%">API 欄位</th><th style="width:53%">規則與注意</th></tr></thead>
+    <tbody>
+      <tr><td><code>title</code></td><td><code>title</code></td><td>必填，80 字內。母品牌不見得擠得進標題，但至少要出現在 body。</td></tr>
+      <tr><td><code>slug</code></td><td><code>slug</code></td><td>必填，只允許小寫英文、數字、連字號；重複回 409，是天然的冪等鍵。</td></tr>
+      <tr><td><code>category</code></td><td><code>category</code></td><td>必填。共 5 類：history／mechanics／beginner／video／<code>fieldtrip</code>（L3 實地探訪）。<strong>後台亦接受中文名稱</strong>（歷史戰役／機制攻略／新手教學／影音專區／實地探訪，繁簡皆可，自動轉英文 key 再存）；不符的值回 400 並列出全部可用值。</td></tr>
+      <tr><td>frontmatter 之後的本文<br><span class="pill g">決策 01</span></td><td><code>body</code><br><b>JSON 結構</b></td><td>必填。<strong>MDX 正文是「人讀源檔＋Git 備份」，不是直接送出的內容</strong>。<code>compile_body()</code> 編譯成 <code>{format:"blocks-v1", blocks:[...]}</code>，尾端注入 <code>brand</code> block 承載三問、CTA 與兩個入口連結。<code>--body-stringify</code> 可改送 JSON 字串。若後台用 Tiptap／ProseMirror／Lexical，只改這一個函式即可。</td></tr>
+      <tr><td><code>status</code></td><td><code>status</code></td><td><code>published</code>／<code>draft</code>。本地多一個 <code>review</code>，送 API 時轉 <code>draft</code>；沒 <code>--publish</code> 一律 draft。</td></tr>
+      <tr><td><code>metaDescription</code><br><span class="pill r">高風險</span></td><td><code>metaDescription</code></td><td>published 必填、200 字內。<strong>違禁詞最常藏這裡</strong>，G1 與 G9 雙重檢查。</td></tr>
+      <tr><td><code>metaTitle</code>／<code>metaKeywords</code></td><td>同名</td><td>選填，同樣會被 G1 掃描。</td></tr>
+      <tr><td><code>tags</code></td><td><code>tags</code></td><td>最多 10 個、每個 20 字內；專名照 v2.0 對照表，不改寫。</td></tr>
+      <tr><td><code>coverImage</code>／<code>coverAlt</code></td><td>同名</td><td>網址須以 <code>https://</code> 或 <code>/</code> 開頭，且兩者必須同時填。</td></tr>
+      <tr><td><code>publishedAt</code></td><td><code>publishedAt</code></td><td>ISO 8601 帶時區；不填＝現在，填未來＝排程。</td></tr>
+      <tr><td><code>upsert</code></td><td><code>upsert</code></td><td>預設 false；<code>--upsert</code> 才覆寫，且 published 時給 WARN。</td></tr>
+      <tr><td colspan="3" style="background:#EDE6D8"><b>以下為本地治理欄位，不送 API：</b> <code>date</code> <code>layer</code> <code>keywordLayer</code> <code>targetKeyword</code> <code>canonical</code> <code>brand</code> <code>game</code> <code>schemaType</code> <code>whatWeDo</code> <code>whyTrust</code> <code>howToJoin</code> <code>cta</code> <code>related</code> <code>author</code> <code>reviewedBy</code> <code>reviewedAt</code> <code>utm</code> <code>lang</code> <code>hreflang</code> <code>bodyFormat</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn">
+    <span class="lbl">API 沒有但一定要有的，靠兩處補</span>
+    <p><strong>能被編進 body 的</strong>（三問、CTA、同主題推薦）：由 <code>compile_body()</code> 轉成 JSON blocks 處理。<strong>編不進 body 的</strong>（Schema、canonical、hreflang、lang、llms.txt、sitemap）：要請後台文章模板統一注入，或由建置腳本處理。這部份是第捌章，也是目前唯一還需要動到站的地方。</p>
+  </div>
+</section>
+
+<section id="s7">
+  <div class="sec-head"><span class="sec-num">柒</span><h2>品牌閘門 G1–G10 與實測</h2><span class="sec-sub">GATE</span></div>
+  <p><code>brand_gate.py</code> 已升到 <strong>v1.5</strong>：G9 放行第 5 類 <code>fieldtrip</code>（2026-11-21 依後台定案由暫名 <code>field-notes</code> 改名）、G5 新增 <code>bodyFormat: json</code> 值域；<code>wiki_publisher.py</code> v2.0 另加 <strong>G10 送出前複掃</strong>——把編譯後的 JSON body 序列化後再掃一次違禁詞／簡體／Emoji，避免「人讀 MDX 乾淨、編譯後卻夾帶」的漏網。只用 Python 標準庫。</p>
+  <div class="tw"><table>
+    <thead><tr><th style="width:13%">組</th><th style="width:45%">檢查什麼</th><th style="width:42%">對應第叁章風險</th></tr></thead>
+    <tbody>
+      <tr><td><b>G1 違禁詞</b></td><td>絕對化用語、虛假承諾、違規背書；<strong>連 metaDescription／metaTitle／metaKeywords 一起掃</strong></td><td>風險 02</td></tr>
+      <tr><td><b>G2 繁體</b></td><td>簡體專用字詞，排除繁體同形字避免誤報</td><td>品牌語境一致性</td></tr>
+      <tr><td><b>G3 專名</b></td><td>舊母品牌名、簡體名、brand／game 欄位、Schema 舊 <code>Organization.name</code></td><td>決策 A 名稱階層</td></tr>
+      <tr><td><b>G4 三問＋轉化</b></td><td>三問欄位非空且夠長；CTA 固定「立即進入戰國世界」</td><td>風險 05</td></tr>
+      <tr><td><b>G5 結構</b></td><td>33 個 frontmatter 必填欄位；layer／keywordLayer／<strong>category（5 類）</strong>／<strong>bodyFormat（json）</strong>值域</td><td>風險 03／決策 01・02</td></tr>
+      <tr><td><b>G6 GEO</b></td><td>結論／常見問題／同主題推薦三區塊、推薦 3–6 篇、首段含具體數字、Article Schema、lang、主圖 alt</td><td>風險 04、05</td></tr>
+      <tr><td><b>G7 圖示</b></td><td>全站不得有 Emoji，一律 SVG</td><td>SOP 鐵律 14.10</td></tr>
+      <tr><td><b>G8 簽核</b><br><span class="pill r">關鍵</span></td><td><code>reviewedBy</code>／<code>reviewedAt</code> 必填；published 未簽核直接擋</td><td>風險 01</td></tr>
+      <tr><td><b>G9 API 契約</b><br><span class="pill g">v1.2</span></td><td>title ≤80、slug 規則、<strong>5 類 category</strong>、body 非空、status 值域、metaDescription ≤200 且 published 必填、tags ≤10／每項 ≤20 字、coverImage 格式與 coverAlt 成對、publishedAt ISO 8601、upsert 布林；upsert＋published 與 published 直接上線各給一則 WARN；<code>fieldtrip</code> 另給「PR 部署確認」提醒</td><td>風險 01／02／06／08</td></tr>
+      <tr><td><b>G10 送出前複掃</b><br><span class="pill g">v2.0 新增</span></td><td>把真正送出的 JSON body 序列化，再跑一次 G1／G2／G7；BLOCK 就不產生 payload、不 POST</td><td>決策 01 的編譯層風險</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>實測結果（v2.1 已實際執行）</h3>
+  <div class="term"><span class="dim">$ python3 brand_gate.py article-template.mdx          # v1.2</span>
+<span class="ok">[ PASS]</span> G1 違禁詞  <span class="ok">[ PASS]</span> G2 繁體    <span class="ok">[ PASS]</span> G3 專名
+<span class="ok">[ PASS]</span> G4 三問    <span class="ok">[ PASS]</span> G4 轉化    <span class="ok">[ PASS]</span> G5 結構
+<span class="ok">[ PASS]</span> G6 GEO     <span class="ok">[ PASS]</span> G7 圖示    <span class="ok">[ PASS]</span> G8 簽核
+<span class="ok">[ PASS]</span> G9 API 契約
+判定：<span class="ok">PASS　可進入人工簽核</span>                                EXIT=0
+
+<span class="dim">$ python3 wiki_publisher.py check article-template.mdx    # v2.0，body 為 JSON</span>
+<span class="ok">[G10 送出前複掃] PASS</span>　編譯後 JSON body 無違禁詞／簡體／Emoji
+body: { "format": "blocks-v1", "blocks": 18 個 }
+  組成：heading×5／paragraph×4／quote×1／table×1／orderedList×1
+       ／qa×3／links×1／divider×1／<span class="ok">brand×1（三問＋CTA）</span>
+送出後狀態：draft｜upsert=False｜<span class="ok">body 型別=dict</span>　（乾跑，未發請求）
+
+<span class="dim">$ python3 wiki_publisher.py check article-template.mdx --body-stringify</span>
+送出後狀態：draft｜<span class="ok">body 型別=str</span>　# 後台若要求 JSON 字串時用
+
+<span class="dim">$ python3 wiki_publisher.py env                          # Token 自檢，不印值</span>
+狀態：已讀到（長度 40）　遮罩：zQ************************************Kb
+
+<span class="dim">$ 決策 02 驗證：category 改成 fieldtrip（2026-11-21）</span>
+<span class="ok">判定：PASS</span>　可進入人工簽核；G1–G10 全 PASS，無 WARN
+
+<span class="dim">$ 決策 03 驗證：POST 成功後寫內文快照（mock 回應，未發請求）</span>
+快照檔：logistics-two-ku-famine.20261120T124019Z.published.json
+含完整 body JSON：blocks-v1／18 blocks；含 apiResponse.url；<span class="ok">不含 Token</span>
+
+<span class="dim">$ 違規對照組（大寫 slug、428 字 meta、http:// 封面、超長 tag、
+   bodyFormat: markdown）</span>
+<span class="bad">BLOCK　20 項</span>：G1 抓到 metaDescription 15 次「最真」、
+G5 抓到 bodyFormat 非 json、G9 抓到 slug／字數／tag／封面
+→ 不產生 payload、不 POST
+
+<span class="dim">$ G10 單測：把違禁詞塞進「編譯後」的 JSON</span>
+<span class="bad">BLOCK 5 項</span>（最真實／最具規模／最＋形容詞／簡體字 国战）
+正常內容 <span class="ok">攔截 0 項</span>　→ 編譯層漏網也擋得住</div>
+  <p style="font-size:13px;color:var(--muted)">誤報防護也保留了：「第一個冬季」「唯一可行做法」等正常敘述不會被當成違禁詞——閘門要嚴，但不能吵到讓人想關掉它。另外 <code>--body-format</code>／<code>--body-stringify</code>／<code>--backup-dir</code> 放在子命令前後都可解析，已實測。</p>
+</section>
+
+<section id="s8">
+  <div class="sec-head"><span class="sec-num">捌</span><h2>API 沒做的事</h2><span class="sec-sub">AFTER POST</span></div>
+  <p>POST 成功只代表文章存進去了。要讓它被百度、Google 與 AI 找到，下面這串還是得做——規格裡沒提，所以特別列出來。</p>
+  <div class="tw"><table>
+    <thead><tr><th style="width:20%">動作</th><th style="width:44%">具體做法</th><th style="width:36%">現況缺口</th></tr></thead>
+    <tbody>
+      <tr><td><b>更新 sitemap</b></td><td>POST 成功後把 <code>{ id, slug, status, updated, url }</code> 的 <code>url</code> 寫進統一 <code>sengokus.jp/sitemap.xml</code>（含 lastmod）；草稿不寫入</td><td>目前僅 10 筆、無任何文章詳情頁</td></tr>
+      <tr><td><b>重建 llms.txt</b></td><td>自動產生 <code>llms.txt</code>／<code>llms-full.txt</code>，收錄品牌階層、三層世界觀、條目索引與 FAQ</td><td>實測兩者皆 404</td></tr>
+      <tr><td><b>Schema 與語言</b></td><td>後台文章模板統一注入 Article＋FAQPage＋BreadcrumbList＋<strong>Organization（name 改成母品牌全稱）</strong>、canonical、<code>hreflang="zh-Hant"</code></td><td>Organization.name 仍是「攻城團」；hreflang 0 處</td></tr>
+      <tr><td><b>內鏈與推薦</b></td><td>同標籤推薦 3–6 篇已在 body；<code>sengokus.jp</code> 旬戰報事件頁底部導回對應 wiki 文章，形成 L2 → L1 閉環</td><td>雙子域目前各自為政</td></tr>
+      <tr><td><b>主動推送收錄</b></td><td>百度資源平台推送 API＋Google sitemap ping；robots.txt 補 GPTBot、Bytespider、Claude、Perplexity 等 AI 爬蟲白名單宣告，並 Disallow 後台與 API 路徑</td><td>robots 目前只有 <code>Allow: /</code></td></tr>
+      <tr><td><b>追蹤與歸因</b></td><td>GA4 跨網域追蹤、統一 UTM、文章頁進站與加入事件、Search Console 網域資源</td><td>同一人可能被算成兩次</td></tr>
+      <tr><td><b>備份與監控</b><br><span class="pill g">決策 03 已定</span></td><td><strong>本地 <code>.mdx</code> 為唯一內文正本並進 Git</strong>（可回退）；POST 成功後用戶端自動寫 <code>backups/&lt;slug&gt;.&lt;UTC&gt;.published.json</code> 快照，含完整 body JSON 與 API 回應 url；另定期用 GET 匯出清單做異地備份（保留 30 天）</td><td>GET 只回清單不含內文的缺口已補；快照不含 Token，可放心進 Git</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn">
+    <span class="lbl">還是有一件事要你先手動做</span>
+    <p>把 wiki 首頁與 <code>meta description</code>／<code>og:description</code>／JSON-LD 裡的「<b>最真實</b>」「<b>最具規模</b>」換成可驗證事實（合規文案在 v2.0 規範包 2-3 節）。這批詞若不先清掉，AI 起草會持續讀到它，<code>metaDescription</code> 又正是 API 的必填欄位，閘門就得天天退稿。<strong>先清源頭，再開自動化。</strong></p>
+  </div>
+</section>
+
+<section id="s9">
+  <div class="sec-head"><span class="sec-num">玖</span><h2>上線前置（三項決策已確認）</h2><span class="sec-sub">CONFIRMED</span></div>
+
+  <h3>需要你提供的 5 樣東西</h3>
+  <div class="tw"><table>
+    <thead><tr><th style="width:6%">#</th><th style="width:28%">項目</th><th style="width:66%">說明</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b><code>WIKI_API_TOKEN</code></b></td><td><strong>放哪裡見第拾章</strong>——官方並沒有通用「設定 → 環境變數」頁，最穩的是設在<strong>執行這支腳本的環境</strong>（本機 <code>export</code>／<code>.env</code>／CI Secrets）。設好後跑 <code>python3 wiki_publisher.py env</code> 自檢即可，<strong>不用把值貼給我</strong>。</td></tr>
+      <tr><td>2</td><td><b>模型 API Key</b></td><td>起草用；強模型定模板、便宜模型批量，單站 Token 預算 100–200 元。</td></tr>
+      <tr><td>3</td><td><b>一位簽核人</b></td><td>姓名／帳號填進 <code>reviewedBy</code>，每週約 30 分鐘。這是管線唯一的真人關卡。</td></tr>
+      <tr><td>4</td><td><b>20–30 個長尾詞＋事實來源</b></td><td>從 wiki 規則、旬戰報、實地路線整理；可用 AI 協助彙整，但事實必須真實。</td></tr>
+      <tr><td>5</td><td><b>百度推送密鑰</b>（選填）</td><td>主力若只做 Google 與 AI 收錄可先略。</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout primary">
+    <span class="lbl">後台我先不進</span>
+    <p>你說可以給我後台，很感謝，但目前用 API 就足以完成發文與查重，不需要再讓一組後台帳密在對話裡流動。<strong>等需要改文章模板（補 Schema／hreflang）時，再請你給只讀或限定權限的存取方式</strong>，並一樣走環境變數，不貼明文。</p>
+  </div>
+
+  <h3>三項決策已於 2026-11-20 確認（不必再等我）</h3>
+  <div class="card-grid g3">
+    <div class="card"><span class="tag" style="color:var(--green)">決策 01 · 已定案</span><h4>body ＝ JSON 結構</h4><p><code>compile_body()</code> 把 MDX 編成 <code>blocks-v1</code> JSON；<code>bodyFormat: json</code> 寫入模板並由 G5 把關；G10 複掃編譯結果。<strong>2026-11-21 更正</strong>：後台編輯器欄位為「內文（Markdown）」，<code>blocks-v1</code> 的<strong>結構</strong>當初確認無誤、但<strong>格式</strong>不對——body 定案為 Markdown 字串（詳第八次實測），此路徑退役為相容保留。</p></div>
+    <div class="card"><span class="tag" style="color:var(--green)">決策 02 · 已完成</span><h4>增設第 5 類 fieldtrip</h4><p>後台分類已上線，<strong>英文 key 定案 <code>fieldtrip</code></strong>（顯示名稱「實地探訪」）。API 另接受中文名稱（繁簡）自動轉 key；不符值回 400 並列出全部可用值。<strong>2026-11-21 以 L3 樣本實測 201</strong>，閘門同步改名。</p></div>
+    <div class="card"><span class="tag" style="color:var(--green)">決策 03 · 已確認</span><h4>內文備份進 Git</h4><p>本地 <code>.mdx</code> 是唯一內文正本、進 Git 可回退；POST 成功自動寫 <code>backups/*.published.json</code> 快照（含完整 body JSON 與 url、不含 Token）。GET 只回清單的缺口補上了。</p></div>
+  </div>
+  <div class="callout primary"><span class="lbl">分類阻塞解除，三項決策全數完成</span><p>① Token 兩端 40 字元、<code>list</code> 200、第一篇 <strong>201</strong>（完成）；② 後台目視通過，<strong>決策 01 定案</strong>（完成）；③ 三問區與 CTA 全站統一規格、雙保險落地（完成）；④ 三問標準文案定案（完成）；⑤ <strong>決策 02 完成：第 5 類上線、key 定案 <code>fieldtrip</code>，L3 試發 201</strong>（完成）；⑥ 接下來才談第一篇 <code>--publish</code>（需 <code>reviewedBy</code>）與批量。</p></div>
+  <p>另外還有一個決策：<strong>要不要我直接幫你發第一篇？</strong>可以，但請照第伍章「第一篇的正確姿勢」——先 <code>list</code>、再 <code>check</code>、用 <code>draft</code> 發、你到後台看過排版與三問區，才 <code>--publish</code>。在你確認文章模板之前，我不會批量生產任何一篇。</p>
+
+  <h3>可複製提示詞（API 版）</h3>
+  <div class="prompt">
+    <span class="pl">13 · 配置 wiki 自動發文管線（API 直發＋品牌閘門）</span>
+<pre>幫我在 wiki.sengokus.jp 配置自動發文管線。已有 API，不要另蓋 CMS：
+  POST /api/wiki/articles（Bearer Token）、GET 同路徑列出文章。
+
+1. 用隨附的 wiki_publisher.py v2.2＋brand_gate.py v1.2（body 為 JSON 結構、
+   category 共 5 類含 fieldtrip、內文快照進 Git），
+   Token 從環境變數 WIKI_API_TOKEN 讀，不寫進程式碼或對話；先跑 env 自檢
+2. 流程：長尾詞隊列 → AI 起草 MDX（只餵 wiki 規則、旬戰報、實地路線等
+   真實來源，不得編造兵力與城名）→ G1-G9 品牌閘門 → 我簽核 →
+   list 查 slug → check 預覽 → publish --confirm（預設 draft）
+3. API 沒有的欄位這樣補：compile_body() 把三問／CTA／同主題推薦編成 JSON blocks；
+   Schema（Article／FAQPage／Organization 用母品牌全稱）、canonical、
+   hreflang="zh-Hant" 由後台文章模板統一注入
+4. POST 成功後自動把 url 寫進統一 sitemap、重建 llms.txt／llms-full.txt、
+   補 L2 戰報 → L1 文章內鏈、robots.txt 補 AI 爬蟲白名單
+5. 發布後主動推送百度收錄（密鑰：[你的推送密鑰]）與 Google sitemap ping；
+   GA4 設跨網域追蹤、UTM 共用一套
+6. 每週給我資料報告：進站、收錄、AI 引用、加入數、違規件數、閘門攔截率；
+   排程文章（publishedAt 未來）獨立標記，不計入當週收錄
+7. 安全：upsert 預設 false、POST 失敗不重試、published 必須有 reviewedBy
+   且明確加 --publish；送出前跑 G10 複掃；本地 .mdx 進 Git 當內文正本，
+   POST 成功寫 backups/ 快照，兩者都保留 30 天
+
+模型 API Key：[你的Key]
+先幫我跑 list 與 check，用 draft 發一篇給我確認，確認後才批量。</pre>
+    <span class="copy-hint">方括號處為你的帳號資訊。記得點擊「增強提示詞」並選網頁設計／SEO 優化專家。</span>
+  </div>
+
+  <h3>驗收清單（SOP 第十三步＋品牌守護者加項）</h3>
+  <ul class="chk">
+    <li>AI 能自動寫文章並經 API 自動發布（定義為起草＋POST 自動，上線需簽核）</li>
+    <li>發布後自動提交百度收錄；百度統計／GA4 能看到資料；網站有自動備份且知道怎麼恢復</li>
+    <li><code>WIKI_API_TOKEN</code> 設在執行環境（本機 env／.env／CI Secrets）；<code>wiki_publisher.py env</code> 自檢通過；未出現在對話、程式碼、log、Git 與快照</li>
+    <li>wiki 首頁與 meta／og／JSON-LD 的「最真實／最具規模」已換成可驗證事實；<code>Organization.name</code> 改為母品牌全稱</li>
+    <li>品牌閘門 G1–G10（含新增「G4 統一」）實際跑過：合格檔 PASS、違規檔 BLOCK 且不產生 payload、不 POST</li>
+    <li>body 為 <strong>Markdown 字串</strong>且含 brand block（三問＋CTA）（2026-11-21 定案，取代舊 <code>blocks-v1</code>）；封面圖經 <code>POST /api/wiki/images</code> 上傳並填入 <code>coverImage</code></li>
+    <li><code>fieldtrip</code> 第 5 類已上線（PR 部署後 2026-11-21 實測 201），L3 實地探訪文章可發布</li>
+    <li>本地 <code>.mdx</code> 與 <code>backups/*.published.json</code> 皆進 Git，快照不含 Token</li>
+    <li>第一篇以 <code>draft</code> 發出，後台目視排版、三問區與 CTA 無誤（2026-11-20 已通過）後才 <code>--publish</code></li>
+    <li>任抽 3 篇文章頁，皆能獨立回答三問、有統一 CTA、無 Emoji、無死胡同；三問文案由 <code>BRAND_TRUST_SPEC</code> 單一來源注入</li>
+    <li>新文章自動進 sitemap 與 llms.txt，收錄時效 &lt; 24 小時；違規件數 0</li>
+    <li>409／401／503 處置有紀錄；POST 失敗不重試；每篇皆有 reviewedBy／reviewedAt</li>
+    <li><strong>首次實測（2026-11-20）</strong>：<code>env</code>／<code>list</code>／<code>check</code>／<code>publish --confirm</code> 四動作皆實際跑過；503 原文與處置見第拾壹章；確認無半寫入、Token 零洩漏</li>
+    <li><strong>第二次實測（2026-11-20）</strong>：Token 改 20 字元後 <code>env</code> 無偏短警告、<code>list</code> 仍 503；A／B／C 三種 Bearer 回應完全一致，確認阻塞在 Vercel 部署端而非客戶端</li>
+    <li><strong>第三次實測（2026-11-20）</strong>：Token 改 40 字元後 <code>list</code> 回 200、<code>check</code> G1–G10 PASS、<code>publish --confirm</code> 回 <strong>201</strong>；寫入內文快照並回查 <code>list</code> 共 1 篇；<strong>確認 503 真因是 Token &lt; 32 被判為未設定</strong></li>
+    <li><strong>第四次實測（2026-11-20）</strong>：文案確認後試發 L3 樣本，<code>list</code> 200 → <code>check</code> G1–G10 PASS → <code>publish --confirm</code> 回 <strong>400「請選擇文章分類」</strong>；不重試、不寫快照、再 <code>list</code> 仍 1 篇，詳第拾壹章</li>
+    <li><strong>後台目視（2026-11-20）</strong>：<code>blocks-v1</code> 為真實 schema、三問區與 CTA 有出現、無簡體／Emoji／死胡同；依「要統一」指示建立全站統一規格，詳第拾貳章</li>
+  </ul>
+
+  <div class="callout primary">
+    <span class="lbl">下一步</span>
+    <p>三項決策已全數完成：<code>blocks-v1</code> 定案、三問區與 CTA 為<a href="#s12">第拾貳章</a>的全站統一規格且<strong>經多次實測端到端驗證</strong>；第 5 類上線且 key 定案 <code>fieldtrip</code>，L3 樣本以 <code>fieldtrip</code> 試發回 <strong>201</strong>、id=4。後台現有 <strong>3 篇已於 2026-11-21 正式上線</strong>（id=2／3／4，<code>status: published</code>），公開頁均回 200，詳見<a href="#s13">第拾叁章</a>。<strong>下一步</strong>：補 sitemap 動態化與 <code>llms.txt</code>、百度主動推送、GA4 跨網域，並以週更任務維持每週兩篇。</p>
+  </div>
+
+  <h3>依據與來源</h3>
+  <ul class="src">
+    <li>真實發文實測：2026-11-20 以使用者上傳之 <code>env.txt</code> 注入 Token，對 <code>https://wiki.sengokus.jp/api/wiki/articles</code> 實際執行 GET／POST；原始回應 HTTP 503、<code>server: Vercel</code>、<code>{"error":"伺服器尚未設定 WIKI_API_TOKEN。"}</code>，詳第拾壹章</li>
+    <li>第二次實測（2026-11-20）：Token 改為 20 字元後重跑 <code>env</code>／<code>list</code>，並以不帶／錯誤／正確三種 Bearer 對同一 GET 端點交叉比對，三者皆回 HTTP 503 且原文相同，詳第拾壹章</li>
+    <li>第三次實測（2026-11-20）：使用者提供 API 最小長度規格（Token ≥32 字元，太短視為未設定）；兩端換成 40 字元後 <code>GET</code> 回 200、<code>POST</code> 回 201，實測回應與快照詳第拾壹章</li>
+    <li>後台目視回覆（2026-11-20）：① <code>blocks-v1</code> 為真實 schema；③ 三問區與 CTA 有出現但「要統一」；④ 無簡體／Emoji／死胡同 → 據此建立第拾貳章統一規格</li>
+    <li>第四次實測（2026-11-20）：使用者回覆「確認了 繼續」後，以 <code>article-field-notes-sample.mdx</code> 試發第二篇 draft；<code>list</code> 200、<code>check</code> G1–G10 PASS、<code>publish --confirm</code> 回 HTTP 400「請選擇文章分類」，詳第拾壹章</li>
+    <li>第五／六次實測與分類定案（2026-11-20～21）：第五次改用既有 history 類發出第三篇 draft（201、id=3）並驗證統一規格；使用者回覆分類已建好、key 定案 <code>fieldtrip</code> 且 API 支援中文名稱自動轉換，本地管線同步改名後 L3 樣本試發回 <strong>201</strong>（id=4），詳第拾壹章</li>
+    <li>API 規格：使用者提供之 WorkBuddy 設定（POST／GET <code>/api/wiki/articles</code>、Bearer Token、欄位規則與 400／401／409／503 回應），2026-11-20</li>
+    <li>匿名勘查：<a href="https://wiki.sengokus.jp" target="_blank">wiki.sengokus.jp</a> 之 HTTP 標頭、原始 HTML、<code>/articles/</code>、robots.txt、sitemap（2026-11-20）</li>
+    <li>方法論：營銷型網站建設 SOP 第十三步持續運營、第九步 GEO、第十步違禁詞、鐵律 14.1／14.10／14.11</li>
+    <li>前版文件：<code>sengokus-brand-consistency-plan.html</code> v2.0、<code>sengokus-google-ads-brand-kit.txt</code>、<code>sengokus-90day-checklist.csv</code>、<code>sengokus-visual-kit-mockups.html</code></li>
+    <li>可執行檔：<code>wiki_publisher.py</code> v2.7（新增 <code>upload-image</code>）、<code>brand_gate.py</code> v1.6、<code>article-template.mdx</code>／<code>article-field-notes-sample.mdx</code>／<code>article-okehazama-sample.mdx</code>（已通過 G1–G10）、<code>.env.example</code></li>
+    <li>Token 位置查證（2026-11-20）：<a href="https://open.workbuddy.cn/docs/connector" target="_blank">WorkBuddy 開放平台－連接器</a>（<code>auth_mode:"token"</code>／<code>token-schema.json</code>／<code>${VAR}</code>／憑證存本機 <code>~/.workbuddy</code>）、<a href="https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector" target="_blank">連接器使用說明</a>（左側邊欄「專家·技能·連接器」→「連接器」→ 右上角「自訂連接器」）、<a href="https://www.workbuddy.cn/docs/workbuddy/Overview" target="_blank">WorkBuddy 簡介</a></li>
+  </ul>
+</section>
+
+<section id="s10">
+  <div class="sec-head"><span class="sec-num">拾</span><h2>WIKI_API_TOKEN 到底放哪裡</h2><span class="sec-sub">CREDENTIALS · 官方文件查證</span></div>
+
+  <div class="callout primary">
+    <span class="lbl">一句話答案</span>
+    <p><strong>WorkBuddy 沒有一個叫「設定 → 環境變數／Secrets」的通用頁面，能讓你直接新增一支 <code>WIKI_API_TOKEN</code>。</strong>我上一輪寫「放在 WorkBuddy 設定／自動化環境的 Secrets」是示意，查完官方文件後發現不夠精確，已在這章更正。最接近的是<strong>左側邊欄「專家·技能·連接器」→「連接器」頁籤 → 右上角「自訂連接器」</strong>裡的憑證表單；但對你這支 Python 腳本來說，最直接的是<strong>把 Token 設在「執行這支腳本的那個環境」</strong>——現在就是我這個沙箱，長期就是跑定時任務的機器或 CI。</p>
+  </div>
+
+  <div class="callout warn">
+    <span class="lbl">先更正：我上一輪哪裡說得不準</span>
+    <p><code>wiki_publisher.py</code> 只用 <code>os.environ.get("WIKI_API_TOKEN")</code> 讀值，它不認得任何 WorkBuddy 前端設定頁。也就是說，<strong>「在哪裡填」和「誰在讀」必須對齊</strong>：把 Token 填進某個 UI，不代表執行腳本的那個行程拿得到。這是憑證設定最常踩的坑，下面用「作用域」講清楚。</p>
+  </div>
+
+  <h3>官方文件裡，跟「憑證」有關的位置其實有三種</h3>
+  <div class="tw"><table>
+    <thead><tr><th style="width:20%">位置</th><th style="width:34%">官方怎麼說</th><th style="width:46%">適不適合你</th></tr></thead>
+    <tbody>
+      <tr><td><b>A・連接器憑證表單</b><br><span class="pill g">唯一有 UI 的</span></td><td>左側邊欄「專家·技能·連接器」→「連接器」頁籤 → 右上角「<b>自訂連接器</b>」→ 卡片右上「<b>＋</b>」。若該連接器用 <code>auth_mode: "token"</code>，會彈出由 <code>token-schema.json</code> 定義的表單（欄位可設 <code>type: "password"</code>）；<strong>憑證只存本機 <code>~/.workbuddy</code> 目錄</strong>，連線時以 <code>${VAR}</code> 注入 <code>mcp.json</code> 的 headers／env／url。</td><td><b>這是 WorkBuddy 裡「設定憑證」最正式的地方</b>，但它服務對象是 <b>MCP 連接器</b>。你的是一支純 REST API＋Python 腳本，要走這條得先把 API 包成連接器（寫 <code>connector-meta.json</code>／<code>token-schema.json</code>／<code>mcp.json</code>），現階段屬多繞一圈。</td></tr>
+      <tr><td><b>B・本機環境變數／.env</b><br><span class="pill g">推薦</span></td><td>官方設定機制文件指出：WorkBuddy 自動注入的環境變數主要是路徑、功能開關、Shell 行為這類<strong>系統級變數</strong>；<strong>業務憑證靠連接器授權，或自訂 MCP 服務在 <code>mcp.json</code> 的 <code>env</code> 欄位設定</strong>。也就是沒有「給使用者任意加變數」的後台頁。</td><td><b>最適合現在</b>。本機 <code>export</code>、專案 <code>.env</code>（務必進 <code>.gitignore</code>）、或 CI 的 Secrets，腳本都讀得到。已附 <code>.env.example</code> 可直接複製。</td></tr>
+      <tr><td><b>C・企業自建部署 .env</b></td><td>企業版在部署目錄 <code>deploy/prod/.env</code> 放 <code>API_TOKEN=...</code> 之類設定，並要求 <code>chmod 600 .env</code>。</td><td>只有你自己架 WorkBuddy 企業版才用得到；一般帳號不適用。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout warn">
+    <span class="lbl">特別提醒：別把 GitHub Secrets 當成 WorkBuddy 設定</span>
+    <p>網路上查「WorkBuddy Secrets」會跑出 <code>Settings → Secrets and variables → Actions → New repository secret</code>，那是 <strong>GitHub Actions 的 Secrets</strong>，來自第三方開源自動簽到專案（放的是 <code>WORKBUDDY_REFRESH_TOKEN</code> 之類），<strong>不是 WorkBuddy 產品本身的設定頁</strong>。若你日後把發文排程放上 GitHub Actions，那裡確實是正確位置；但跟現在這個問題是兩回事。</p>
+  </div>
+
+  <h3>先把「作用域」對齊：誰在執行腳本，Token 就要在哪裡</h3>
+  <div class="flow">
+    <div class="node"><span class="n">01 / UI</span><b>你填 Token</b><span>某個設定頁／表單／.env</span></div>
+    <div class="node hot"><span class="n">02 / ENV</span><b>執行環境</b><span>行程的 os.environ 要拿得到</span></div>
+    <div class="node"><span class="n">03 / SCRIPT</span><b>wiki_publisher.py</b><span>只從環境變數讀，不印出</span></div>
+    <div class="node"><span class="n">04 / API</span><b>Bearer 授權</b><span>POST /api/wiki/articles</span></div>
+  </div>
+  <p>中間那格斷掉，就會出現「我明明設定了，怎麼還是 401／沒有 Token」。<strong>所以不要問「WorkBuddy 哪一頁」，要問「這支腳本會在哪裡被執行」。</strong>三種常見情境：</p>
+  <div class="tw"><table>
+    <thead><tr><th style="width:20%">情境</th><th style="width:38%">Token 該放的地方</th><th style="width:42%">做法</th></tr></thead>
+    <tbody>
+      <tr><td><b>現在這一階段</b><br>我在對話裡幫你跑</td><td><b>這個沙箱的環境</b></td><td>你不必把值貼進對話。若由我代跑，請用 WorkBuddy 提供的安全憑證遞交方式；或你在本機設好後告訴我「設好了」，我跑 <code>env</code> 自檢即可。</td></tr>
+      <tr><td><b>長期定時發文</b><br>自動化任務／CI</td><td><b>跑排程的那台機器或 CI</b></td><td>GitHub Actions → Repository Secrets；自有伺服器 → <code>.env</code>（<code>chmod 600</code>）；WorkBuddy 自動化任務 → 在任務執行環境設變數或讓腳本讀 <code>.env</code>。<strong>官方文件未記載自動化任務有獨立的環境變數注入頁</strong>，所以別指望在前端填一次就自動生效。</td></tr>
+      <tr><td><b>要給 WorkBuddy Agent 當工具用</b></td><td><b>自訂連接器憑證表單</b></td><td>把 API 包成連接器、<code>token-schema.json</code> 定義一個 <code>key: "WIKI_API_TOKEN"</code>／<code>type: "password"</code> 欄位，<code>connector-meta.json</code> 設 <code>auth_mode: "token"</code> 與 <code>minWorkbuddyVersion: "4.23.0"</code>，<code>mcp.json</code> 用 <code>${WIKI_API_TOKEN}</code> 注入。憑證由 WorkBuddy 存本機，日誌不得輸出完整值。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>現在就能做的三步（不用把 Token 給我）</h3>
+  <div class="term"><span class="dim"># 1. 在「執行腳本的環境」設定（本機 / 伺服器 / CI 三選一）</span>
+<span class="ok">$ export WIKI_API_TOKEN="你的 Token"</span>            <span class="dim"># 單次 shell</span>
+<span class="ok">$ cp .env.example .env && chmod 600 .env</span>        <span class="dim"># 長期，.env 必須進 .gitignore</span>
+<span class="dim">   GitHub Actions：Settings → Secrets and variables → Actions → New repository secret</span>
+
+<span class="dim"># 2. 自檢：只顯示「有沒有讀到、長度、遮罩」，不印出值</span>
+<span class="ok">$ python3 wiki_publisher.py env</span>
+環境變數名稱：WIKI_API_TOKEN
+狀態：已讀到（長度 40）　遮罩：zQ************************************Kb
+來源：程式碼／對話／Git 皆不含此值（用戶端只從 os.environ 讀）。
+
+<span class="dim"># 3. 真正驗證授權是否生效（會打 GET，但不改動任何資料）</span>
+<span class="ok">$ python3 wiki_publisher.py list</span>
+共 N 篇文章（GET 不含內文）     <span class="dim"># 能回 200 就代表 Token 放對了</span>
+<span class="dim">   401 = Token 錯（兩端值不一致）　409 = Slug 重複</span>
+<span class="bad">   503 = Token 長度 &lt; 32 被當成未設定（或變數真的沒設）→ 見第拾壹章第三次實測</span></div>
+
+  <div class="callout primary">
+    <span class="lbl">我要的很簡單</span>
+    <p>你設好之後<strong>只要回我「設好了」</strong>，我跑 <code>env</code> → <code>list</code> → <code>check</code> → <code>publish --confirm</code> 就能往下走，<strong>全程不需要看到 Token 本身</strong>。<strong>這裡講的是「客戶端」；API 部署的 Vercel 伺服器端也要設同名變數</strong>（第拾壹章）。這比把值貼進對話安全得多，也符合第叁章講的「Token 本身就是品牌資產」。<strong>第三次實測更正</strong>：503 的真因是 Token 長度不足 32 字元被判為「未設定」，不是 Redeploy；兩端換成 40 字元後 <code>list</code> 立刻回 200、第一篇文章已發出（201）。</p>
+  </div>
+
+  <h3>Token 設定驗收清單</h3>
+  <ul class="chk">
+    <li>確認執行腳本的是哪個環境（本次沙箱／定時任務機器／CI），Token 設在<strong>同一個</strong>環境</li>
+    <li><code>python3 wiki_publisher.py env</code> 回傳「已讀到」且長度 <strong>≥ 32</strong>（本案已採 40），遮罩後不顯示完整值</li>
+    <li><code>python3 wiki_publisher.py list</code> 回 200；401／503 有對應處置紀錄。<strong>503 要查的是 Vercel 伺服器端環境變數，不是客戶端</strong></li>
+    <li><strong>兩端都設</strong>：客戶端 <code>WIKI_API_TOKEN</code>（發 Bearer）＋ Vercel 伺服器端同名變數（比對用），值完全一致、<strong>兩端長度都 ≥32</strong>（本案 40 字元）</li>
+    <li><code>.env</code> 已加入 <code>.gitignore</code>；Token 未出現在對話、程式碼、log、Git、<code>backups/</code> 快照</li>
+    <li>若走自訂連接器：<code>type: "password"</code>、憑證存本機 <code>~/.workbuddy</code>、日誌不輸出完整憑證</li>
+    <li>後台另產生一組<strong>只給發文管線用</strong>的 Token，權限最小化，不與管理帳號共用；可隨時撤銷</li>
+  </ul>
+</section>
+
+<section id="s11">
+  <div class="sec-head"><span class="sec-num">拾壹</span><h2>真實發文實測（八次・503／400／201／200）</h2><span class="sec-sub">LIVE RUN ×8 · 2026-11-20～21</span></div>
+
+  <div class="callout warn">
+    <span class="lbl">先講結果：八次實測，body 定案 Markdown、封面圖已接上</span>
+    <p>你上傳了含 Token 的 <code>env.txt</code>，我依指示用 <code>draft</code> 正式發第一篇。<strong>品牌閘門 G1–G10 全 PASS、JSON payload 備妥、強制草稿、Token 零洩漏</strong>——客戶端與文章都沒問題。第 1、2 次 <code>GET</code>／<code>POST</code> 回 <strong>HTTP 503</strong>，真因是 Token 長度不足 32 字元被判為「未設定」；第 3 次兩端換成 40 字元後 <code>list</code> 200、第一篇 <code>publish --confirm</code> 回 <strong>201</strong>；第 4 次試發 L3 樣本回 <strong>400「請選擇文章分類」</strong>，第 5 次重探仍是 400，但改用既有 <code>history</code> 類另發一篇，回 <strong>201</strong> 並證實統一後的三問區已被 API 收下。<strong>第六次（2026-11-21）分類上線、L3 試發回 <strong>201</strong>；第七次後台目視回報 <code>[object Object]</code>，以 <code>--upsert --body-stringify</code> 重發回 <strong>200</strong>、<code>updated:true</code>——<code>body</code> 型別定案為 <strong>JSON 字串</strong>；<strong>第八次你的截圖顯示編輯器欄位是「內文（Markdown）」</strong>，真格式定案為 Markdown 字串，<code>blocks-v1</code> 退役、三篇草稿全數以 Markdown＋上傳的封面圖修復（<code>updated:true</code>）。</strong>八次皆為實測回應，非推測；後台 3 篇草稿、皆未上線。</p>
+  </div>
+
+  <h3>實際跑了什麼、結果如何</h3>
+  <div class="tw"><table>
+    <thead><tr><th style="width:6%">#</th><th style="width:26%">動作</th><th style="width:34%">實際結果</th><th style="width:34%">判讀</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b></td><td><code>env</code> 自檢<br><span class="pill g">本地</span></td><td>讀到 Token，長度 12；遮罩正常、未印出值；<span class="pill y">警告偏短（&lt;16）</span></td><td>客戶端取用成功。長度偏短是次要提醒，<strong>不是本次 503 的原因</strong>。</td></tr>
+      <tr><td><b>2</b></td><td><code>list</code>　GET<br><span class="pill r">真實請求</span></td><td><b>HTTP 503</b>　<code>content-type: application/json</code>　<code>server: Vercel</code><br>回應體：<code>{"error":"伺服器尚未設定 WIKI_API_TOKEN。"}</code></td><td><strong>端點真實存在</strong>（Vercel 正常回 JSON、帶 <code>x-vercel-id</code>）。翻案確認：API 有，只是服務端沒設好。</td></tr>
+      <tr><td><b>3</b></td><td><code>check</code> 第一篇<br><span class="pill g">本地</span></td><td>G1–G9 PASS、G10 送出前複掃 PASS；payload：<code>status=draft</code>、<code>upsert=false</code>、<code>body</code> 為 JSON 18 blocks（含三問＋CTA）</td><td>文章與 payload 完全就緒，可隨時重發，不必改任何內容。</td></tr>
+      <tr><td><b>4</b></td><td><code>publish --confirm</code><br>不加 <code>--publish</code>　<span class="pill r">真實 POST</span></td><td><b>HTTP 503</b>　原文同上；用戶端<b>已停止、不重試</b>；<code>backups/</code> 未產生</td><td>安全機制正確作動：<strong>沒有半寫入、沒有重複發文、沒有產生假成功快照</strong>。</td></tr>
+      <tr><td><b>5</b></td><td>Token 洩漏掃描<br><span class="pill g">本地</span></td><td>掃描 <code>/workspace</code> 全部檔案：<b>0 個</b>含真實 Token</td><td>Token 只存在於上傳檔與本次行程環境，未落地到任何交付物、log、Git、快照。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>第二次實測：Token 改成 20 字元之後（同日）</h3>
+  <div class="callout warn">
+    <span class="lbl">結果：客戶端已全部就緒，503 依舊，而且更能確定問題在哪</span>
+    <p>你依建議把 <code>WIKI_API_TOKEN</code> 改成 <strong>20 字元</strong>，並回報已在 Vercel Environment Variables 設定。我用新的 <code>env.txt</code> 重跑：<code>env</code> 自檢讀到長度 20、遮罩 <code>qX…r3</code>、<span class="pill g">無偏短警告</span>；但 <code>list</code> 仍回 <strong>同一個 HTTP 503</strong>。<strong>這反而排除了「Token 太短」這個猜測</strong>，也證明客戶端不需要再改任何東西。</p>
+  </div>
+
+  <h3>三種 Bearer 情境診斷（只讀 GET，不寫入任何資料）</h3>
+  <div class="tw"><table>
+    <thead><tr><th style="width:8%">#</th><th style="width:34%">送出的 Authorization</th><th style="width:20%">回應</th><th style="width:38%">判讀</th></tr></thead>
+    <tbody>
+      <tr><td><b>A</b></td><td>完全不帶</td><td><b>HTTP 503</b></td><td>若 API 有在比對 Bearer，這裡應該先回 401／403。</td></tr>
+      <tr><td><b>B</b></td><td>帶一組等長但錯誤的值</td><td><b>HTTP 503</b></td><td>值錯也沒變成 401，代表根本沒進到比對邏輯。</td></tr>
+      <tr><td><b>C</b></td><td>帶 <code>env.txt</code> 的正確 20 字元值</td><td><b>HTTP 503</b></td><td>三者原文完全相同：<code>伺服器尚未設定 WIKI_API_TOKEN。</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout primary">
+    <span class="lbl">結論：503 發生在「鑑權之前」</span>
+    <p>API 的程式碼在開頭就檢查自己的 <code>process.env.WIKI_API_TOKEN</code>，不合格就直接 503，<strong>連客戶端送了什麼都還沒看</strong>——這句判斷至今成立。但<strong>「不合格」的原因是長度不足 32 字元，不是變數不存在</strong>（v2.4 更正）；錯誤訊息把「太短」寫成「尚未設定」，才造成前兩版誤判。</p>
+  </div>
+
+  <h3>已設了卻仍 503：5 項排查　<span class="dim">（v2.3 推測，已被第三次實測推翻，保留作歷程）</span></h3>
+  <div class="callout warn">
+    <span class="lbl">更正：下面這一節的歸因是錯的</span>
+    <p>這五項是第二次實測時「以為變數沒注入」的排查清單。<strong>真因是 Token 長度不足 32 字元，被 API 判定為「未設定」</strong>，不是沒設、也不是沒 Redeploy。清單在「變數真的不存在」時仍然有用，但<strong>往後遇到 503，請先量兩端長度</strong>。詳下方第三次實測。</p>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th style="width:6%">#</th><th style="width:30%">檢查點</th><th style="width:64%">常見踩雷與正確做法</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b><br><span class="pill r">最常見</span></td><td><b>改完有沒有 Redeploy</b></td><td>Vercel 的環境變數是在<strong>部署當下</strong>注入 Function，改值不會熱更新到舊 Deployment。請到 <code>Deployments</code> 點最新一筆的 <code>⋯ → Redeploy</code>（或推一個 commit 觸發新建置），等狀態變 Ready 再測。<strong>只改變數、不 Redeploy，會一直 503。</strong></td></tr>
+      <tr><td><b>2</b></td><td><b>Environment 勾選範圍</b></td><td>新增變數時要勾 <code>Production</code>；只勾 <code>Preview</code>／<code>Development</code>，正式網域 <code>wiki.sengokus.jp</code> 讀不到。若用自訂網域，也確認該網域指向的是 Production 部署。</td></tr>
+      <tr><td><b>3</b></td><td><b>是不是同一個 Project</b></td><td>Team 下有多個專案時很容易設到別的 Project。請在「服務 <code>wiki.sengokus.jp</code> 的那個專案」的 <code>Settings → Environment Variables</code> 裡看到 <code>WIKI_API_TOKEN</code>。</td></tr>
+      <tr><td><b>4</b></td><td><b>變數名稱與值</b></td><td>名稱必須完全等於 <code>WIKI_API_TOKEN</code>（大小寫一致、前後無空白、沒有引號包住）。值與客戶端 <code>env.txt</code> 完全一致；<strong>兩端都必須 ≥32 字元</strong>，本案第三次實測已改為 40 字元。</td></tr>
+      <tr><td><b>5</b></td><td><b>程式碼讀的是哪個變數</b></td><td>若上述都對仍 503，請後端確認 API 讀的變數名是否真的是 <code>WIKI_API_TOKEN</code>（有些專案會加前綴，或只暴露給特定 Runtime），以及該 Route 是否被快取成舊版本。必要時加一個「只回布林值、不回內容」的健康檢查端點。</td></tr>
+    </tbody>
+  </table></div>
+  <div class="term"><span class="dim"># 第三次實測：兩端換成 40 字元後，實際跑出的結果</span>
+<span class="ok">$ python3 wiki_publisher.py env</span>     狀態：已讀到（長度 40）
+<span class="ok">$ python3 wiki_publisher.py list</span>    <span class="dim">→ HTTP 200　共 0 篇文章（503 消失）</span>
+<span class="ok">$ python3 wiki_publisher.py check article-template.mdx</span>   <span class="dim">→ G1–G10 PASS</span>
+<span class="ok">$ python3 wiki_publisher.py publish article-template.mdx --confirm</span>
+<span class="dim">   → 201　{ "id": 2, "status": "draft", "url": "/articles/logistics-two-ku-famine/" }</span>
+<span class="dim">   → backups/logistics-two-ku-famine.20261120T151312Z.published.json</span></div>
+
+  <div class="callout primary">
+    <span class="lbl">這正是第拾章「作用域」的鏡像，而且更關鍵</span>
+    <p>第拾章講的是<strong>「誰執行腳本，Token 就要在哪裡」</strong>——那是<strong>客戶端</strong>，用來組成 <code>Authorization: Bearer</code>。這次實測補上另一半：<strong>API 部署在 Vercel，伺服器端也必須設一個同名 <code>WIKI_API_TOKEN</code> 當比對基準</strong>。兩邊都要有、值要一致，缺一邊就 503。兩端都要有、值要一致，<strong>而且兩端都要 ≥32 字元</strong>——先前就是卡在長度，不是「沒放上去」。</p>
+  </div>
+
+  <div class="flow">
+    <div class="node"><span class="n">01 / CLIENT</span><b>你的 env.txt</b><span>40 字元・組成 Bearer　<span class="pill g">已備妥</span></span></div>
+    <div class="node"><span class="n">02 / SERVER</span><b>Vercel 環境變數</b><span>同值 40 字元・長度合格　<span class="pill g">已通過</span></span></div>
+    <div class="node"><span class="n">03 / MATCH</span><b>兩端值一致</b><span>放行 → 200／201　<span class="pill g">已通過</span></span></div>
+    <div class="node"><span class="n">04 / POST</span><b>draft 寫入</b><span>201 ＋ 內文快照　<span class="pill g">已完成</span></span></div>
+  </div>
+
+  <h3>錯誤碼對照：為什麼不是 Token 錯</h3>
+  <div class="tw"><table>
+    <thead><tr><th style="width:12%">代碼</th><th style="width:30%">規格定義</th><th style="width:58%">本次該怎麼解讀</th></tr></thead>
+    <tbody>
+      <tr><td><b>400</b></td><td>欄位有誤</td><td>這次沒有；<code>check</code> 的 G9 已先擋掉所有欄位問題。</td></tr>
+      <tr><td><b>401</b></td><td>Token 錯</td><td><strong>不是</strong>。若是你給的值錯，會回 401；實際回 503，代表比對根本還沒開始。</td></tr>
+      <tr><td><b>409</b></td><td>Slug 重複</td><td>不是；<code>upsert=false</code> 也未觸發。</td></tr>
+      <tr><td><b>503</b></td><td>Token 未設定<strong>或太短</strong></td><td><strong>命中，而且真因就是「太短」</strong>。API 規定 ≥32 字元，長度不足直接當成未設定，錯誤訊息卻寫「伺服器尚未設定」，才讓 v2.2／v2.3 誤判成變數不存在。<strong>換成 40 字元後同一端點立刻回 200</strong>。已修正 <code>wiki_publisher.py</code> 的 503 提示與 <code>env</code> 長度閾值（16 → 32）。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>第三次實測：Token 改成 40 字元，真因確定（同日）</h3>
+  <div class="callout warn">
+    <span class="lbl">更正：前兩版歸因錯了，你的判斷才對</span>
+    <p>你指出 API 規格是「<strong>Token 至少 32 字元，太短就當成未設定</strong>」——這就是 503 的真因。先前兩端用的是 12／20 字元，API 在比對前先做長度檢查，不合格就直接回 <code>伺服器尚未設定 WIKI_API_TOKEN。</code>。<strong>錯誤訊息把「太短」與「未設定」合併成同一句</strong>，讓我誤判成「變數沒設／沒 Redeploy」。A／B／C 三種 Bearer 都回 503 也完全說得通：伺服器連客戶端送什麼都沒看，就在自己的長度檢查被擋下。<strong>我 v2.2／v2.3 寫的「與 Token 長度無關、要修的是 Redeploy」是錯的，在此更正。</strong></p>
+  </div>
+
+  <h3>實際結果：200 → 201，第一篇 draft 已發出</h3>
+  <div class="tw"><table>
+    <thead><tr><th style="width:6%">#</th><th style="width:26%">動作</th><th style="width:34%">實際結果</th><th style="width:34%">判讀</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b></td><td><code>env</code> 自檢</td><td>長度 <b>40</b>、遮罩 <code>zQ…Kb</code>，無警告</td><td>新憑證符合 ≥32 規格。</td></tr>
+      <tr><td><b>2</b></td><td><code>list</code>　GET</td><td><b>HTTP 200</b>　共 0 篇文章</td><td><span class="pill g">通了</span> 503 消失，且 Vercel 端已同步同值（否則會 401）；slug 沒撞。</td></tr>
+      <tr><td><b>3</b></td><td><code>check</code></td><td>G1–G10 全 PASS；<code>draft</code>／<code>upsert=false</code>／18 blocks</td><td>payload 不需任何改動。</td></tr>
+      <tr><td><b>4</b></td><td><code>publish --confirm</code><br>不加 <code>--publish</code></td><td><b>HTTP 201</b>　id=2、<code>status:"draft"</code><br><code>url</code>：<code>https://wiki.sengokus.jp/articles/logistics-two-ku-famine/</code></td><td>第一篇文章真正寫入；<strong>仍為草稿，未上線</strong>。</td></tr>
+      <tr><td><b>5</b></td><td>內文快照</td><td><code>backups/logistics-two-ku-famine.20261120T151312Z.published.json</code></td><td>含完整 body JSON 與 API 回應；已驗證<strong>不含 Token</strong>。</td></tr>
+      <tr><td><b>6</b></td><td>發文後再 <code>list</code></td><td>共 <b>1</b> 篇：<code>logistics-two-ku-famine · draft</code></td><td>冪等確認：無重複寫入、無半寫入。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="term"><span class="dim"># 實際跑出的成功回應（2026-11-20）</span>
+<span class="ok">[成功] 新增成功 (201)</span>
+<span class="dim">{</span>
+<span class="dim">  "id": 2,</span>
+<span class="dim">  "slug": "logistics-two-ku-famine",</span>
+<span class="dim">  "status": "draft",</span>
+<span class="dim">  "updated": false,</span>
+<span class="dim">  "url": "https://wiki.sengokus.jp/articles/logistics-two-ku-famine/"</span>
+<span class="dim">}</span>
+<span class="ok">[備份] backups/logistics-two-ku-famine.20261120T151312Z.published.json</span></div>
+
+  <div class="callout primary">
+    <span class="lbl">503 的正確解讀（往後照這個查）</span>
+    <p><code>{"error":"伺服器尚未設定 WIKI_API_TOKEN。"}</code> 這句在 API 裡同時代表兩件事：<strong>① 變數真的不存在；② 變數存在但長度 &lt; 32 被當成未設定</strong>。所以排查順序是<strong>先量長度（兩端都要 ≥32 且同值）→ 再查有沒有設 → 再查 Production／Project／Redeploy</strong>。這也是為什麼換成 40 字元後，什麼部署都沒動就立刻從 503 變 200。</p>
+  </div>
+
+  <h3>接下來你要做的（在後台目視，不必再把 Token 給我）</h3>
+  <div class="tw"><table>
+    <thead><tr><th style="width:6%">#</th><th style="width:30%">動作</th><th style="width:64%">說明</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b><br><span class="pill g">已完成</span></td><td><b>目視第一篇 draft 排版</b></td><td>進後台打開 <code>logistics-two-ku-famine</code>。重點看：<code>blocks-v1</code> 是否等於後台真實編輯器 schema、表格／問答／引言是否正常渲染、三問區與統一 CTA 有沒有出現、有無簡體或 Emoji。<strong>已於 2026-11-20 通過</strong>；這一步沒過，不批量、不上線。</td></tr>
+      <tr><td><b>2</b><br><span class="pill g">已完成</span></td><td><b>Token 改為 40 字元、兩端同步</b></td><td>第三份 <code>env.txt</code> 長度 40；<code>env</code> 自檢 PASS、<code>list</code> 回 200、POST 回 201。已驗證兩端同值，不需再動。</td></tr>
+      <tr><td><b>3</b><br><span class="pill g">已完成</span></td><td><b>後台建立第 5 類分類</b></td><td><strong>key 定案 <code>fieldtrip</code></strong>（非暫名 <code>field-notes</code>），顯示名稱「實地探訪」；API 另支援中文名稱自動轉 key。本地管線已同步改名，L3 樣本 2026-11-21 實測 <strong>201</strong>。</td></tr>
+      <tr><td><b>4</b></td><td><code>git add</code> 來源與快照</td><td><code>article-template.mdx</code> ＋ <code>backups/*.published.json</code> 一起進 Git（決策 03）。兩者都不含 Token。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="term"><span class="dim"># 2026-11-21 實跑結果（分類 key=fieldtrip）</span>
+<span class="ok">$ python3 wiki_publisher.py list</span>    <span class="dim">→ 200、共 2 篇（slug 未撞）</span>
+<span class="ok">$ python3 wiki_publisher.py check article-field-notes-sample.mdx</span>   <span class="dim">→ G1–G10 PASS、17 blocks</span>
+<span class="ok">$ python3 wiki_publisher.py publish article-field-notes-sample.mdx --confirm</span>
+<span class="ok">   → 201、id=4、status:draft、寫入第三份 backups/ 快照（未加 --publish）</span>
+<span class="dim">$ python3 wiki_publisher.py publish article-template.mdx --confirm --publish</span>
+<span class="dim">   # 更後面的事：需 reviewedBy ＋ 明確加 --publish；再把 url 寫進 sitemap／llms.txt、推送百度、補 GA4</span></div>
+
+  <div class="callout warn">
+    <span class="lbl">關於你改用 txt 上傳，兩個提醒</span>
+    <p><strong>① 完全沒問題</strong>：你的 <code>env.txt</code> 內容就是標準 <code>KEY=VALUE</code>，我這支取用器只認 <code>WIKI_API_TOKEN=</code> 那一行，檔名是 <code>.env</code>、<code>.env.example</code> 還是 <code>.txt</code> 都不影響，反而避開了隱藏檔不好上傳的麻煩。<strong>② 但請留意</strong>：這個 txt 現在含有<strong>真實 Token</strong>，等同憑證檔案——別 commit、別轉傳、用完可從上傳區移除；<code>.gitignore</code> 記得涵蓋 <code>.env</code>／<code>*.env.txt</code>／<code>env.txt</code>。交付物裡那份 <code>.env.example</code> 仍<strong>只有註解與空值，不含任何真實憑證</strong>。<strong>第二份（20 字元）與第三份（40 字元）也都一樣</strong>：只讀取、不印出、不落地，<code>/workspace</code> 含 <code>backups/</code> 在內再次掃描 0 命中。</p>
+  </div>
+
+  <h3>本次實測驗收</h3>
+  <ul class="chk">
+    <li><code>env.txt</code> 以 <code>txt</code> 上傳成功，取用器只從檔案讀值、不印出、不落地到 <code>/workspace</code></li>
+    <li>真實 <code>GET</code>／<code>POST</code> 皆執行過；前兩次 503、第三次 200／201、第四／五次 400、第五次另篇 201、第六次 fieldtrip 201，皆為實測回應，非推測</li>
+    <li>品牌閘門 G1–G10 全 PASS；payload 為 <code>draft</code>／<code>upsert=false</code>／JSON 18 blocks 含 brand block</li>
+    <li>前兩次與第四／五次 POST 失敗皆不重試、不寫快照；第三／五／六次成功才寫入 <code>backups/</code>——無半寫入、無重複發文</li>
+    <li><code>/workspace</code> 全檔（含 <code>backups/</code>）掃描：含真實 Token 的檔案 <strong>0 個</strong></li>
+    <li>503 真因已更正：<strong>Token &lt; 32 字元被當成未設定</strong>；<code>wiki_publisher.py</code> 的 <code>env</code> 閾值 16 → 32、503 提示同步改寫</li>
+    <li>第三次實測：<code>list</code> 200 → <code>publish --confirm</code> 201（id=2、draft）→ 內文快照 → 再 <code>list</code> 確認共 1 篇</li>
+    <li><strong>後台目視已完成</strong>：<code>blocks-v1</code> 定案、三問區與 CTA 統一規格見第拾貳章；標準文案已確認、統一規格已落地</li>
+    <li>第四次實測：三問標準文案確認後試發 L3 樣本，<code>list</code> 200 → <code>check</code> PASS → <code>publish --confirm</code> 回 <strong>400「請選擇文章分類」</strong>；G9 WARN 預警命中</li>
+    <li>400 後不重試、不寫快照；<code>backups/</code> 仍只有第一篇快照、<code>list</code> 仍 1 篇，無半寫入；<code>/workspace</code> 全檔憑證掃描 0 命中</li>
+    <li>第一篇 <code>id=2</code> 未動：仍是草稿、仍是統一規格前的舊三問文案；未獲 <code>--upsert</code> 指令不重發</li>
+    <li>第五次實測：L3 重探仍 400；改以 <code>history</code> 類新文章發出第三篇 <code>draft</code>（<strong>201</strong>、id=3），<code>list</code> 回 2 篇</li>
+    <li><strong>第六次實測（2026-11-21）</strong>：分類 key 定案 <code>fieldtrip</code>、本地管線改名後 L3 樣本試發回 <strong>201</strong>（id=4、draft）；快照 brand block 仍與全站規格逐項一致、不含 Token；<code>list</code> 回 3 篇</li>
+    <li><strong>第七次實測（2026-11-21）</strong>：後台目視回報 <code>[object Object]</code> → 診斷 <code>body</code> 須為字串；<code>--upsert --body-stringify</code> 回 <strong>200</strong>、<code>updated:true</code>；該結論隨後被第八次實測進一步修正為「Markdown 字串」</li>
+    <li><strong>第八次實測（2026-11-21）</strong>：截圖證實編輯器欄位「內文（Markdown）」→ body 定案 Markdown、<code>--body-format</code> 預設改 markdown；<code>upload-image</code> 上傳 3 張品牌封面（201）；三篇草稿 <code>--upsert</code> 全修復（<code>updated:true</code>、id 不變、快照 body=str＋三問區＋新封面）；憑證 24 檔掃描 0 命中</li>
+    <li>統一規格端到端驗證：新快照 brand block 六項與 <code>BRAND_TRUST_SPEC</code> 逐項一致、與舊快照不同、不含 Token</li>
+    <li>並行落地：<code>.gitignore</code> 憑證防護、Git 版本基線、三篇 MDX 正本與兩份內文快照進版本控制</li>
+  </ul>
+
+  <h3>第四次實測：文案確認後試發 L3，API 回 400「請選擇文章分類」（同日）</h3>
+  <div class="callout warn">
+    <span class="lbl">不是 Token、不是欄位、不是 slug —— 是後台分類還沒建</span>
+    <p>你回覆「<strong>確認了 繼續</strong>」，三問標準文案正式定案，<code>BRAND_TRUST_SPEC</code> 不再變動。接著依路線試發第二篇：以 <code>article-field-notes-sample.mdx</code>（<code>category: field-notes</code>／L3 實地探訪）驗證決策 02。<code>list</code> 回 <strong>200</strong>、<code>check</code> G1–G10 全 PASS，但 <code>publish --confirm</code> 回 <strong>HTTP 400「請選擇文章分類」</strong>。API 端的 category 允許清單仍是原本 4 類，<code>field-notes</code> 尚未建立，所以不認這個值。<strong>G9 早在 check 階段就給了 WARN 預警，這次實測等於把預警驗證成真。</strong></p>
+  </div>
+
+  <div class="tw"><table>
+    <thead><tr><th style="width:6%">#</th><th style="width:26%">動作</th><th style="width:34%">實際結果</th><th style="width:34%">判讀</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b></td><td><code>list</code> 探活</td><td><b>HTTP 200</b>　共 1 篇（第一篇 draft）</td><td>Token 與端點正常；<code>kasugayama-field-route</code> 沒撞。</td></tr>
+      <tr><td><b>2</b></td><td><code>check</code></td><td>G1–G10 全 PASS；<b>17 blocks</b> 含 brand block；<code>draft</code>／<code>upsert=false</code></td><td>統一後的三問區已編進 payload；G9 給 1 項 WARN、不攔截。</td></tr>
+      <tr><td><b>3</b></td><td><code>publish --confirm</code><br>不加 <code>--publish</code>／<code>--upsert</code></td><td><b>HTTP 400</b>　<code>請選擇文章分類。</code></td><td><span class="pill r">受阻</span> API 尚未建立第 5 類 <code>field-notes</code>。</td></tr>
+      <tr><td><b>4</b></td><td>客戶端處置</td><td>已停止、<strong>不重試</strong>、不寫快照</td><td>符合「POST 失敗不重試」；<code>backups/</code> 仍只有第一篇快照。</td></tr>
+      <tr><td><b>5</b></td><td>發文後再 <code>list</code></td><td>共 <b>1</b> 篇（<code>logistics-two-ku-famine · draft</code>）</td><td>無半寫入、無重複發文；已發的第一篇未受影響。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="term"><span class="dim"># 第四次實測實際輸出（2026-11-20）</span>
+<span class="ok">$ list</span>    → 共 1 篇文章
+<span class="ok">$ check article-field-notes-sample.mdx</span>   → 判定：PASS　可進入人工簽核
+<span class="dim">   提醒 1 項：[G9 API 契約] field-notes 為決策 02 新增第 5 類；</span>
+<span class="dim">             2026-11-20 實測 API 已回 400「請選擇文章分類」，請先於後台建立此分類再試發</span>
+<span class="ok">$ publish article-field-notes-sample.mdx --confirm</span>
+<span class="bad">[失敗] 欄位有誤。API 回覆：請選擇文章分類。</span>
+<span class="dim">   已停止，不自動重試。請先跑 list 確認是否已寫入，再決定是否 --upsert。</span></div>
+
+  <h3>你要做的：到後台建立第 5 類 field-notes</h3>
+  <div class="tw"><table>
+    <thead><tr><th style="width:6%">#</th><th style="width:30%">動作</th><th style="width:64%">說明</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b><br><span class="pill r">主要阻塞</span></td><td><b>後台新增文章分類</b></td><td>進 wiki 後台的「文章分類／Categories」新增一類，<strong>分類代號必須是 <code>field-notes</code></strong>，顯示名稱可用「實地探訪」。若分類值是後端寫死的 enum，請技術把 <code>field-notes</code> 加進允許清單並 Redeploy。</td></tr>
+      <tr><td><b>2</b></td><td>回我「建好了」</td><td>我原檔重跑 <code>list → check → publish --confirm</code> 即可，<strong>不必改任何本地檔案</strong>；第二篇仍是 <code>draft</code>、不加 <code>--publish</code>。</td></tr>
+      <tr><td><b>3</b></td><td>不要這樣做</td><td>不要為了先發出去就把 <code>category</code> 改成 <code>history</code> 等既有 4 類——那會讓 L3 實地探訪失去獨立分類，也等於繞過閘門預警；不要 <code>--upsert</code> 覆寫第一篇。</td></tr>
+      <tr><td><b>4</b></td><td>可平行進行</td><td>後台建分類期間，其餘 4 類文章仍可照常起草與簽核；第一篇草稿的目視、<code>git add</code> 來源與快照都不受影響。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout primary">
+    <span class="lbl">第一篇仍是草稿，且仍是舊三問文案</span>
+    <p>已發出的 <code>id=2</code> 是在統一規格落地<strong>之前</strong>送出的，尾端三問仍是單篇自訂文案。你這次沒有說「一併重發」，所以<strong>我沒有動它</strong>。等後台分類建好、第二篇也驗證通過，若要讓第一篇同步，需顯式 <code>publish article-template.mdx --confirm --upsert</code>（只覆寫同 slug 草稿、不動已發布內容），由你另外下指令才執行。</p>
+  </div>
+
+  <h3>第五次實測：改用既有 4 類，統一規格端到端驗證成功（同日）</h3>
+  <div class="callout primary">
+    <span class="lbl">後台分類還沒建，但管線不必停著等</span>
+    <p>你再回「<strong>好的 沒問題 繼續</strong>」，我先重跑一次 <code>publish --confirm</code> 確認 <code>field-notes</code> 是否已建好，仍是同一個 400。與其空等，我把不依賴該分類的並行工作做實：新增 <code>.gitignore</code> 與 Git 版本基線、補上一篇既有 <code>history</code> 類的新文章 <code>article-okehazama-sample.mdx</code>，用它驗證<strong>統一後的三問區真的被 API 收下</strong>。<code>list</code> 200 → <code>check</code> G1–G10 全 PASS → <code>publish --confirm</code> 回 <strong>201</strong>，第三篇 draft 發出。</p>
+  </div>
+
+  <div class="tw"><table>
+    <thead><tr><th style="width:6%">#</th><th style="width:26%">動作</th><th style="width:34%">實際結果</th><th style="width:34%">判讀</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b></td><td>重探 <code>field-notes</code></td><td><code>list</code> 200；<code>publish --confirm</code> 仍回 <strong>400</strong></td><td>後台分類尚未建立；新版 400 提示正確指向根因、不重試。</td></tr>
+      <tr><td><b>2</b></td><td>新文章 <code>check</code></td><td>G1–G10 全 PASS；<b>18 blocks</b> 含 brand block；<code>history</code> 類</td><td>既有 4 類不受決策 02 阻塞，可照常起草與簽核。</td></tr>
+      <tr><td><b>3</b></td><td><code>publish --confirm</code></td><td><b>HTTP 201</b>　id=3、<code>status:"draft"</code><br><code>url</code>：<code>https://wiki.sengokus.jp/articles/battle-of-okehazama/</code></td><td>第三篇真正寫入；<strong>仍是草稿，未上線</strong>。</td></tr>
+      <tr><td><b>4</b></td><td>內文快照</td><td><code>backups/battle-of-okehazama.20261120T155020Z.published.json</code></td><td>含完整 body JSON 與 API 回應；已驗證<strong>不含 Token</strong>。</td></tr>
+      <tr><td><b>5</b></td><td>發文後再 <code>list</code></td><td>共 <b>2</b> 篇，皆為 <code>draft</code></td><td>冪等確認：無重複寫入、無半寫入。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="term"><span class="dim"># 統一規格端到端驗證（2026-11-20 實跑）</span>
+<span class="ok">新快照 brand block 與 BRAND_TRUST_SPEC 逐項比對</span>
+    heading / whatWeDo / whyTrust / howToJoin / cta / links   → <span class="ok">6 項全一致</span>
+<span class="ok">與第一篇舊快照的 brand block 比對</span>              → 不相同（舊為單篇自訂文案）
+<span class="ok">新快照含真實 Token</span>                              → False</div>
+
+  <div class="callout warn">
+    <span class="lbl">這裡有個值得記住的分工</span>
+    <p>第一篇 <code>id=2</code> 是在統一規格落地<strong>之前</strong>發出的，尾端仍是舊三問；第三篇 <code>id=3</code> 才是<strong>統一規格的第一份線上證據</strong>。兩者並存正好說明「改一處全站同步」是對<strong>新送出</strong>的文章生效，舊文章要同步仍需顯式 <code>--upsert</code>——你沒下這個指令，所以兩篇都沒被覆寫。</p>
+  </div>
+
+  <h3>並行落地：Git 版本基線與憑證防護</h3>
+  <div class="tw"><table>
+    <thead><tr><th style="width:20%">項目</th><th style="width:42%">做了什麼</th><th style="width:38%">效果</th></tr></thead>
+    <tbody>
+      <tr><td><b>.gitignore</b></td><td>排除 <code>.env</code>／<code>env.txt</code>／<code>*.env.txt</code>／<code>secrets.*</code>／<code>__pycache__/</code>；以 <code>!.env.example</code> 放行空值範本</td><td>補上原先缺少的憑證防護，含真實 Token 的 txt 不會誤 commit</td></tr>
+      <tr><td><b>Git 基線</b></td><td><code>git init</code> 後建立第一版提交，納入設計書、兩支腳本、三篇 MDX 源檔、<code>backups/</code> 兩份快照、CSV 與規範包</td><td>符合 SOP「全程版本管理、每步驗收提交一版」；可回退、可分支試新方案</td></tr>
+      <tr><td><b>內文雙備份</b></td><td><code>.mdx</code> 為人讀正本、<code>backups/*.published.json</code> 為送出快照，兩者皆進 Git</td><td>決策 03 從「建議」變成「已落地」；GET 不回內文的缺口補上了</td></tr>
+      <tr><td><b>新文章源檔</b></td><td><code>article-okehazama-sample.mdx</code>（<code>history</code>／L1／桶狹間之戰）</td><td>既有 4 類的並行內容產出，通過 G1–G10，可作為後續逐篇簽核的範本</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout primary">
+    <span class="lbl">現在的狀態：兩篇草稿、一個待辦</span>
+    <p>三篇已於 2026-11-21 正式上線（<code>status: published</code>、公開頁全 200）；週更自動化任務（<code>id=16097307</code>）已建立並完成試跑，試跑產出的第 4 篇草稿 <code>rice-price-hoarding-timing</code>（id=5）待你審核。後續收錄鏈路——sitemap 動態化、<code>llms.txt</code> 部署、百度推送、GA4——見<a href="#s13">第拾叁章</a>待辦。</p>
+  </div>
+</section>
+
+<section id="s12">
+  <h3>第六次實測：分類 key 定案 fieldtrip，L3 樣本試發 201（2026-11-21）</h3>
+  <div class="callout primary">
+    <span class="lbl">第 5 類上線，key 是 fieldtrip（非暫名 field-notes）</span>
+    <p>你回覆分類已建好，並帶來三個關鍵資訊：<strong>① 英文 key 定案 <code>fieldtrip</code></strong>（顯示名稱「實地探訪」，非我們暫用的 <code>field-notes</code>）；② API 現在接受中文名稱（繁簡）並自動轉成英文 key 再存，分類清單仍是原本 4 類＋新第 5 類；③ 改動經 PR #102 上線，且送錯 category 時 API 會回 400 並列出全部可用值。本地管線第一時間把 <code>brand_gate.py</code>／MDX 樣本／提示文案全部由 <code>field-notes</code> 改名為 <code>fieldtrip</code>，再原檔實測——<strong>201 證明正式站已生效</strong>。</p>
+  </div>
+
+  <div class="tw"><table>
+    <thead><tr><th style="width:6%">#</th><th style="width:26%">動作</th><th style="width:34%">實際結果</th><th style="width:34%">判讀</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b></td><td>本地改名</td><td><code>brand_gate.py</code> v1.5／MDX 樣本／400 提示全改 <code>fieldtrip</code>；殘留掃描僅剩歷史紀錄</td><td>閘門與 payload 同步；封面圖路徑一併改 <code>/images/fieldtrip/</code>。</td></tr>
+      <tr><td><b>2</b></td><td><code>list</code> 探活</td><td><b>HTTP 200</b>　共 2 篇（slug 未撞）</td><td>API 正常；<code>kasugayama-field-route</code> 沒撞。</td></tr>
+      <tr><td><b>3</b></td><td><code>check</code></td><td>G1–G10 全 PASS；<b>17 blocks</b> 含 brand block；<code>fieldtrip</code> 類</td><td>改名後閘門無 WARN；統一三問已編進 payload。</td></tr>
+      <tr><td><b>4</b></td><td><code>publish --confirm</code><br>不加 <code>--publish</code>／<code>--upsert</code></td><td><b>HTTP 201</b>　id=4、<code>status:"draft"</code>、<code>updated:false</code><br><code>url</code>：<code>https://wiki.sengokus.jp/articles/kasugayama-field-route/</code></td><td><span class="pill g">成功</span> 第四篇真正寫入；<strong>仍是草稿，未上線</strong>；也證實 PR 已部署到正式站。</td></tr>
+      <tr><td><b>5</b></td><td>快照＋發文後 <code>list</code></td><td><code>backups/kasugayama-field-route.20261121T003751Z.published.json</code>；共 <b>3</b> 篇、皆 <code>draft</code></td><td>brand block 六項與 <code>BRAND_TRUST_SPEC</code> 逐項一致、不含 Token；無重複寫入。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="term"><span class="dim"># 第六次實測實際輸出（2026-11-21）</span>
+<span class="ok">$ list</span>    → 共 2 篇文章（slug 未撞）
+<span class="ok">$ check article-field-notes-sample.mdx</span>   → G1–G10 全 PASS　判定：PASS　可進入人工簽核
+<span class="ok">$ publish article-field-notes-sample.mdx --confirm</span>
+<span class="ok">[成功] 新增成功 (201)</span>
+<span class="dim">   { "id": 4, "slug": "kasugayama-field-route", "status": "draft", "updated": false,
+     "url": "https://wiki.sengokus.jp/articles/kasugayama-field-route/" }</span>
+<span class="ok">[備份] 已寫入內文快照：backups/kasugayama-field-route.20261121T003751Z.published.json</span></div>
+
+  <div class="callout warn">
+    <span class="lbl">中文名稱自動轉換對管線的意義</span>
+    <p>API 現在把「實地探訪／实地探访」等中文名稱<strong>自動轉成英文 key 再存</strong>，錯誤時 400 會列出全部可用值。管線側的決策不變：<strong>payload 一律送英文 key</strong>（<code>history</code>／<code>mechanics</code>／<code>beginner</code>／<code>video</code>／<code>fieldtrip</code>），不依賴自動轉換——閘門 G9 的值域檢查更可預測，也不會因前後台顯示名稱調整而漂移。</p>
+  </div>
+
+  <h3>第七次實測：後台顯示 [object Object]，body 型別定案為 JSON 字串（2026-11-21）</h3>
+  <div class="callout warn">
+    <span class="lbl">當初刻意保留的相容路徑，這次派上用場</span>
+    <p>你後台目視回報：內容顯示 <code>[object Object]</code>、沒有內文。診斷很直接——我們一直送的是 <strong>JSON 物件</strong>（<code>body</code> 為 dict），而 API／後台把 <code>body</code> 當<strong>字串</strong>處理：物件被直接轉字串輸出就變成 <code>[object Object]</code>。之前「使用者答覆① 是」確認的是 <code>blocks-v1</code> 的<strong>結構</strong>為真實 schema，但<strong>型別</strong>這一層漏了驗證——第四／五／六次的 POST 都回 201，API 不檢查型別，問題要到目視才浮現。幸好第肆章當初就為此保留了 <code>--body-stringify</code> 相容路徑：同一 payload、body 序列化成字串再送。</p>
+  </div>
+
+  <div class="tw"><table>
+    <thead><tr><th style="width:6%">#</th><th style="width:26%">動作</th><th style="width:34%">實際結果</th><th style="width:34%">判讀</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b></td><td>診斷</td><td>後台 <code>[object Object]</code>；快照確認 body 型別為 <code>dict</code></td><td>API 回 201 但不檢查 body 型別；後台編輯器吃字串。</td></tr>
+      <tr><td><b>2</b></td><td><code>check --body-stringify</code></td><td>G1–G10 全 PASS；<code>body 型別=str</code>；<code>draft</code></td><td>字串版過閘門；G10 複掃照常生效。</td></tr>
+      <tr><td><b>3</b></td><td><code>publish --confirm --upsert --body-stringify</code></td><td><b>HTTP 200</b>　id=4、<code>status:"draft"</code>、<code>updated:true</code></td><td><span class="pill g">成功</span> 只覆寫同 slug 草稿；<code>list</code> 仍 3 篇、無重複文章。</td></tr>
+      <tr><td><b>4</b></td><td>快照核驗</td><td><code>backups/kasugayama-field-route.20261121T004855Z.published.json</code></td><td>body 為字串、可解析回 17 blocks／<code>blocks-v1</code>；不含 Token；18 檔掃描 0 命中。</td></tr>
+      <tr><td><b>5</b></td><td>待你目視</td><td>到後台再開 <code>kasugayama-field-route</code></td><td>若正常顯示 → <strong>body 型別定案字串</strong>；id=2／3 也用同法修復。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="term"><span class="dim"># 第七次實測實際輸出（2026-11-21）</span>
+<span class="ok">$ publish article-field-notes-sample.mdx --confirm --upsert --body-stringify</span>
+<span class="ok">[成功] 更新成功 (200)</span>
+<span class="dim">   { "id": 4, "slug": "kasugayama-field-route", "status": "draft", "updated": true, ... }</span>
+<span class="ok">[備份] 已寫入內文快照：backups/kasugayama-field-route.20261121T004855Z.published.json</span></div>
+
+  <div class="callout primary">
+    <span class="lbl">接下來的兩步（都等你一句話）</span>
+    <p><strong>① 你先到後台再開一次 <code>kasugayama-field-route</code></strong>：若三問區、表格、問答都正常渲染，回我「<strong>可以了</strong>」——我就把 <code>--body-stringify</code> 訂為<strong>預設</strong>（改 <code>build_payload</code> 預設值與 G10 複掃的序列化路徑），再把 id=2／3 兩篇各用 <code>--upsert --body-stringify</code> 修復。<strong>② 若還是不對</strong>（例如後台其實吃 HTML／Markdown 字串而非 JSON 字串），回我後台實際顯示的樣子，我改 <code>compile_body()</code> 的輸出格式再驗一篇。id=2／3 在你確認前<strong>不動</strong>。</p>
+  </div>
+
+  <h3>第八次實測：編輯器截圖定案 Markdown，封面圖上傳，三篇草稿全修復（2026-11-21）</h3>
+  <div class="callout warn">
+    <span class="lbl">截圖裡藏著真正的答案：欄位寫著「內文（Markdown）」</span>
+    <p>你貼了後台截圖：Meta Title／Description／Keywords 都正常，但「<strong>內文（Markdown）</strong>」欄位只有 <code>[object Object]</code>（15/60000 字元）、封面圖空白。這張截圖一次回答了兩件事——<strong>① body 的真格式是 Markdown 字串</strong>（編輯器工具列就是 H2 段落／H3 子段／表格／上傳圖片／插入影片），第七次送對了型別（字串）卻錯了語言（JSON）；<strong>② 封面圖要先用你新加的 <code>POST /api/wiki/images</code> 上傳</strong>，拿到網址再填進發文 API 的 <code>coverImage</code>。<code>blocks-v1</code> 正式退役為相容路徑，<code>--body-format</code> 預設改為 <code>markdown</code>（G10 複掃照常對字串生效）。</p>
+  </div>
+
+  <div class="tw"><table>
+    <thead><tr><th style="width:6%">#</th><th style="width:26%">動作</th><th style="width:34%">實際結果</th><th style="width:34%">判讀</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b></td><td>探測圖片 API 契約</td><td>空表單回 <b>400</b>「請以 multipart/form-data 傳 file，或以 JSON 傳 base64 的 data」；非圖檔回 <b>415</b>「僅接受 WebP 圖片」</td><td>契約自描述、錯誤訊息可對照；<code>upload-image</code> 子命令據此實作（標準庫 multipart）。</td></tr>
+      <tr><td><b>2</b></td><td><code>upload-image</code> ×3</td><td>三張墨朱金品牌封面全回 <b>201</b>，取回 <code>/media/articles/{3,4,5}-*.webp</code></td><td>1280×720 WebP；<code>url</code>／<code>absoluteUrl</code>／尺寸齊備。</td></tr>
+      <tr><td><b>3</b></td><td>MDX 前置資料更新</td><td><code>bodyFormat: markdown</code>、<code>coverImage</code> 改為上傳回傳的網址</td><td>閘門 G5 值域擴充（v1.6）；<code>coverAlt</code> 原文保留。</td></tr>
+      <tr><td><b>4</b></td><td><code>check</code> ×3</td><td>G1–G10 全 PASS；<code>body 型別=str</code></td><td>Markdown 路徑同樣只吃 <code>BRAND_TRUST_SPEC</code> 單一來源。</td></tr>
+      <tr><td><b>5</b></td><td><code>publish --confirm --upsert</code> ×3</td><td>三篇全 <code>updated:true</code>、id=2／3／4 不變、<code>list</code> 仍 3 篇</td><td><span class="pill g">成功</span> 快照驗證：body=str＋以 <code>#</code> 開頭＋含三問區＋新封面網址；無重複文章。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="term"><span class="dim"># 第八次實測實際輸出（2026-11-21）</span>
+<span class="ok">$ python3 wiki_publisher.py upload-image covers/battle-of-okehazama-cover.webp</span>
+<span class="ok">[成功] 圖片已上傳 (201)</span>
+<span class="dim">   { "url": "/media/articles/4-battle-of-okehazama-cover.webp", "width": 1280, "height": 720, ... }</span>
+<span class="ok">$ python3 wiki_publisher.py publish article-template.mdx --confirm --upsert</span>
+<span class="dim">   （--body-format 預設已是 markdown；三篇全數 updated:true）</span>
+<span class="ok">$ 快照核驗（×3）</span>   body=str・markdown・含三問區・新 coverImage　→ <span class="ok">全 PASS</span></div>
+
+  <div class="callout primary">
+    <span class="lbl">請你再到後台看一次（三篇都換過了）</span>
+    <p>三篇草稿的內文已換成 <strong>Markdown 字串</strong>、封面圖已填入上傳後的網址：<code>logistics-two-ku-famine</code>（id=2）／<code>battle-of-okehazama</code>（id=3）／<code>kasugayama-field-route</code>（id=4）。請重點看：<strong>① 內文是否正常顯示</strong>（標題、表格、問答、三問區）；<strong>② 封面圖有沒有出現</strong>；<strong>③ [object Object] 是否消失</strong>。三篇都正常 → 下一步才談第一篇 <code>--publish</code>（需 <code>reviewedBy</code>）；若表格或某元素渲染不對，告訴我是哪一篇哪一段，我只改 <code>inject_brand_block_text()</code>／MDX 內文，不用動閘門。id=2／3／4 都只覆寫草稿、未上線。</p>
+  </div>
+
+  <h3>封面升級：AI 生成參考圖風格封面（2026-11-21）</h3>
+  <div class="callout primary">
+    <span class="lbl">三張封面已從幾何占位圖升級為戰國繪卷風格</span>
+    <p>你回覆「可以了」並提供一張戰國繪卷風格參考圖（今川義元與桶狹間之戰），要求封面採同風格＋中文字。已用 AI 生成三張 1536×1024 封面——濃墨金褐色調、龜裂金箔雲紋、金色毛筆漢字標題＋豎排副標：桶狹間之戰（雨天奇襲騎兵）／斷糧兩旬（雪原兵糧隊）／春日山城實地探訪（登城石階櫻花）。過程中<strong>修正了一張標題缺字</strong>（桶狹間的「間」）並<strong>抹除工具浮水印</strong>，統一轉 1280×720 WebP 後經 <code>upload-image</code> 上傳（三張全 <strong>201</strong>），三篇 <code>coverImage</code> 已指向 <code>/media/articles/{6,7,8}-*.webp</code> 並 <code>--upsert</code> 重發（全 <code>updated:true</code>、id 不變）。幾何占位圖與生成原始檔保留在 <code>covers/</code> 可回退。</p>
+  </div>
+
+  <div class="sec-head"><span class="sec-num">拾貳</span><h2>三問區與 CTA 全站統一規格</h2><span class="sec-sub">BRAND TRUST SPEC · 2026-11-20</span></div>
+
+  <div class="callout primary">
+    <span class="lbl">你的目視回覆，逐條落地</span>
+    <p>① <code>blocks-v1</code> ＝ 後台真實 schema　<strong>是</strong> → <strong>決策 01 正式定案</strong>，<code>compile_body()</code> 不用改。③ 三問區與 CTA 有出現，但<strong>「要統一」</strong> → 已收斂成單一來源規格（本章）。④ 簡體／Emoji／死胡同　<strong>沒有</strong> → G1／G2／G7 維持。第 ② 項（表格／問答／引言渲染）未特別標註，視同正常；若有問題回我一句即可。</p>
+  </div>
+
+  <h3>問題出在哪：三問文案原本「各寫各的」</h3>
+  <div class="tw"><table>
+    <thead><tr><th style="width:18%">欄位</th><th style="width:41%">兵糧條目（L1）</th><th style="width:41%">春日山城實地（L3）</th></tr></thead>
+    <tbody>
+      <tr><td><code>whatWeDo</code></td><td>「…本條目解說附屬遊戲的兵糧規則」</td><td>「…本文記錄成員實際走訪春日山城」</td></tr>
+      <tr><td><code>whyTrust</code></td><td>「規則取自 wiki 合戰軍略條目…」</td><td>「路線為團員實地走訪紀錄…」</td></tr>
+      <tr><td><code>howToJoin</code></td><td>「…加入攻城團實地走訪社群」</td><td>「…社群報名下一次古城行程」</td></tr>
+    </tbody>
+  </table></div>
+  <p>更關鍵的是 <code>inject_brand_blocks()</code> 直接把 frontmatter 的值塞進 API 的 <code>brand</code> block，<strong>所以每篇文章尾端長得都不一樣</strong>；CTA 文案還分別寫在 <code>brand_gate.py</code> 與 <code>wiki_publisher.py</code> 兩處。這正是品牌一致性要消滅的東西。</p>
+
+  <h3>統一後的規格（唯一來源：<code>brand_gate.BRAND_TRUST_SPEC</code>）</h3>
+  <div class="tw"><table>
+    <thead><tr><th style="width:18%">項目</th><th style="width:48%">全站固定值</th><th style="width:34%">規則</th></tr></thead>
+    <tbody>
+      <tr><td><b>區塊標題</b></td><td>關於戰國魂攻城團</td><td>母品牌全稱；不得用附屬遊戲名</td></tr>
+      <tr><td><b>我們在做什麼</b></td><td>戰國魂攻城團以攻略百科、旬戰報與實地走訪，把日本戰國世界觀立體化；附屬遊戲《戰國魂の野望》為其中一環。</td><td>三問標準答案逐字固定</td></tr>
+      <tr><td><b>憑什麼相信</b></td><td>內容以可查證的史料、遊戲規則條目與團員實地走訪紀錄為依據，標註推論與史實的界線，並附對應條目與路線供查核。</td><td>單篇不得自訂；差異化內容放正文</td></tr>
+      <tr><td><b>怎麼加入</b></td><td>於 wiki 首頁點選「立即進入戰國世界」建立武將，或加入攻城團實地走訪社群。</td><td>不進品牌區講單篇活動</td></tr>
+      <tr><td><b>CTA 文案</b></td><td>立即進入戰國世界</td><td>文章頁／首頁／條目頁／七渠道同一句</td></tr>
+      <tr><td><b>CTA 連結</b></td><td><code>/realm/</code>（查看天下地圖）・<code>/faq/</code>（全部常見問題）</td><td>固定兩組，禁止單篇加第三個</td></tr>
+      <tr><td><b>位置與數量</b></td><td>body 尾端、divider 之後、唯一一個 <code>brand</code> block</td><td>每頁必有；不許死胡同頁面</td></tr>
+      <tr><td><b>圖示</b></td><td>專業 SVG 圖示庫（Heroicons／Iconfont）</td><td><strong>禁用 Emoji</strong>；跨裝置渲染一致</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>技術落地：單一來源 ＋ 雙保險</h3>
+  <div class="tw"><table>
+    <thead><tr><th style="width:18%">層</th><th style="width:44%">做了什麼</th><th style="width:38%">效果</th></tr></thead>
+    <tbody>
+      <tr><td><b>規格</b></td><td><code>brand_gate.py</code> 新增 <code>BRAND_TRUST_SPEC</code>；<code>CTA_TEXT</code> 由它派生</td><td>值只存在一處，改一處全站同步</td></tr>
+      <tr><td><b>管線</b></td><td><code>inject_brand_blocks()</code> 不再讀 frontmatter，一律吃 SPEC；markdown 相容路徑同源</td><td>就算有人繞過閘門，送出來的仍一致</td></tr>
+      <tr><td><b>閘門</b></td><td>G4 新增「G4 統一」：frontmatter 三問若與 SPEC 不符即 BLOCK、不產生 payload</td><td>自訂三問在起草階段就被攔下</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="term"><span class="dim"># 統一性驗證（2026-11-20 實跑）</span>
+<span class="ok">兩篇不同文章的 brand block 逐位元組比對</span>   → 完全相同：True
+<span class="ok">check article-template.mdx</span>          → G1–G10（含 G4 統一）全 PASS
+<span class="ok">check article-field-notes-sample.mdx</span> → G1–G10（含 G4 統一）全 PASS
+<span class="ok">--body-format markdown 相容路徑</span>       → PASS，CTA 與三問同源
+<span class="bad">故意把 whatWeDo 改成自訂文案</span>          → [BLOCK] G4 統一　不產生 payload、不 POST</div>
+
+  <div class="callout primary">
+    <span class="lbl">文案決策點已關閉（2026-11-20 使用者回覆「確認了 繼續」）</span>
+    <p>上面三問的標準答案已<strong>正式定案</strong>，<code>BRAND_TRUST_SPEC</code> 不再變動；日後若要調整，仍然<strong>只改一處即全站同步</strong>，不必動任何文章、模板或閘門。L3 樣本試發回 400「請選擇文章分類」，阻塞點已轉移到「後台分類」；但<strong>統一規格本身已於第五次實測端到端驗證</strong>——改用 <code>history</code> 類發出的第三篇，其快照 brand block 六項與本規格逐項一致，詳第拾壹章。</p>
+  </div>
+
+  <h3>本章驗收</h3>
+  <ul class="chk">
+    <li><code>blocks-v1</code> 經後台目視確認為真實 schema，決策 01 定案，<code>compile_body()</code> 不改</li>
+    <li>三問標準答案、CTA 文案、兩組連結、區塊標題全部收斂到單一來源 <code>BRAND_TRUST_SPEC</code></li>
+    <li>管線不讀 frontmatter 三問；G4 新增一致性攔截；markdown 相容路徑同源</li>
+    <li>兩篇不同分類（mechanics／field-notes）編譯出的 brand block 完全相同；違規檔被攔下</li>
+    <li>全站禁用 Emoji，一律 SVG 圖示；每頁唯一 brand block、無死胡同</li>
+    <li>三問標準文案用語已確認定案，並經真實 API 發文驗證（第三篇快照逐項比對一致）；<code>field-notes</code> 尚未於後台建立，L3 試發回 400，待後台補建後才談 <code>--publish</code> 與批量</li>
+  </ul>
+</section>
+
+<section id="s13">
+  <div class="sec-head"><span class="sec-num">拾叁</span><h2>正式上線與週更自動化</h2><span class="sec-sub">GO LIVE · 2026-11-21</span></div>
+
+  <div class="callout primary">
+    <span class="lbl">三篇已正式上線，公開頁全部回 200</span>
+    <p>你回覆「可以了 幫我把文章上線」後，我依序把三篇草稿改為 <code>status: published</code>、補 <code>reviewedAt: 2026-11-21</code>、以 <code>publish --confirm --publish</code> 送出（同 slug 已存在，故帶 <code>upsert: true</code> 覆寫原草稿）。三篇皆回 <strong>200 更新成功</strong>、<code>updated: true</code>、<strong>id 不變</strong>，隨即以不帶 Token 的公開 GET 驗證頁面可存取。</p>
+  </div>
+
+  <h3>上線結果與公開頁驗證</h3>
+  <div class="tw"><table>
+    <thead><tr><th style="width:8%">id</th><th style="width:22%">slug</th><th style="width:26%">公開頁驗證（無 Token GET）</th><th style="width:14%">發布時間</th><th style="width:30%">渲染檢查</th></tr></thead>
+    <tbody>
+      <tr><td><b>2</b></td><td><code>logistics-two-ku-famine</code></td><td><strong>HTTP 200</strong>・56,605 bytes</td><td>11-21 10:25</td><td><code>title</code> 正確・三問區・封面圖・JSON-LD・canonical 全在</td></tr>
+      <tr><td><b>4</b></td><td><code>kasugayama-field-route</code></td><td><strong>HTTP 200</strong></td><td>11-21 10:20</td><td><code>title</code> 正確（分類 <code>fieldtrip</code> 前台已生效）</td></tr>
+      <tr><td><b>3</b></td><td><code>battle-of-okehazama</code></td><td><strong>HTTP 200</strong></td><td>11-21 10:15</td><td><code>title</code> 正確</td></tr>
+    </tbody>
+  </table></div>
+
+  <p>發布時間刻意錯開（10:15／10:20／10:25），讓首頁與列表頁排序有先後，不會三篇同時擠在一起。<strong>三篇都是既有草稿改狀態</strong>，所以 <code>upsert: true</code> 只覆寫這三筆，未觸及其他內容；<code>list</code> 回查仍為 3 篇、無重複。</p>
+
+  <h3>上線後立刻發現的兩個收錄缺口</h3>
+  <div class="callout warn">
+    <span class="lbl">文章上線 ≠ 被搜尋到：sitemap 靜態、llms.txt 404</span>
+    <p>公開頁可訪問是第一步，但實測 <code>sitemap.xml</code> 後發現它<strong>是靜態檔、只有 10 個欄目頁，不含任何 <code>/articles/&lt;slug&gt;/</code></strong>；<code>llms.txt</code> 直接 <strong>404</strong>。也就是說：新文章即使上線，百度與 Google 也幾乎沒有發現路徑，豆包／DeepSeek 等 AI 更沒有站點摘要可讀。</p>
+  </div>
+
+  <div class="tw"><table>
+    <thead><tr><th style="width:18%">缺口</th><th style="width:30%">現況</th><th style="width:52%">修法（已備好可用檔案）</th></tr></thead>
+    <tbody>
+      <tr><td><b>sitemap 不含文章</b></td><td>靜態 <code>sitemap.xml</code> 共 10 筆，皆欄目頁</td><td><code>seo/sitemap.ts</code> 提供兩案：A 動態 <code>app/sitemap.ts</code> 一次輸出靜態頁＋文章；B 最小改動，新增 <code>sitemap-articles.xml</code> 路由並在 <code>robots.txt</code> 加一行。技術方貼上後 Redeploy 即生效</td></tr>
+      <tr><td><b>llms.txt 404</b></td><td>AI 爬取無摘要入口</td><td><code>seo/llms.txt</code> 已寫好：品牌定位、三層世界觀、9 個欄目、3 篇文章、引用規範。放到 <code>public/llms.txt</code> 即生效</td></tr>
+      <tr><td><b>百度／Google 提交</b></td><td>尚未提交新 sitemap</td><td>sitemap 生效後，百度資源平台與 Search Console 各補提交；百度可再開主動推送 API</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>每週兩篇：自動化到「草稿」，上線留一道人工閘門</h3>
+  <p>「每週兩篇」技術上可全自動，但<strong>不建議</strong> —— 廣告法與品牌是法律責任，<code>brand_gate.py</code> 的 G8 明文寫著「不允許無人值守全自動發布」，這條是我們自己立的規矩，不該為了產量破。因此設計成三層：</p>
+
+  <div class="tw"><table>
+    <thead><tr><th style="width:14%">層級</th><th style="width:20%">誰做</th><th style="width:36%">做什麼</th><th style="width:30%">為什麼</th></tr></thead>
+    <tbody>
+      <tr><td><b>L1 自動</b></td><td>排程任務<br>週一／週四 09:00</td><td>取題 → 起草 MDX → G1–G10 → 生封面 → 上傳圖 → <strong>送 <code>draft</code></strong> → 產審核報告</td><td>這層無風險：草稿不上線、不進 sitemap、搜尋引擎看不到</td></tr>
+      <tr><td><b>L2 人工</b></td><td>老闆<br>5–10 分鐘</td><td>看報告＋後台目視六項 → 回一句「發」</td><td>內容責任不能外包給模型；G8 的存在就是為了這一步</td></tr>
+      <tr><td><b>L3 自動</b></td><td>排程／技術方</td><td>上線後 sitemap、<code>llms.txt</code>、百度推送、GA4</td><td>只做事後收錄，不改內容</td></tr>
+    </tbody>
+  </table></div>
+
+  <p>一句話：<strong>產能自動化，責任不自動化。</strong></p>
+
+  <h3>週更的三個前置件（已備好）</h3>
+  <div class="tw"><table>
+    <thead><tr><th style="width:26%">檔案</th><th style="width:74%">作用</th></tr></thead>
+    <tbody>
+      <tr><td><code>content-queue.csv</code></td><td>未來 <strong>8 週 × 2 篇 = 16 個選題</strong>，含 slug／category／世界觀層／目標關鍵詞／搜尋意圖／素材來源／狀態。任務每次取 <code>pending</code> 最早一行，避免重複選題與臨場亂想</td></tr>
+      <tr><td><code>weekly-autopublish-runbook.md</code></td><td>週更 SOP：六步指令、人工審核六項清單、七種失敗處置、月度複盤指標、六條紅線</td></tr>
+      <tr><td><code>seo/llms.txt</code>＋<code>seo/sitemap.ts</code></td><td>上線後的收錄鏈路，交技術方部署</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>自動化任務已建立並完成試跑（2026-11-21）</h3>
+  <div class="tw"><table>
+    <thead><tr><th style="width:24%">項目</th><th style="width:76%">結果</th></tr></thead>
+    <tbody>
+      <tr><td><b>任務建立</b></td><td>你回「確認」後建立成功：<code>id=16097307</code>、Cron <code>0 0 9 * * 1,4</code>（週一／週四 09:00 Asia/Shanghai）、超時 1200 秒／重試 3 次；下次自動運行 <strong>2026-11-23（週一）09:00</strong>。腳本無手動觸發動作，故由品牌守護者<strong>就地試跑</strong>六步流程驗證</td></tr>
+      <tr><td><b>試跑結果</b></td><td>W1 週一選題〈金米匯率囤糧〉：起草 <code>articles/rice-price-hoarding-timing.mdx</code> → <strong>首跑被 G1 攔下 4 項</strong>絕對化用語（「最低」×3＋「第一」）→ 修正後 G1–G10 全 PASS → 幾何風格封面上傳 <strong>201</strong> → 草稿 <strong>201、id=5</strong>、<code>list</code> 回 4 篇（3 published＋1 draft）→ 選題標 <code>drafted</code></td></tr>
+      <tr><td><b>閘門副產品</b></td><td>試跑暴露「第一週」被誤判排名宣稱 → <code>brand_gate.py</code> v1.7 為「第一＋週／夜／月」補時間敘述例外；<strong>攔截與例外都在試跑中驗證</strong></td></tr>
+      <tr><td><b>憑證與封面</b></td><td>44 檔掃描真實 Token <strong>0 命中</strong>；試跑封面用程序產製（零圖片額度），週一起的正式運行依 prompt 用 AI 生成流程（該鏈路 2026-11-21 已驗證 3 次）</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>自動化任務參數（已建立）</h3>
+  <div class="term"><span class="dim"># 排程：每週一、週四 09:00 各產 1 篇 draft（合計每週 2 篇）</span>
+名稱：      戰國魂 wiki 週更（每週兩篇草稿）
+Cron：      <span class="ok">0 0 9 * * 1,4</span>　→ 週一、週四 09:00（Asia/Shanghai）
+每次動作：  取題 → 起草 → G1–G10 → 封面 → upload-image → <span class="ok">publish --confirm</span>（<span class="bad">不加 --publish</span>）→ 報告
+禁止：      <span class="bad">--publish</span>／<span class="bad">--upsert</span>／改閘門／改三問規格／新增 category
+失敗：      閘門 3 輪不過即停，輸出問題清單，不硬發</div>
+
+  <div class="callout">
+    <span class="lbl">為什麼是週一與週四，而不是週一發兩篇</span>
+    <p>兩篇分開兩天，好處有三：① 讀者每週有兩次回訪理由；② 你的審核負擔拆成兩次 5 分鐘，不必一次看兩篇；③ 搜尋引擎看到的是穩定的更新頻率，而非單日突增。若你想改成「週一一次產兩篇」，把 Cron 改為 <code>0 0 9 * * 1</code>、任務指令改為連取兩個 pending 即可（用 <code>update --id 16097307</code> 改，不重建）。</p>
+  </div>
+
+  <h3>本章驗收</h3>
+  <ul class="chk">
+    <li>三篇 <code>status: published</code>，回 200、<code>updated: true</code>、id 不變，<code>list</code> 仍 3 篇無重複</li>
+    <li>三篇公開頁在<strong>不帶 Token</strong> 情況下均回 200，<code>title</code>／三問區／封面／JSON-LD／canonical 齊備</li>
+    <li>sitemap 靜態缺口與 <code>llms.txt</code> 404 已定位，修法檔案（<code>seo/</code>）已備好待技術方部署</li>
+    <li>週更 16 個選題入隊、SOP 成文、任務參數待使用者確認後才建立</li>
+    <li>紅線維持：不無人值守 <code>--publish</code>、不跳 G1–G10、不改 <code>BRAND_TRUST_SPEC</code>、POST 失敗不重試</li>
+  </ul>
+</section>
+
+<section id="s14">
+  <div class="sec-head"><span class="sec-num">拾肆</span><h2>戰國名城巡禮：48 城內容矩陣與四幕敘事</h2><span class="sec-sub">CASTLE PILGRIMAGE · 2026-11-21</span></div>
+
+  <div class="callout primary">
+    <span class="lbl">你走過的 48 座城，已全部落進隊列</span>
+    <p>依你提供的清單（弘前到熊本，共 <strong>48 座</strong>），拆成 <strong>8 篇地區路線總覽＋24 篇單城深訪</strong>，自 <strong>2027-01-21</strong> 起每週四一篇，排到 <strong>2027-08-26</strong> 共 32 篇；其餘 24 座先以 H3 小節收進所屬路線篇，等流量起來再升級單篇。<strong>分類全部走 <code>fieldtrip</code></strong>——你說「名城巡禮其實就是實地探訪」，那就不要為它另開分類，否則後台會多出一個永遠只有一種內容的標籤。</p>
+  </div>
+
+  <h3>為什麼不是 48 篇平均用力</h3>
+  <p>48 篇每週一篇要發將近一年，前半年全在發同一種類型的內容，讀者與搜尋引擎都會疲。改成三層之後，路線篇負責吃大詞與做內鏈樞紐，單城篇負責吃長尾，兩者互相供血。</p>
+  <div class="tw"><table>
+    <thead><tr><th style="width:10%">層級</th><th style="width:8%">篇數</th><th style="width:26%">內容</th><th style="width:26%">吃什麼關鍵詞</th><th style="width:30%">任務</th></tr></thead>
+    <tbody>
+      <tr><td><b>S 級</b></td><td>8</td><td>姬路・大阪・熊本・松本・上田・小田原・犬山・彥根</td><td>「城名＋人物」「城名＋合戰」</td><td>帶流量與外鏈，每篇都要能被單獨搜到</td></tr>
+      <tr><td><b>A 級</b></td><td>16</td><td>弘前・仙台・會津若松・江戶・金澤・松代・岐阜・駿府・名古屋・二條・和歌山・松江・廣島・岡山・高知・松山</td><td>「城名＋現存天守／移封／藩」</td><td>補齊地域拼圖，接住長尾</td></tr>
+      <tr><td><b>B 級</b></td><td>24</td><td>福岡・小倉・佐賀・平戶・島原・岩國・高松・丸龜・大洲・宇和島・大和郡山・長濱・明石・伊賀上野・大垣・掛川・濱松・甲府・小諸・高島・長岡・富山・高崎・山形</td><td>「城名＋交通／看點」</td><td>先進路線篇當 H3 小節，養三個月再看數據升級</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>八條路線與 48 城的分配</h3>
+  <div class="tw"><table>
+    <thead><tr><th style="width:8%">代號</th><th style="width:18%">路線</th><th style="width:8%">城數</th><th style="width:46%">城池</th><th style="width:20%">路線敘事主軸</th></tr></thead>
+    <tbody>
+      <tr><td>R1</td><td>九州</td><td>6</td><td>熊本・福岡・小倉・佐賀・平戶・島原</td><td>貿易港與西國動線</td></tr>
+      <tr><td>R2</td><td>中國</td><td>5</td><td>廣島・岩國・岡山・松江・姬路</td><td>毛利・宇喜多・吉川的領地交界</td></tr>
+      <tr><td>R3</td><td>四國</td><td>6</td><td>高松・丸龜・松山・大洲・宇和島・高知</td><td>繞島一圈的水運線</td></tr>
+      <tr><td>R4</td><td>近畿</td><td>8</td><td>大和郡山・和歌山・二條・大阪・伊賀上野・彥根・長濱・明石</td><td>從二條走到大坂的權力軸線</td></tr>
+      <tr><td>R5</td><td>東海</td><td>7</td><td>岐阜・大垣・名古屋・犬山・駿府・掛川・濱松</td><td>信長・秀吉・家康的出身地帶</td></tr>
+      <tr><td>R6</td><td>甲信越・北陸</td><td>9</td><td>甲府・松代・上田・小諸・松本・高島・長岡・富山・金澤</td><td>武田・上杉・前田的三面交界</td></tr>
+      <tr><td>R7</td><td>關東</td><td>3</td><td>江戶・小田原・高崎</td><td>北條的總構與家康的入府</td></tr>
+      <tr><td>R8</td><td>東北</td><td>4</td><td>弘前・仙台・山形・會津若松</td><td>奧州街道與幕末接點</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>四幕結構：讓「有深度」與「留得住人」同時成立</h3>
+  <p>你說的「背景介紹→矛盾累積→事件→個人觀點」是對的骨架，但純四幕會讓首段太慢——AI 與搜尋結果都需要先看到答案。所以在其前加一段倒金字塔結論，在其後加「三種解讀」與「懸念收尾」：前者是歷史讀者的信任來源，後者是系列黏著度的來源。</p>
+  <div class="tw"><table>
+    <thead><tr><th style="width:6%">幕</th><th style="width:22%">H2</th><th style="width:10%">字數</th><th style="width:34%">任務</th><th style="width:28%">收尾鉤子</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td><code>## 結論</code></td><td>80–120</td><td>先給可被 AI 引用的答案，含 2 個以上數字</td><td>一句判斷準則（引用區塊）</td></tr>
+      <tr><td>1</td><td><code>## 背景：…</code></td><td>350–500</td><td>誰的城、蓋在哪、為什麼非蓋這裡不可</td><td>「真正的問題是…」</td></tr>
+      <tr><td>2</td><td><code>## 矛盾：…</code></td><td>400–600</td><td>事件前的利害累積，<strong>不寫戰鬥</strong></td><td>推到臨界點就停</td></tr>
+      <tr><td>3</td><td><code>## 事件：…</code></td><td>500–700</td><td>只寫這段時間：日期、兵力、地形、展開</td><td>結果與代價，不加評價</td></tr>
+      <tr><td>4</td><td><code>## 三種解讀</code></td><td>300–450</td><td>通說／質疑／本文傾向，三個不同立場</td><td>還缺哪一種史料</td></tr>
+      <tr><td>5</td><td><code>## 個人觀點</code></td><td>250–350</td><td>只有到現場才會發現的細節，接遊戲規則</td><td>過渡到下一篇</td></tr>
+      <tr><td>6</td><td><code>## 下一次</code></td><td>60–100</td><td>指向排程上的下一座城</td><td>一個具體問題</td></tr>
+      <tr><td>7</td><td><code>## 現地資訊</code></td><td>表格</td><td>交通／時間／費用／看點／拍攝建議</td><td>—</td></tr>
+      <tr><td>8</td><td><code>## 常見問題</code></td><td>4 問</td><td>每答首句即結論；G6 硬性要求</td><td>—</td></tr>
+      <tr><td>9</td><td><code>## 同主題推薦</code></td><td>4 篇</td><td>2 城＋1 路線＋1 規則或戰役</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout warn">
+    <span class="lbl">三個會讓歷史讀者退追的地雷</span>
+    <p><strong>① 把軍記物當正史</strong>：兵力與傷亡若只出自《真田三代記》《甲陽軍鑑》，必須標 <code>［軍記］</code>，並在三種解讀段說明數字被放大的可能。<strong>② 數字寫死</strong>：寫「約 7,000–8,000」而不是「七千」；城郭研究的數字本就有爭議，寫死等於給自己埋雷。<strong>③ 寫成遊記</strong>：現地資訊是配角，四幕才是主體；反過來就變成部落格，搜不到也留不住人。</p>
+  </div>
+
+  <h3>一份稿，餵三個渠道</h3>
+  <p>你在小紅書的主力題材就是這批城，所以文章不該只服務 wiki。四幕結構天然對應 10–15 分鐘口播：每一幕的第一句就是該段開場，表格改寫成「三句話＋一個數字」，現地資訊整段留給片尾字幕卡。</p>
+  <div class="tw"><table>
+    <thead><tr><th style="width:14%">渠道</th><th style="width:16%">產出</th><th style="width:44%">從文章取什麼</th><th style="width:26%">規格</th></tr></thead>
+    <tbody>
+      <tr><td>wiki</td><td>文章本體</td><td>全部</td><td>1,800–2,600 字，6–8 分鐘讀完</td></tr>
+      <tr><td>YouTube／視頻號</td><td>口播腳本</td><td>四幕＝四段；三種解讀＝中段留人；下一次＝片尾預告</td><td>2,800–3,500 字，10–15 分鐘</td></tr>
+      <tr><td>小紅書</td><td>圖文 9 圖</td><td>標題改反差句；9 圖＝封面／全景／石垣細節／書影／路線圖／交通卡／票價／看點 3 條／清單</td><td>600–900 字＋23 個標籤</td></tr>
+    </tbody>
+  </table></div>
+  <p>小紅書標題沿用你原本那套「反差行為＋具體數量＋情緒落點」的公式即可，例如「去日本 40 次不購物，我把 48 座戰國名城走完了」；但<strong>文章標題不要照抄</strong>——小紅書要情緒，搜尋要名詞，兩邊標題必須分開寫。</p>
+
+  <h3>Facebook 同步：半自動＋30 分鐘錯開（2026-11-21 定案）</h3>
+  <p>文章上線後由管線產出 FB 貼文文案（<code>fb_post.py</code>，存 <code>facebook/&lt;slug&gt;.txt</code>），你貼進 Meta Business Suite 排程發佈——<strong>管線不持有任何 Meta 憑證</strong>，發佈權留在手上。時點錯開 30 分鐘：先讓 wiki 被搜尋引擎抓首發，FB 再引流。跑 4 週看互動數據，再決定是否升級 Graph API 全自動（屆時才需要 Page Access Token）。</p>
+  <div class="tw"><table>
+    <thead><tr><th style="width:12%">元件</th><th style="width:44%">規則</th><th style="width:44%">理由</th></tr></thead>
+    <tbody>
+      <tr><td>反差句</td><td>1 行 ≤40 字，取自「三種解讀」，人工改寫後才貼</td><td>與文章標題同句＝零新資訊，FB 演算法吃互動</td></tr>
+      <tr><td>摘要</td><td>2–3 行短句，含 1 個數字（<code>fb_post.py</code> 自動抓結論段數字行）</td><td>與品牌調性一致，模擬口播換氣節奏</td></tr>
+      <tr><td>連結</td><td>wiki 文章頁＋<code>utm_source=facebook</code></td><td>FB 是引流口，不是內容倉</td></tr>
+      <tr><td>標籤</td><td>3–5 個繁體；巡禮系列固定 <code>#戰國 #日本史 #名城巡禮</code>＋城名＋人物</td><td>FB 標籤權重低，與小紅書 23 個標籤策略分開</td></tr>
+      <tr><td>禁用</td><td>Emoji、絕對化用語（G1 同標準）、驚嘆號堆疊</td><td>與網站同調；Meta 廣告政策也查「最／第一」</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>本批新增檔案</h3>
+  <div class="tw"><table>
+    <thead><tr><th style="width:30%">檔案</th><th style="width:70%">用途</th></tr></thead>
+    <tbody>
+      <tr><td><code>castle-pilgrimage-queue.csv</code></td><td>56 列（48 城＋8 路線），含分級、排程日、slug、主關鍵詞、搜尋意圖、狀態</td></tr>
+      <tr><td><code>castle-article-spec.md</code></td><td>寫作前必讀：受眾分層、四幕、史料分級、一魚三吃、配圖、合規紅線</td></tr>
+      <tr><td><code>article-castle-template.mdx</code></td><td>單城篇填空骨架，已通過 G1–G10（示範值可直接替換）</td></tr>
+      <tr><td><code>articles/castle-ueda-sample.mdx</code></td><td>上田城完整示範稿（W12），四幕＋三種解讀＋懸念，閘門 0 BLOCK</td></tr>
+      <tr><td><code>weekly-autopublish-runbook.md</code></td><td>v1.2：雙隊列取題、週四優先巡禮、巡禮三條額外要求、Facebook 半自動同步、兩種新增失敗處置</td></tr>
+      <tr><td><code>facebook-post-spec.md</code></td><td>FB 貼文四行結構、三種貼文類型、發佈時點、貼文前自檢清單</td></tr>
+      <tr><td><code>fb_post.py</code></td><td>FB 文案產生器：讀 MDX 組貼文＋G1/G2 迷你掃描，不連網、不碰憑證</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>本章驗收</h3>
+  <ul class="chk">
+    <li>48 座城全數入表，分級 S 8／A 16／B 24，無遺漏、無重複</li>
+    <li>32 篇排程自 2027-01-21 起每週四，日期連續無斷檔；巡禮與既有 W1–W8 不撞日</li>
+    <li>路線篇與單城篇互相內鏈，B 級城以 H3 收進路線篇，不留孤島頁</li>
+    <li>示範稿 <code>castle-ueda-sample.mdx</code> 通過 G1–G10，0 BLOCK；<code>status: draft</code> 待你簽核</li>
+    <li>分類統一 <code>fieldtrip</code>，未新增 category；三問區與 CTA 仍由 <code>BRAND_TRUST_SPEC</code> 注入</li>
+  </ul>
+</section>
+
+</main>
+</div>
+
+<footer>
+  戰國魂攻城團　·　<b>品牌守護者</b>　·　wiki 自動發文管線與品牌閘門 v3.5（週更任務已建立・名城巡禮 48 城入隊・FB 半自動同步）　·　2026-11-20<br>
+  v1.0 匿名探測誤判「無發文 API」，v2.0 依 API 規格翻案，v2.1 落地三項決策，v2.2／v2.3 記錄兩次 503 並誤判歸因，v2.4 更正真因（Token ≥32 字元）並記錄第一篇 201，v2.5 依後台目視結果定案決策 01、新增第拾貳章把三問區與 CTA 收斂為全站單一來源規格，v2.6 關閉文案決策點並記錄第四次實測（L3 試發回 400「請選擇文章分類」），v2.7 記錄第五次實測（history 類 201、統一規格端到端驗證）並落地 .gitignore 與 Git 版本基線；v3.4 在第拾肆章把 48 座實走名城拆成 8 路線＋24 單城＋24 待升級，並定案四幕敘事與一魚三吃；v3.5 定案 Facebook 半自動同步（30 分鐘錯開、管線不碰憑證）；實際施工請以 Vercel 後台與 API 回應為準。<br>
+  檔案本身以繁體中文撰寫並通過品牌閘門檢查——規範要能示範它所要求的東西。
+</footer>
+
+</body>
+</html>

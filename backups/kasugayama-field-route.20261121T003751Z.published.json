@@ -1,0 +1,175 @@
+{
+  "_meta": {
+    "snapshotAt": "20261121T003751Z",
+    "sourceMdx": "article-field-notes-sample.mdx",
+    "adapter": "blocks-v1",
+    "apiResponse": {
+      "id": 4,
+      "slug": "kasugayama-field-route",
+      "status": "draft",
+      "updated": false,
+      "url": "https://wiki.sengokus.jp/articles/kasugayama-field-route/"
+    },
+    "note": "內文備份；含完整 body JSON。不含 Token。請連同 .mdx 一起進 Git。"
+  },
+  "payload": {
+    "title": "春日山城實地探訪：沿著補給動線走一趟上杉的城",
+    "slug": "kasugayama-field-route",
+    "category": "fieldtrip",
+    "body": {
+      "format": "blocks-v1",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "結論"
+        },
+        {
+          "type": "paragraph",
+          "text": "春日山城登城路線約 3.2 公里，海拔落差近 180 公尺。沿著這條路走一趟，會比讀十頁規則更快理解《戰國魂の野望》為什麼要設「中繼城屯糧」：山路每隔約 400 至 600 公尺才出現一處可歇腳的平坦地，正好對應遊戲裡每一旬的行軍消耗與補給節點。"
+        },
+        {
+          "type": "quote",
+          "text": "判斷準則：把「一處平坦地」想成「一座中繼城」，實地路線就是一條被具體化的兵糧動線。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "路線分段與對應規則"
+        },
+        {
+          "type": "table",
+          "header": [
+            "路段",
+            "實地觀察",
+            "對應遊戲規則"
+          ],
+          "rows": [
+            [
+              "登城口至中腹",
+              "約 1.1 公里，連續上坡",
+              "行軍距離計入該旬兵糧消耗"
+            ],
+            [
+              "中腹平坦地",
+              "約 3 處可容納隊伍停留",
+              "中繼城屯糧，可預存兩旬份"
+            ],
+            [
+              "本丸遺址",
+              "海拔約 180 公尺，視野開闊",
+              "攻城階段，圍城進度與士氣"
+            ],
+            [
+              "下山返程",
+              "約 1.4 公里，需另計一旬",
+              "回撤要再付一次行軍消耗"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "走訪時我們把每一段記成一旬，回來對照 wiki 的[合戰軍略](/battle/)條目，發現「第三階段對峙最容易斷糧」這句在現地特別有感覺：人已經離開補給點，又還沒到達本丸，正是最尷尬的位置。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "三件帶回給團員的事"
+        },
+        {
+          "type": "orderedList",
+          "items": [
+            "中繼城不是選配：實地沒有第二條捷徑，遊戲裡省掉屯糧等於把自己放進連續兩旬斷糧的風險。",
+            "秋收春荒有畫面：山間聚落腹地狹小，可耕地有限，能理解為什麼米價在春季會波動。",
+            "史料與推論要分開：步道位置有現地標示可查，但「當年運糧走哪一條」屬推論，本文不寫成定論。"
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "常見問題"
+        },
+        {
+          "type": "qa",
+          "question": "沒有去過現場，讀這篇有用嗎？",
+          "answer": "有用。把 3.2 公里拆成 4 段、每段當一旬，就能直接拿來推演《戰國魂の野望》的行軍與補給排程。"
+        },
+        {
+          "type": "qa",
+          "question": "這篇算史料還是遊記？",
+          "answer": "是實地走訪紀錄。路線與海拔可查證，對 game 規則的對應屬團員觀點，已在上一段標明。"
+        },
+        {
+          "type": "qa",
+          "question": "下一次走訪哪一座城？",
+          "answer": "由攻城團社群投票決定，行程與報名方式公布在 wiki 的招募頁。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "同主題推薦"
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "text": "斷糧兩旬會怎樣？兵糧規則與三種補救做法",
+              "href": "/articles/logistics-two-ku-famine/"
+            },
+            {
+              "text": "野戰五階段：從布陣到天下布武",
+              "href": "/battle/"
+            },
+            {
+              "text": "春日山城城郭圖鑑",
+              "href": "/castles/kasugayama/"
+            },
+            {
+              "text": "新手四步：建立武將到初陣",
+              "href": "/getting-started/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "不由人工撰寫，確保每一篇都不會漏、也不會被改成別的句子。 -->"
+        },
+        {
+          "type": "divider"
+        },
+        {
+          "type": "brand",
+          "heading": "關於戰國魂攻城團",
+          "whatWeDo": "戰國魂攻城團以攻略百科、旬戰報與實地走訪，把日本戰國世界觀立體化；附屬遊戲《戰國魂の野望》為其中一環。",
+          "whyTrust": "內容以可查證的史料、遊戲規則條目與團員實地走訪紀錄為依據，標註推論與史實的界線，並附對應條目與路線供查核。",
+          "howToJoin": "於 wiki 首頁點選「立即進入戰國世界」建立武將，或加入攻城團實地走訪社群。",
+          "cta": "立即進入戰國世界",
+          "links": [
+            {
+              "text": "查看天下地圖",
+              "href": "/realm/"
+            },
+            {
+              "text": "全部常見問題",
+              "href": "/faq/"
+            }
+          ]
+        }
+      ]
+    },
+    "status": "draft",
+    "metaDescription": "從遊戲中的中繼城補給動線，對應到春日山城現地約 3.2 公里的登城路線；附海拔落差、路線分段與實地拍攝建議。",
+    "metaTitle": "春日山城實地探訪路線｜戰國魂攻城團",
+    "metaKeywords": "春日山城,實地探訪,上杉謙信,補給動線,城郭圖鑑",
+    "tags": [
+      "實地探訪",
+      "春日山城",
+      "補給動線",
+      "城郭圖鑑"
+    ],
+    "coverImage": "/images/fieldtrip/kasugayama-route.webp",
+    "coverAlt": "春日山城登城步道與本丸遺址的實地照片",
+    "publishedAt": "2026-12-04T09:00:00+08:00",
+    "upsert": false
+  }
+}

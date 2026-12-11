@@ -1,0 +1,179 @@
+{
+  "_meta": {
+    "snapshotAt": "20261120T151312Z",
+    "sourceMdx": "article-template.mdx",
+    "adapter": "blocks-v1",
+    "apiResponse": {
+      "id": 2,
+      "slug": "logistics-two-ku-famine",
+      "status": "draft",
+      "updated": false,
+      "url": "https://wiki.sengokus.jp/articles/logistics-two-ku-famine/"
+    },
+    "note": "內文備份；含完整 body JSON。不含 Token。請連同 .mdx 一起進 Git。"
+  },
+  "payload": {
+    "title": "斷糧兩旬會怎樣？兵糧規則與三種補救做法",
+    "slug": "logistics-two-ku-famine",
+    "category": "mechanics",
+    "body": {
+      "format": "blocks-v1",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "結論"
+        },
+        {
+          "type": "paragraph",
+          "text": "連續 2 旬斷糧，部隊會全軍崩潰。《戰國魂の野望》的兵糧不是單純的數字條，而是會隨季節、行軍距離與城郭存糧變動的後勤變數；多數新手在第一個冬季之前，就會因為忽略秋收春荒而失去主力。"
+        },
+        {
+          "type": "quote",
+          "text": "判斷準則：看到「兵糧剩餘 0」連續兩旬，就不再考慮進攻，先處理補給。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "規則怎麼算"
+        },
+        {
+          "type": "table",
+          "header": [
+            "變數",
+            "規則",
+            "可驗證數值"
+          ],
+          "rows": [
+            [
+              "每旬消耗",
+              "依部隊兵力與行軍距離計算",
+              "兵力 1,000 約耗米 30 俵／旬"
+            ],
+            [
+              "秋收",
+              "秋季依內政值入庫",
+              "收成波動約 ±20%"
+            ],
+            [
+              "春荒",
+              "春季物價上揚，購米成本提高",
+              "米價約為秋收後 1.4 倍"
+            ],
+            [
+              "斷糧容忍",
+              "可撐一旬，第二旬觸發崩潰",
+              "連續 2 旬"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "五階段野戰中，第三階段「對峙」最常發生斷糧：部隊已離開城郭、又尚未接敵，此時回撤要再付一次行軍消耗。完整的階段說明見[合戰軍略](/battle/)。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "三種補救做法"
+        },
+        {
+          "type": "orderedList",
+          "items": [
+            "前哨屯糧：在進軍路線上的中繼城先存兩旬份，適用於長距離攻城。",
+            "縮短對峙：把部隊拆成兩隊輪替，讓其中一隊回城補給，避免全軍同時計入斷糧旬數。",
+            "改期於秋收後：把攻城排程往後挪一旬，用秋收入庫取代春季購米，代價是讓對手多一旬築城時間。"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "三種做法沒有優劣，取決於你這旬要不要賭天下地圖上的圍城進度——這正是攻城團每旬戰報裡最常被拿出來投票的決策。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "常見問題"
+        },
+        {
+          "type": "qa",
+          "question": "斷糧一旬就會崩潰嗎？",
+          "answer": "不會。規則容許一旬，第二旬才觸發全軍崩潰；但一旬時士氣已下降，接敵時的陣形加成會打折。"
+        },
+        {
+          "type": "qa",
+          "question": "春荒時買米划算，還是回城補給划算？",
+          "answer": "看行軍距離。若來回超過兩旬，即使米價為秋收後 1.4 倍，就地購米通常仍比回城便宜。"
+        },
+        {
+          "type": "qa",
+          "question": "實地走訪跟這條規則有關係嗎？",
+          "answer": "有。遊戲中攻下的每一座城，現實中都有一條實地探訪的路線；走過春日山城的補給動線，會更容易理解為什麼中繼城不能省。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "同主題推薦"
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "text": "野戰五階段：從布陣到天下布武",
+              "href": "/battle/"
+            },
+            {
+              "text": "金米經濟：秋收春荒與物價波動",
+              "href": "/economy/"
+            },
+            {
+              "text": "新手四步：建立武將到初陣",
+              "href": "/getting-started/"
+            },
+            {
+              "text": "春日山城實地探訪路線",
+              "href": "/castles/kasugayama/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "不由人工撰寫，確保每一篇都不會漏、也不會被改成別的句子。 -->"
+        },
+        {
+          "type": "divider"
+        },
+        {
+          "type": "brand",
+          "heading": "關於戰國魂攻城團",
+          "whatWeDo": "戰國魂攻城團以攻略百科、旬戰報與實地走訪，把日本戰國立體化；本條目解說附屬遊戲《戰國魂の野望》的兵糧規則。",
+          "whyTrust": "規則取自 wiki 合戰軍略條目，附連續斷糧旬數、秋收春荒與物價波動等可驗證數據，並對應實地走訪的城郭路線。",
+          "howToJoin": "於 wiki 首頁點選「立即進入戰國世界」建立武將，或加入攻城團實地走訪社群。",
+          "cta": "立即進入戰國世界",
+          "links": [
+            {
+              "text": "查看天下地圖",
+              "href": "/realm/"
+            },
+            {
+              "text": "全部常見問題",
+              "href": "/faq/"
+            }
+          ]
+        }
+      ]
+    },
+    "status": "draft",
+    "metaDescription": "連續 2 旬斷糧會觸發全軍崩潰。本文整理兵糧消耗、秋收春荒與三種補救做法，附《戰國魂の野望》合戰規則對照。",
+    "metaTitle": "斷糧兩旬會怎樣？兵糧規則與三種補救做法｜戰國魂攻城團",
+    "metaKeywords": "兵糧,斷糧,秋收春荒,金米經濟,五階段野戰",
+    "tags": [
+      "兵糧",
+      "五階段野戰",
+      "金米經濟",
+      "合戰軍略"
+    ],
+    "coverImage": "/images/articles/logistics-famine.webp",
+    "coverAlt": "秋收後以米俵運送兵糧至前線城郭的情境插畫",
+    "publishedAt": "2026-11-27T09:00:00+08:00",
+    "upsert": false
+  }
+}

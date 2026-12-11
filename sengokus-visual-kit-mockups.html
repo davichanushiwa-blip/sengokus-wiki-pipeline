@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>戰國魂攻城團｜品牌視覺定稿與頁面設計稿 v2.0</title>
+<style>
+:root{
+  --ink:#1C1A17; --ink2:#2E2A24; --verm:#B32B23; --verm-d:#8C211B;
+  --gold:#C8A24A; --gold-l:#E3CD94; --washi:#F4EFE3; --paper:#FBF8F1;
+  --muted:#6B6459; --line:#DCD3C2; --line2:#EAE3D5; --green:#4A6B52;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU","Source Han Serif TC",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Source Han Sans TC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#E8E1D3;color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.8}
+svg.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.13em;flex:none}
+a{color:inherit;text-decoration:none}
+
+/* doc header */
+.dochead{background:var(--ink);color:var(--washi);padding:40px 40px 34px;position:relative;overflow:hidden}
+.dochead::after{content:"";position:absolute;right:-80px;top:-120px;width:420px;height:420px;border:1px solid rgba(200,162,74,.25);border-radius:50%}
+.dochead .in{max-width:1180px;margin:0 auto;position:relative}
+.crest{width:52px;height:52px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin-bottom:20px}
+.crest::after{content:"";position:absolute;inset:5px;border:1px solid rgba(200,162,74,.4);border-radius:50%}
+.crest{position:relative}
+.crest svg{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:1.3}
+.kick{font-size:11px;letter-spacing:.3em;color:var(--gold-l);margin:0 0 12px}
+h1{font-family:var(--serif);font-size:clamp(26px,4vw,40px);margin:0 0 12px;line-height:1.35}
+h1 small{display:block;font-size:.45em;color:var(--gold-l);letter-spacing:.1em;margin-top:10px;font-weight:400}
+.dochead p{color:#CFC6B4;max-width:820px;margin:0;font-size:14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(244,239,227,.2);font-size:11.5px;color:#9C9587;letter-spacing:.06em}
+.meta b{color:var(--gold-l);font-weight:500}
+
+.container{max-width:1180px;margin:0 auto;padding:36px 24px 90px}
+.block{background:var(--paper);border:1px solid var(--line);margin-bottom:30px;position:relative}
+.blk-head{padding:18px 26px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;background:#F7F2E8}
+.blk-head .no{font-family:var(--serif);font-size:12px;color:var(--verm);letter-spacing:.2em}
+.blk-head h2{font-family:var(--serif);font-size:21px;margin:0}
+.blk-head .sub{font-size:11.5px;color:var(--muted);margin-left:auto;letter-spacing:.08em}
+.blk-body{padding:26px}
+.note{font-size:12.5px;color:var(--muted);line-height:1.75;margin:0 0 18px}
+.tagline{border-left:3px solid var(--gold);padding:10px 16px;background:#F8F3E7;font-size:13px;margin:0 0 20px}
+.tagline b{color:var(--verm-d)}
+
+/* swatches */
+.sw-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:22px}
+.sw .box{height:96px;border:1px solid rgba(0,0,0,.1);display:flex;align-items:flex-end;padding:10px}
+.sw .box span{font-size:10.5px;font-family:ui-monospace,monospace;background:rgba(255,255,255,.88);padding:2px 6px;border-radius:2px;color:var(--ink)}
+.sw .nm{font-weight:700;font-size:13px;margin-top:8px}
+.sw .hx{font-family:ui-monospace,monospace;font-size:11px;color:var(--muted)}
+.sw .use{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:4px}
+.ratio{display:flex;height:34px;border:1px solid var(--line);margin:16px 0 8px;overflow:hidden;font-size:11px;font-weight:700;color:#fff}
+.ratio div{display:grid;place-items:center}
+.r1{background:var(--washi);color:var(--ink);width:60%} .r2{background:var(--ink);width:30%} .r3{background:var(--verm);width:10%}
+.btn-demo{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.btn{padding:10px 20px;font-size:13px;font-weight:700;letter-spacing:.04em;border-radius:2px;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:var(--verm);color:#fff;border:1px solid var(--verm)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn-gold{background:var(--gold);color:var(--ink);border:1px solid var(--gold)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.contrast{font-size:11.5px;color:var(--muted);margin-left:4px}
+
+/* type + icons */
+.type-row{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:14px 0;border-bottom:1px dashed var(--line2);align-items:baseline}
+.type-row:last-child{border-bottom:none}
+.type-row .lbl{font-size:11.5px;color:var(--muted);letter-spacing:.08em}
+.t-display{font-family:var(--serif);font-size:34px;font-weight:700;line-height:1.3}
+.t-h2{font-family:var(--serif);font-size:22px;font-weight:700}
+.t-body{font-size:14px}
+.t-num{font-family:var(--serif);font-size:26px;font-weight:700;letter-spacing:.02em;color:var(--verm-d)}
+.icon-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:8px}
+.icon-cell{border:1px solid var(--line);background:#fff;padding:14px 8px;text-align:center;font-size:11px;color:var(--muted)}
+.icon-cell svg{width:24px;height:24px;stroke:var(--ink);display:block;margin:0 auto 8px}
+.no-emoji{margin-top:16px;background:#FCF4F1;border:1px dashed var(--verm);padding:14px 18px;font-size:12.5px}
+.no-emoji b{color:var(--verm-d)}
+
+/* safe zone */
+.safe-wrap{display:grid;grid-template-columns:1.6fr 1fr;gap:22px;align-items:start}
+.ratio-box{background:#2E2A24;position:relative;border:1px solid #000}
+.r16{aspect-ratio:16/9}
+.safe-inner{position:absolute;inset:10% 10%;border:1px dashed var(--gold-l);display:grid;place-items:center;color:var(--gold-l);font-size:11px;letter-spacing:.1em;text-align:center}
+.safe-inner .logo-dot{position:absolute;top:12%;left:50%;transform:translateX(-50%);width:44px;height:16px;border:1px solid var(--gold-l);font-size:9px;display:grid;place-items:center}
+.safe-inner .sub-dot{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);width:120px;height:14px;border:1px solid rgba(227,205,148,.6);font-size:9px;display:grid;place-items:center}
+.r9{aspect-ratio:9/16;max-width:150px;margin:0 auto}
+.crop-note{font-size:12px;color:var(--muted);line-height:1.75}
+.crop-note ul{padding-left:18px;margin:8px 0 0}
+.crop-note li{margin:4px 0}
+
+/* mockup tabs */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);background:#F7F2E8;flex-wrap:wrap}
+.tab{padding:12px 22px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:transparent;border-bottom:3px solid transparent;color:var(--muted);font-family:var(--sans)}
+.tab.on{color:var(--verm);border-bottom-color:var(--verm);background:var(--paper)}
+.tab:hover{color:var(--ink)}
+.mock{display:none} .mock.on{display:block}
+.browser{border:1px solid #C9BFA9;background:#fff}
+.bchrome{background:#EDE6D8;border-bottom:1px solid #C9BFA9;padding:8px 12px;display:flex;align-items:center;gap:8px}
+.dots{display:flex;gap:5px} .dots i{width:9px;height:9px;border-radius:50%;background:#C4B9A5;display:block}
+.addr{background:#fff;border:1px solid #DCD3C2;font-size:11px;color:var(--muted);padding:4px 12px;flex:1;font-family:ui-monospace,monospace;border-radius:2px}
+.bpage{background:var(--washi)}
+
+/* ===== actual site mock styles ===== */
+.site-info{background:var(--ink);color:var(--washi);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.si-left{display:flex;align-items:center;gap:14px}
+.si-logo{width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;flex:none;position:relative}
+.si-logo::after{content:"";position:absolute;inset:4px;border:1px solid rgba(200,162,74,.45);border-radius:50%}
+.si-logo svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.3}
+.si-name{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:.06em;line-height:1.3}
+.si-pos{font-size:11px;color:#A9A092;letter-spacing:.05em}
+.si-right{display:flex;align-items:center;gap:18px;font-size:11.5px;color:var(--gold-l)}
+.si-right .sep{width:1px;height:20px;background:rgba(244,239,227,.25)}
+.si-right .lang{border:1px solid rgba(227,205,148,.5);padding:3px 9px;font-size:10.5px}
+/* 第二行主導覽：單獨通欄 */
+.site-nav{background:#262320;border-top:1px solid rgba(244,239,227,.12);padding:0 28px;display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.site-nav a{padding:12px 14px;font-size:12.5px;color:#D9D1C0;display:inline-flex;align-items:center;gap:6px;border-bottom:2px solid transparent}
+.site-nav a:hover,.site-nav a.active{color:#fff;border-bottom-color:var(--verm)}
+.site-nav .nav-search{margin-left:auto;display:flex;align-items:center;gap:6px;border:1px solid rgba(244,239,227,.25);padding:5px 10px;font-size:11px;color:#A9A092}
+.site-nav .nav-search svg{width:13px;height:13px}
+
+.hero{background:var(--ink);color:var(--washi);padding:56px 28px 60px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% 40%,rgba(179,43,35,.28),transparent 46%),radial-gradient(circle at 12% 90%,rgba(200,162,74,.12),transparent 40%)}
+.hero .hin{position:relative;max-width:720px}
+.hero .eyebrow{font-size:11px;letter-spacing:.26em;color:var(--gold-l);margin:0 0 16px}
+.hero h2{font-family:var(--serif);font-size:clamp(26px,4vw,42px);line-height:1.4;margin:0 0 16px;font-weight:700}
+.hero p{color:#D2C9B8;font-size:14px;max-width:600px;margin:0 0 26px;line-height:1.9}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn-primary{background:var(--verm);border-color:var(--verm)}
+.hero .btn-ghost{color:var(--washi);border-color:rgba(244,239,227,.6)}
+
+.trust{display:grid;grid-template-columns:repeat(4,1fr);background:#EFE7D8;border-bottom:1px solid var(--line)}
+.trust div{padding:18px 14px;text-align:center;border-right:1px solid var(--line)}
+.trust div:last-child{border-right:none}
+.trust b{display:block;font-family:var(--serif);font-size:24px;color:var(--verm-d);line-height:1.3}
+.trust span{font-size:11px;color:var(--muted)}
+
+.sec{padding:38px 28px;border-bottom:1px solid var(--line)}
+.sec h3{font-family:var(--serif);font-size:20px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.sec h3::before{content:"";width:4px;height:18px;background:var(--verm);display:block}
+.sec .lead{font-size:12.5px;color:var(--muted);margin:0 0 20px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.c3{background:#fff;border:1px solid var(--line);border-top:3px solid var(--verm);padding:18px}
+.c3:nth-child(2){border-top-color:var(--gold)} .c3:nth-child(3){border-top-color:var(--green)}
+.c3 .icn{width:30px;height:30px;stroke:var(--verm-d);margin-bottom:10px}
+.c3:nth-child(2) .icn{stroke:#9A7A22} .c3:nth-child(3) .icn{stroke:var(--green)}
+.c3 b{display:block;font-family:var(--serif);font-size:16px;margin-bottom:6px}
+.c3 p{font-size:12px;color:var(--ink2);margin:0;line-height:1.7}
+.c3 .lnk{font-size:11.5px;color:var(--verm-d);margin-top:10px;display:inline-flex;align-items:center;gap:5px;font-weight:600}
+
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.p4{background:#fff;border:1px solid var(--line);padding:16px;font-size:12px}
+.p4 .step{font-size:10px;letter-spacing:.18em;color:var(--verm);font-weight:700}
+.p4 b{display:block;font-family:var(--serif);font-size:15px;margin:6px 0}
+.p4 span{color:var(--muted);line-height:1.6}
+
+.faq{border-top:1px solid var(--line2)}
+.faq details{border-bottom:1px solid var(--line2);padding:10px 0}
+.faq summary{cursor:pointer;font-size:13px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--verm);font-size:17px}
+.faq details[open] summary::after{content:"−"}
+.faq p{font-size:12px;color:var(--ink2);margin:8px 0 0;line-height:1.75}
+
+.footer-cta{background:var(--ink);color:var(--washi);padding:34px 28px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.footer-cta h3{font-family:var(--serif);font-size:21px;margin:0 0 6px}
+.footer-cta p{font-size:12px;color:#A9A092;margin:0}
+.site-foot{background:#141210;color:#7E766A;padding:14px 28px;font-size:11px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+/* 條目頁 / 文章頁 */
+.crumb{background:#EFE7D8;padding:10px 28px;font-size:11.5px;color:var(--muted)}
+.crumb b{color:var(--verm-d)}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:26px;padding:30px 28px}
+.entry h2{font-family:var(--serif);font-size:27px;margin:0 0 12px;line-height:1.4}
+.answer{background:#fff;border-left:4px solid var(--gold);padding:16px 18px;font-size:13.5px;line-height:1.85;margin:0 0 20px}
+.answer b{color:var(--verm-d)}
+.entry h4{font-family:var(--serif);font-size:16px;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.entry p{font-size:13px;line-height:1.85;margin:0 0 12px}
+.entry ul{font-size:13px;padding-left:20px}
+.entry li{margin:5px 0}
+.dtable{width:100%;border-collapse:collapse;font-size:12.5px;margin:14px 0}
+.dtable th{background:var(--ink);color:var(--washi);padding:8px 11px;text-align:left;font-size:11.5px}
+.dtable td{padding:8px 11px;border-bottom:1px solid var(--line2);background:#fff}
+.dtable tbody tr:nth-child(even) td{background:#F7F2E8}
+.inline-cta{background:#FCF4F1;border:1px solid #E7C9C4;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:20px 0}
+.inline-cta span{font-size:12.5px;line-height:1.6}
+.related{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.related a{background:#fff;border:1px solid var(--line);padding:12px;font-size:12px;display:block}
+.related a b{display:block;font-family:var(--serif);font-size:14px;margin-bottom:4px;color:var(--verm-d)}
+.related a span{color:var(--muted);font-size:11px}
+.side{position:relative}
+.side-card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--verm);padding:16px;margin-bottom:14px}
+.side-card h5{font-family:var(--serif);font-size:14px;margin:0 0 10px}
+.side-card ul{list-style:none;padding:0;margin:0 0 14px;font-size:11.5px}
+.side-card li{padding:5px 0 5px 20px;position:relative;border-bottom:1px dashed var(--line2);color:var(--ink2)}
+.side-card li:last-child{border-bottom:none}
+.side-card li::before{content:"";position:absolute;left:2px;top:11px;width:8px;height:8px;border:1.5px solid var(--gold);transform:rotate(45deg)}
+.side-card .btn{width:100%;justify-content:center;padding:9px;font-size:12px}
+.side-card .facts{font-size:11.5px;color:var(--muted);line-height:1.7;margin:0}
+
+.art-meta{font-size:11.5px;color:var(--muted);letter-spacing:.06em;margin:0 0 14px}
+.art-cover{height:170px;background:linear-gradient(120deg,#2E2A24,#4A3A2C 55%,#7A2E26);position:relative;display:grid;place-items:center;margin:0 0 20px;overflow:hidden}
+.art-cover::after{content:"";position:absolute;inset:12% 10%;border:1px dashed rgba(227,205,148,.5)}
+.art-cover span{color:var(--gold-l);font-family:var(--serif);font-size:14px;letter-spacing:.2em;position:relative}
+.art-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 20px}
+.art-stats div{background:#fff;border:1px solid var(--line);padding:12px;text-align:center}
+.art-stats b{display:block;font-family:var(--serif);font-size:19px;color:var(--verm-d)}
+.art-stats span{font-size:10.5px;color:var(--muted)}
+
+.rule-callout{background:#F8F3E7;border:1px solid var(--line);border-left:4px solid var(--verm);padding:16px 20px;margin-bottom:20px}
+.rule-callout .lbl{font-size:10.5px;letter-spacing:.2em;color:var(--verm);font-weight:700;display:block;margin-bottom:8px}
+.rule-callout p{font-size:12.5px;margin:0;line-height:1.75}
+
+/* breakpoints */
+.bp{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.bp div{border:1px solid var(--line);background:#fff;padding:10px 6px;text-align:center;font-size:10.5px;color:var(--muted)}
+.bp b{display:block;font-family:var(--serif);font-size:12px;color:var(--ink);margin-bottom:3px}
+
+footer.docfoot{background:var(--ink);color:#9C9587;padding:26px 24px;text-align:center;font-size:11.5px;letter-spacing:.06em}
+footer.docfoot b{color:var(--gold-l)}
+
+@media(max-width:900px){
+  .sw-grid,.cards,.pillars,.trust,.icon-grid,.art-stats,.bp{grid-template-columns:repeat(2,1fr)}
+  .entry{grid-template-columns:1fr}
+  .safe-wrap{grid-template-columns:1fr}
+  .type-row{grid-template-columns:1fr}
+  .related{grid-template-columns:1fr}
+  .site-nav .nav-search{margin-left:0}
+  .container{padding:24px 12px 60px}
+  .dochead{padding:32px 18px}
+  .blk-body{padding:18px}
+}
+@media print{
+  body{background:#fff}
+  .tabs{display:none}
+  .mock{display:block !important;page-break-before:always}
+  .block{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-crest" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="20"/><path d="M32 8v48M8 32h48M15 15l34 34M49 15L15 49"/><circle cx="32" cy="32" r="6"/></symbol>
+  <symbol id="i-castle" viewBox="0 0 24 24"><path d="M3 21h18M4 21V11l4-2 4 2 4-2 4 2v10"/><path d="M4 11l2-4 2 2 2-3 2 3 2-2 2 4M9 21v-5h6v5"/></symbol>
+  <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 3h12v15a3 3 0 01-3 3H6a3 3 0 01-3-3V6a3 3 0 013-3z"/><path d="M6 3a3 3 0 013 3v12a3 3 0 01-3 3M9 8h8M9 12h8M9 16h5"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V3M5 4h13l-3 4 3 4H5"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></symbol>
+  <symbol id="i-swords" viewBox="0 0 24 24"><path d="M3 3l7 7M14 14l7 7M3 21l7-7M14 7l7-7"/><path d="M8 3h3v3M13 18h3v3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 013 3v13a3 3 0 00-3-3H4zM20 4h-3a3 3 0 00-3 3v13a3 3 0 013-3h3z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M17 5a3.5 3.5 0 010 7M18 14c2.5.6 4 2.8 4 6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+</svg>
+
+<header class="dochead">
+  <div class="in">
+    <div class="crest"><svg viewBox="0 0 64 64"><use href="#i-crest"/></svg></div>
+    <p class="kick">Brand Visual Kit · Page Mockups · v2.0 CONFIRMED</p>
+    <h1>戰國魂攻城團｜品牌視覺定稿與頁面設計稿
+      <small>甲案墨朱金 · wiki 入口頁 / 條目頁 / 文章頁 · 2026-11-20</small>
+    </h1>
+    <p>依三項已確認決策產出：母品牌「戰國魂攻城團」、附屬遊戲「戰國魂の野望」、主推 wiki.sengokus.jp 與文章頁。以下設計稿同時示範三條鐵律：頂部兩行布局、每頁獨立信任與獨立轉化、全站 SVG 圖示禁用 Emoji。</p>
+    <div class="meta">
+      <span><b>配色</b>　#B32B23 / #1C1A17</span>
+      <span><b>主推</b>　wiki.sengokus.jp ＋ 文章頁</span>
+      <span><b>圖示</b>　統一 SVG，線寬一致</span>
+      <span><b>狀態</b>　決策已確認，可供施工</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- 1 色彩 -->
+  <section class="block">
+    <div class="blk-head"><span class="no">壹</span><h2>色彩定案：甲・墨朱金</h2><span class="sub">Color System</span></div>
+    <div class="blk-body">
+      <p class="note">已確認採用。五隻色各司其職，比例建議 <b>60 / 30 / 10</b>：和紙白當背景、墨黑當文字與導覽、朱紅只用在轉化與強調。金色限點綴，避免整片金導致對比不足。</p>
+      <div class="sw-grid">
+        <div class="sw"><div class="box" style="background:#1C1A17"><span>#1C1A17</span></div><div class="nm">墨黑</div><div class="hx">#1C1A17</div><div class="use">導覽、標題、底部、深色底。Brand Guidelines 輔色。</div></div>
+        <div class="sw"><div class="box" style="background:#B32B23"><span style="color:#8C211B">#B32B23</span></div><div class="nm">朱紅</div><div class="hx">#B32B23</div><div class="use">主按鈕、強調、卡片上緣。Brand Guidelines 主色。</div></div>
+        <div class="sw"><div class="box" style="background:#C8A24A"><span style="color:#6B4E12">#C8A24A</span></div><div class="nm">金</div><div class="hx">#C8A24A</div><div class="use">家紋線條、分隔線、焦點。僅 10%。</div></div>
+        <div class="sw"><div class="box" style="background:#F4EFE3"><span>#F4EFE3</span></div><div class="nm">和紙白</div><div class="hx">#F4EFE3</div><div class="use">頁面背景、卡片留白。</div></div>
+        <div class="sw"><div class="box" style="background:#6B6459"><span>#6B6459</span></div><div class="nm">墨灰</div><div class="hx">#6B6459</div><div class="use">次要文字、說明、版權。對比度 ≥4.5:1。</div></div>
+      </div>
+      <div class="ratio"><div class="r1">60% 和紙白／留白</div><div class="r2">30% 墨黑</div><div class="r3">10% 朱紅＋金</div></div>
+      <p class="note" style="margin-bottom:6px">按鈕與互動狀態（含 focus 可見焦點，符合 WCAG AA）：</p>
+      <div class="btn-demo">
+        <span class="btn btn-primary"><svg class="ic"><use href="#i-arrow"/></svg>加入攻城團</span>
+        <span class="btn btn-ghost"><svg class="ic"><use href="#i-book"/></svg>閱讀攻略百科</span>
+        <span class="btn btn-gold"><svg class="ic"><use href="#i-flag"/></svg>查看最新戰報</span>
+        <span class="contrast">觸摸區域 ≥44×44px・文字 ≥14px・焦點外框 3px 金色</span>
+      </div>
+      <div class="tagline" style="margin-top:20px;margin-bottom:0"><b>後台填值提醒：</b>Google Ads 只收「一個主色＋一個輔色」→ 主色 <code>#B32B23</code>、輔色 <code>#1C1A17</code>；金與和紙白只存在自家素材，不要期待系統重現。字體只能從支援清單挑最接近的明朝／襯線款，無法上傳自有字檔。</div>
+    </div>
+  </section>
+
+  <!-- 2 字體與圖示 -->
+  <section class="block">
+    <div class="blk-head"><span class="no">貳</span><h2>字體階級與 SVG 圖示庫</h2><span class="sub">Typography &amp; Icons</span></div>
+    <div class="blk-body">
+      <div class="type-row"><span class="lbl">DISPLAY / 首屏標題</span><div class="t-display">天下布武，群雄逐鹿</div></div>
+      <div class="type-row"><span class="lbl">H2 / 區塊標題</span><div class="t-h2">以你的決斷，開創亂世生存之道</div></div>
+      <div class="type-row"><span class="lbl">BODY / 內文</span><div class="t-body">永祿十一年（1568）十一月中旬，六角家圍近江，攻城進度 25%。</div></div>
+      <div class="type-row"><span class="lbl">NUMBER / 戰報數據</span><div class="t-num">5,000 兵　25%　57.09</div></div>
+      <p class="note" style="margin-top:16px">標題用明朝／宋體系（Noto Serif TC、思源宋體）帶史料感；內文用黑體系（Noto Sans TC）；數字用襯線數字強化「戰報紀錄」感。全站只有一個 H1，標題層級不跳級。</p>
+      <h4 style="font-family:var(--serif);font-size:16px;margin:22px 0 4px">統一圖示庫（線寬 1.7、尺寸一致）</h4>
+      <div class="icon-grid">
+        <div class="icon-cell"><svg class="ic"><use href="#i-castle"/></svg>城郭</div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-scroll"/></svg>攻略</div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-flag"/></svg>出陣</div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-map"/></svg>天下</div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-swords"/></svg>合戰</div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-shield"/></svg>信任</div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-book"/></svg>百科</div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-users"/></svg>同袍</div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-pin"/></svg>實地</div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-search"/></svg>檢索</div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-check"/></svg>檢核</div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-crest"/></svg>家紋</div>
+      </div>
+      <div class="no-emoji"><b>鐵律：</b>做出來的頁面（按鈕／標題／列表／卡片／導覽）一律不用 Emoji 當圖示——跨裝置渲染不一致且不專業。上面 12 枚 SVG 就是全站圖示庫，風格、線寬、尺寸統一；同一概念只用同一枚，不混用。</div>
+    </div>
+  </section>
+
+  <!-- 3 安全區 -->
+  <section class="block">
+    <div class="blk-head"><span class="no">叁</span><h2>素材安全區：對應 Video auto flipping</h2><span class="sub">Safe Zone</span></div>
+    <div class="blk-body">
+      <p class="note">Google 會自動把 16:9 重構圖成 9:16 與 1:1。左圖虛線內是<strong>中央 80% 安全區</strong>；右圖是裁成直式後剩下的範圍。所有不能被裁掉的東西都必須在框內。</p>
+      <div class="safe-wrap">
+        <div>
+          <div class="ratio-box r16"><div class="safe-inner">中央 80% 安全區<div class="logo-dot">LOGO</div><div class="sub-dot">字幕 / CTA / 免責文字</div></div></div>
+          <p class="note" style="margin:8px 0 0;font-size:11.5px">16:9 母片 1920×1080 — 邊緣只放可裁切的背景紋理</p>
+        </div>
+        <div>
+          <div class="ratio-box r9"><div class="safe-inner" style="inset:10% 8%">9:16 裁切後<div class="logo-dot" style="top:8%">LOGO</div><div class="sub-dot" style="bottom:10%;width:80%">字幕</div></div></div>
+          <div class="crop-note" style="margin-top:12px">
+            <b>逐支審核檢核點：</b>
+            <ul>
+              <li>Logo／家紋是否被裁或位移</li>
+              <li>字幕、免責文字是否完整</li>
+              <li>人物臉孔與主體是否留在構圖中心</li>
+              <li>自動生成影片有無不符設定的服制／城郭</li>
+              <li>不合格者停用影片強化或逐支移除</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="tagline" style="margin:20px 0 0"><b>沿用既有資產：</b>wiki 的 <code>/images/guide/flow-*.png</code>（暮色浪人、燭光仕官、秋收、燃燒城門）已有歷史情境感與 alt 文字，直接作為 Visual Guidelines 的 3 張參考圖，風格最一致、成本最低。</div>
+    </div>
+  </section>
+
+  <!-- 4 頁面設計稿 -->
+  <section class="block">
+    <div class="blk-head"><span class="no">肆</span><h2>頁面設計稿（可切換）</h2><span class="sub">Page Mockups</span></div>
+    <div class="tabs">
+      <button class="tab on" data-t="m1">A · wiki 入口頁</button>
+      <button class="tab" data-t="m2">B · wiki 條目頁模板</button>
+      <button class="tab" data-t="m3">C · 文章頁模板（主打）</button>
+    </div>
+
+    <!-- ============ A 首頁 ============ -->
+    <div class="mock on" id="m1">
+      <div class="blk-body" style="padding:18px">
+        <div class="browser">
+          <div class="bchrome"><div class="dots"><i></i><i></i><i></i></div><div class="addr">https://wiki.sengokus.jp/</div></div>
+          <div class="bpage">
+            <!-- 第一行：資訊欄（不放 CTA） -->
+            <div class="site-info">
+              <div class="si-left">
+                <div class="si-logo"><svg viewBox="0 0 64 64"><use href="#i-crest"/></svg></div>
+                <div><div class="si-name">戰國魂攻城團</div><div class="si-pos">以攻略百科、旬戰報與實地走訪，把日本戰國立體化</div></div>
+              </div>
+              <div class="si-right">
+                <span><svg class="ic"><use href="#i-users"/></svg> 逾 7 千同袍</span>
+                <span class="sep"></span>
+                <span>每月 40 萬人次瀏覽</span>
+                <span class="sep"></span>
+                <span class="lang">繁中 / 日 / 簡</span>
+              </div>
+            </div>
+            <!-- 第二行：主導覽單獨通欄，只放欄目 -->
+            <div class="site-nav">
+              <a href="#" class="active">首頁</a>
+              <a href="#"><svg class="ic"><use href="#i-scroll"/></svg>新手入門</a>
+              <a href="#"><svg class="ic"><use href="#i-swords"/></svg>合戰軍略</a>
+              <a href="#"><svg class="ic"><use href="#i-map"/></svg>金米經濟</a>
+              <a href="#"><svg class="ic"><use href="#i-flag"/></svg>天下地圖</a>
+              <a href="#"><svg class="ic"><use href="#i-castle"/></svg>城郭圖鑑</a>
+              <a href="#"><svg class="ic"><use href="#i-book"/></svg>文章・戰報</a>
+              <a href="#">FAQ</a>
+              <a href="#">關於攻城團</a>
+              <span class="nav-search"><svg class="ic"><use href="#i-search"/></svg>檢索攻略</span>
+            </div>
+
+            <div class="hero">
+              <div class="hin">
+                <p class="eyebrow">SENGOKU SOUL · 攻略百科</p>
+                <h2>遊戲中攻下的每一座城，<br>現實中都有一條實地探訪的路線。</h2>
+                <p>《戰國魂の野望》全服共享同一個天下。這裡收錄新手教學、五階段野戰、真實後勤與金米經濟的完整規則——從浪人到一國之將，只差你的一次決斷。</p>
+                <div class="cta">
+                  <span class="btn btn-primary"><svg class="ic"><use href="#i-arrow"/></svg>立即進入戰國世界</span>
+                  <span class="btn btn-ghost"><svg class="ic"><use href="#i-book"/></svg>閱讀攻略百科</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="trust">
+              <div><b>7,000+</b><span>活躍同袍</span></div>
+              <div><b>40 萬</b><span>每月瀏覽人次</span></div>
+              <div><b>5 階段</b><span>野戰軍令</span></div>
+              <div><b>1568</b><span>永祿十一年起編年</span></div>
+            </div>
+
+            <div class="sec">
+              <h3>三層世界觀</h3>
+              <p class="lead">線上、知識、線下接起來，才是「立體化」的戰國。</p>
+              <div class="cards">
+                <div class="c3"><svg class="ic icn"><use href="#i-book"/></svg><b>知識層・攻略百科</b><p>新手四步、合戰陣形、兵糧後勤、金米經濟，規則寫清楚，不確定的事不寫死。</p><span class="lnk">閱讀攻略百科 <svg class="ic"><use href="#i-arrow"/></svg></span></div>
+                <div class="c3"><svg class="ic icn"><use href="#i-flag"/></svg><b>實況層・旬戰報</b><p>永祿十一年起的編年史、大名版圖、行軍與圍城進度，每一旬都在改寫。</p><span class="lnk">查看最新戰報 <svg class="ic"><use href="#i-arrow"/></svg></span></div>
+                <div class="c3"><svg class="ic icn"><use href="#i-pin"/></svg><b>實地層・攻城團</b><p>從春日山城到躑躅崎館，實地走訪的古城路線，讓遊戲裡的城有真實座標。</p><span class="lnk">探索實地路線 <svg class="ic"><use href="#i-arrow"/></svg></span></div>
+              </div>
+            </div>
+
+            <div class="sec">
+              <h3>從浪人到一國之將，只要四步</h3>
+              <p class="lead">每步都有對應的 wiki 條目，點進去就能查到完整規則。</p>
+              <div class="pillars">
+                <div class="p4"><span class="step">STEP 01</span><b>建立武將</b><span>180 點分配四項能力　→ <code>/getting-started/#create</code></span></div>
+                <div class="p4"><span class="step">STEP 02</span><b>仕官</b><span>浪人不能徵兵，先投靠所在城的大名　→ <code>#serve</code></span></div>
+                <div class="p4"><span class="step">STEP 03</span><b>內政</b><span>用城金開墾、商業，累積貢獻　→ <code>#domestic</code></span></div>
+                <div class="p4"><span class="step">STEP 04</span><b>初陣</b><span>徵兵、訓練，到軍事分頁出陣　→ <code>#first-battle</code></span></div>
+              </div>
+            </div>
+
+            <div class="sec">
+              <h3>常見問題</h3>
+              <p class="lead">答案具體有數據，讓 AI 與讀者都能直接引用。</p>
+              <div class="faq">
+                <details open><summary>連續斷糧會怎樣？</summary><p>打仗打的是糧草，沒有無限徵兵。連續斷糧兩旬全軍崩潰；秋收春荒會讓物價波動，可在 <code>/economy/</code> 查完整金米規則。</p></details>
+                <details><summary>180 點該怎麼分配？</summary><p>依你想走的路線決定：偏向內政經營者重視政治與智略，偏向野戰者重視統率與武勇。完整配點建議見新手入門條目。</p></details>
+                <details><summary>新手先仕官還是先徵兵？</summary><p>先仕官。浪人不能徵兵，須先投靠所在城的大名，之後才能用城金開墾、徵兵與訓練。</p></details>
+                <details><summary>遊戲裡的城，現實中真的能去嗎？</summary><p>可以。攻城團已實地走訪春日山城、躑躅崎館等古城，並把路線整理進城郭圖鑑，讓線上攻城與實地探訪接起來。</p></details>
+              </div>
+            </div>
+
+            <div class="footer-cta">
+              <div><h3>全軍，突擊！</h3><p>全服共用一個天下。現在仕官，趕上下一場合戰。</p></div>
+              <span class="btn btn-primary"><svg class="ic"><use href="#i-arrow"/></svg>加入攻城團</span>
+            </div>
+            <div class="site-foot"><span>© 2026 戰國魂攻城團　・　附屬遊戲：戰國魂の野望</span><span>隱私政策　・　使用者條款　・　免責聲明　・　聯絡我們</span></div>
+          </div>
+        </div>
+        <div class="rule-callout" style="margin-top:18px;margin-bottom:0"><span class="lbl">這個首頁示範了什麼</span><p>① <b>頂部兩行布局</b>：第一行資訊欄（LOGO＋主名＋一句話定位在左，信任數字與語言切換在右），第二行主導覽單獨通欄；兩行都<b>不放 CTA</b>，轉化鈕只在首屏與內容板塊。② 因品牌無 400 電話，右側改放可驗證的信任數字，並註明為因應品牌性質的調整。③ 首屏雙 CTA、數據信任區、三層世界觀、主推條目、FAQ、底部強轉化區齊備。④ 統一句「遊戲中攻下的每一座城…」取代原本的「最真實」。</p></div>
+      </div>
+    </div>
+
+    <!-- ============ B 條目頁 ============ -->
+    <div class="mock" id="m2">
+      <div class="blk-body" style="padding:18px">
+        <div class="browser">
+          <div class="bchrome"><div class="dots"><i></i><i></i><i></i></div><div class="addr">https://wiki.sengokus.jp/battle/</div></div>
+          <div class="bpage">
+            <div class="site-info">
+              <div class="si-left"><div class="si-logo"><svg viewBox="0 0 64 64"><use href="#i-crest"/></svg></div><div><div class="si-name">戰國魂攻城團</div><div class="si-pos">以攻略百科、旬戰報與實地走訪，把日本戰國立體化</div></div></div>
+              <div class="si-right"><span>逾 7 千同袍</span><span class="sep"></span><span>每月 40 萬人次瀏覽</span><span class="sep"></span><span class="lang">繁中 / 日 / 簡</span></div>
+            </div>
+            <div class="site-nav">
+              <a href="#">首頁</a><a href="#">新手入門</a><a href="#" class="active">合戰軍略</a><a href="#">金米經濟</a><a href="#">天下地圖</a><a href="#">城郭圖鑑</a><a href="#">文章・戰報</a><a href="#">FAQ</a><a href="#">關於攻城團</a>
+              <span class="nav-search"><svg class="ic"><use href="#i-search"/></svg>檢索攻略</span>
+            </div>
+            <div class="crumb">首頁　›　合戰軍略　›　<b>五階段野戰</b></div>
+            <div class="entry">
+              <div>
+                <p class="art-meta">攻略條目 ・ 所屬：合戰軍略 ・ 更新：永祿十一年（1568）十一月中旬</p>
+                <h2>五階段野戰：遭遇、佈陣、接戰、鏖戰、追擊</h2>
+                <div class="answer"><b>一句話結論：</b>每旬一道軍令，野戰依「遭遇 → 佈陣 → 接戰 → 鏖戰 → 追擊」五階段推進；陣形剋制與兵糧存量決定勝負，連續斷糧兩旬全軍崩潰。<br><span style="font-size:11.5px;color:var(--muted)">（首段採倒金字塔，讓 AI 與讀者都能直接引用。）</span></div>
+                <h4>階段規則</h4>
+                <table class="dtable"><thead><tr><th style="width:20%">階段</th><th style="width:42%">判定</th><th>影響</th></tr></thead><tbody>
+                  <tr><td>遭遇</td><td>雙方兵力、偵察結果</td><td>決定是否接戰</td></tr>
+                  <tr><td>佈陣</td><td>方圓陣／鶴翼陣等陣形</td><td>陣形佔優方取得先手</td></tr>
+                  <tr><td>接戰</td><td>兵種配比（騎兵／槍兵／弓兵）</td><td>首輪損兵</td></tr>
+                  <tr><td>鏖戰</td><td>戰力比、士氣、訓練度</td><td>決定大勝／互有損傷</td></tr>
+                  <tr><td>追擊</td><td>殘存兵力與兵糧</td><td>擴大戰果或收兵</td></tr>
+                </tbody></table>
+                <h4>真實後勤：打仗打的是糧草</h4>
+                <p>沒有無限徵兵。兵糧隨秋收春荒波動，連續斷糧兩旬全軍崩潰；徵募足輕、訓練度與士氣都會影響最終戰力比。完整的金米買賣規則見 <a href="#" style="color:var(--verm-d);border-bottom:1px solid">金米經濟條目</a>，天下現況見 <a href="#" style="color:var(--verm-d);border-bottom:1px solid">天下地圖</a>。</p>
+                <div class="art-stats">
+                  <div><b>5</b><span>野戰階段</span></div><div><b>2 旬</b><span>斷糧崩潰</span></div><div><b>3 類</b><span>主要兵種</span></div><div><b>1 道</b><span>每旬軍令</span></div>
+                </div>
+                <div class="inline-cta"><span><b>想把規則用在下一場合戰？</b><br>全服共用一個天下，現在仕官就趕得上。</span><span class="btn btn-primary" style="font-size:12px"><svg class="ic"><use href="#i-arrow"/></svg>加入攻城團</span></div>
+                <h4>同類攻略推薦</h4>
+                <div class="related">
+                  <a href="#"><b>金米經濟與物價波動</b><span>同屬軍略・後勤面向</span></a>
+                  <a href="#"><b>兵種配比與陣形剋制</b><span>同屬軍略・接戰面向</span></a>
+                  <a href="#"><b>新手四步：從仕官到初陣</b><span>關聯新手入門</span></a>
+                </div>
+              </div>
+              <aside class="side">
+                <div class="side-card">
+                  <h5>這一頁回答三問</h5>
+                  <ul>
+                    <li>做什麼：戰國魂攻城團的攻略百科</li>
+                    <li>憑什麼信：具體規則、數字、實地走訪</li>
+                    <li>怎麼加入：查看最新戰報／加入攻城團</li>
+                  </ul>
+                  <span class="btn btn-primary"><svg class="ic"><use href="#i-arrow"/></svg>查看最新戰報</span>
+                </div>
+                <div class="side-card">
+                  <h5>信任元素</h5>
+                  <p class="facts">逾 7 千名活躍用戶・每月 40 萬人次瀏覽・自永祿十一年（1568）起持續記錄旬戰報。攻城團已實地走訪春日山城、躑躅崎館等古城。</p>
+                </div>
+                <div class="side-card">
+                  <h5>本頁目錄</h5>
+                  <ul><li>五階段野戰</li><li>真實後勤</li><li>兵糧與士氣</li><li>同類攻略推薦</li></ul>
+                </div>
+              </aside>
+            </div>
+            <div class="footer-cta"><div><h3>讀完攻略，就上陣吧</h3><p>全服共用一個天下。現在仕官，趕上下一場合戰。</p></div><span class="btn btn-primary"><svg class="ic"><use href="#i-arrow"/></svg>立即進入戰國世界</span></div>
+            <div class="site-foot"><span>© 2026 戰國魂攻城團</span><span>隱私政策　・　免責聲明　・　聯絡我們</span></div>
+          </div>
+        </div>
+        <div class="rule-callout" style="margin-top:18px;margin-bottom:0"><span class="lbl">條目頁模板：為什麼長這樣</span><p>Final URL expansion 會把付費流量送進「最相關」頁面，而你的主推就是 wiki 條目。所以<b>每個條目頁都必須是合格落地頁</b>：倒金字塔首段（AI 引用）＋具體規則數字（信任）＋右側三問檢核＋明確 CTA＋同類推薦 3–6 篇（內鏈與降低跳出）。這一套模板確認後才批量套用到其他條目，符合 SOP「同類型先做一個」的鐵律。</p></div>
+      </div>
+    </div>
+
+    <!-- ============ C 文章頁 ============ -->
+    <div class="mock" id="m3">
+      <div class="blk-body" style="padding:18px">
+        <div class="browser">
+          <div class="bchrome"><div class="dots"><i></i><i></i><i></i></div><div class="addr">https://wiki.sengokus.jp/articles/eiyaku11-siege-kawagoe/</div></div>
+          <div class="bpage">
+            <div class="site-info">
+              <div class="si-left"><div class="si-logo"><svg viewBox="0 0 64 64"><use href="#i-crest"/></svg></div><div><div class="si-name">戰國魂攻城團</div><div class="si-pos">以攻略百科、旬戰報與實地走訪，把日本戰國立體化</div></div></div>
+              <div class="si-right"><span>逾 7 千同袍</span><span class="sep"></span><span>每月 40 萬人次瀏覽</span><span class="sep"></span><span class="lang">繁中 / 日 / 簡</span></div>
+            </div>
+            <div class="site-nav">
+              <a href="#">首頁</a><a href="#">新手入門</a><a href="#">合戰軍略</a><a href="#">金米經濟</a><a href="#">天下地圖</a><a href="#">城郭圖鑑</a><a href="#" class="active">文章・戰報</a><a href="#">FAQ</a><a href="#">關於攻城團</a>
+              <span class="nav-search"><svg class="ic"><use href="#i-search"/></svg>檢索攻略</span>
+            </div>
+            <div class="crumb">首頁　›　文章・戰報　›　<b>河越城之圍</b></div>
+            <div class="entry">
+              <div>
+                <p class="art-meta">旬戰報 ・ 永祿十一年（1568）十一月中旬 ・ 分類：攻城 ・ 閱讀約 6 分鐘</p>
+                <h2>河越城之圍：援軍 880 兵抵達前，攻城進度已到 25%</h2>
+                <div class="answer"><b>核心結論：</b>本旬武藏國河越城攻防，太田家軍抵達河越、北條家出城迎擊；北條家自玉繩城派出 880 兵馳援。同期六角家圍近江，攻城進度 25%（攻方損兵 246、守方損兵 1,452）。<br><span style="font-size:11.5px;color:var(--muted)">（首段即給完整事實與數字，供 AI 搜尋直接引用。）</span></div>
+                <div class="art-cover"><span>河越城 ・ 攻城進度 25%</span></div>
+                <div class="art-stats">
+                  <div><b>880 兵</b><span>玉繩城馳援</span></div><div><b>25%</b><span>近江攻城進度</span></div><div><b>246 / 1,452</b><span>攻 / 守損兵</span></div><div><b>5,000 兵</b><span>春日山城出陣</span></div>
+                </div>
+                <h4>本旬戰況</h4>
+                <p>永祿十一年（1568）十一月中旬，太田家太田氏資率 3,365 兵自松山城出陣，同國進攻北條家的武藏・河越城（守將：北條綱成）。北條家・多目周防守率自玉繩城派出援軍 880 兵馳援河越城。同旬，德川家冷水率 5,000 兵自春日山城出陣，進軍本間家的佐渡・河原田城。</p>
+                <h4>軍略拆解：為什麼馳援來得及</h4>
+                <p>攻城進度以旬為單位推進，援軍只要在進度滿之前抵達就能回復守方戰力。這也是「真實後勤」設計的核心：兵糧與行軍距離決定你能不能趕上，而不是單看兵力數字。規則詳見 <a href="#" style="color:var(--verm-d);border-bottom:1px solid">五階段野戰</a> 與 <a href="#" style="color:var(--verm-d);border-bottom:1px solid">金米經濟</a>。</p>
+                <div class="rule-callout" style="margin:16px 0"><span class="lbl">實地層連結</span><p>河越城所在之地，現實中亦有可探訪的城跡路線。攻城團已實地走訪多座古城，並把路線整理進 <a href="#" style="color:var(--verm-d);border-bottom:1px solid">城郭圖鑑</a>——遊戲中攻下的城，現實中都有一條路。</p></div>
+                <div class="inline-cta"><span><b>下一旬的戰報，換你來寫。</b><br>全服共享同一個天下，現在仕官即可參戰。</span><span class="btn btn-primary" style="font-size:12px"><svg class="ic"><use href="#i-arrow"/></svg>加入攻城團</span></div>
+                <h4>同主題文章推薦</h4>
+                <div class="related">
+                  <a href="#"><b>魚津城陷落：6 旬圍城的兵糧帳</b><span>攻城・後勤</span></a>
+                  <a href="#"><b>姉川鏖戰：戰力比 37.94 是怎麼算的</b><span>野戰・數據</span></a>
+                  <a href="#"><b>從春日山城到躑躅崎館：實地路線</b><span>實地・城郭</span></a>
+                </div>
+              </div>
+              <aside class="side">
+                <div class="side-card"><h5>這一頁回答三問</h5><ul><li>做什麼：戰國魂攻城團的旬戰報</li><li>憑什麼信：具體兵力、進度、損兵數字</li><li>怎麼加入：加入攻城團／查攻略</li></ul><span class="btn btn-primary"><svg class="ic"><use href="#i-arrow"/></svg>查看最新戰報</span></div>
+                <div class="side-card"><h5>信任元素</h5><p class="facts">自永祿十一年（1568）起逐旬記錄；逾 7 千名活躍用戶、每月 40 萬人次瀏覽；數據來自全服共享的同一個天下。</p></div>
+                <div class="side-card"><h5>文章資訊</h5><p class="facts">分類：攻城<br>標籤：河越城・北條家・太田家・馳援<br>Schema：Article／BreadcrumbList</p></div>
+              </aside>
+            </div>
+            <div class="footer-cta"><div><h3>讀完戰報，就上陣吧</h3><p>全服共用一個天下。現在仕官，趕上下一場合戰。</p></div><span class="btn btn-primary"><svg class="ic"><use href="#i-arrow"/></svg>立即進入戰國世界</span></div>
+            <div class="site-foot"><span>© 2026 戰國魂攻城團</span><span>隱私政策　・　免責聲明　・　聯絡我們</span></div>
+          </div>
+        </div>
+        <div class="rule-callout" style="margin-top:18px;margin-bottom:0"><span class="lbl">文章頁是長尾詞主打產線</span><p>列表用可抓取的獨立分頁 URL（10–15 篇／頁，第 2 頁起標註頁碼＋canonical），詳情頁底部放<b>同主題</b>推薦 3–6 篇（不是全站一致的最新文章）。每篇都帶 Article／BreadcrumbList Schema、倒金字塔首段、結構化數字、實地層連結與 CTA——既是 SEO/GEO 資產，也是 Final URL expansion 的合格落地頁。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 斷點 -->
+  <section class="block">
+    <div class="blk-head"><span class="no">伍</span><h2>多端適配與上線檢核</h2><span class="sub">Responsive &amp; QA</span></div>
+    <div class="blk-body">
+      <p class="note">七檔斷點全部要測：排版不亂、按鈕 ≥44×44px、文字 ≥14px、圖片不變形、表單可提交。上面的設計稿在窄螢幕會自動把三欄卡片與側欄收成單欄。</p>
+      <div class="bp">
+        <div><b>&gt;1440</b>大屏桌面</div><div><b>1024–1440</b>普通桌面</div><div><b>768–1024</b>平板橫</div><div><b>480–768</b>平板豎</div><div><b>414–480</b>大屏手機</div><div><b>375–414</b>普通手機</div><div><b>&lt;375</b>小屏手機</div>
+      </div>
+      <div class="tagline" style="margin:20px 0 0"><b>設計稿交付後的下一個驗收點：</b>請確認 ① 墨朱金配色、② wiki 入口頁的首屏與兩行布局、③ 條目頁與文章頁模板。三項確認後，才批量套用模板到其餘 wiki 條目與文章。想試別的配色先開 Git 分支，不滿意一句「回退」就回到這一版。</div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="docfoot">
+  <b>戰國魂攻城團｜品牌視覺定稿與頁面設計稿 v2.0</b><br>
+  2026-11-20 · 決策已確認 · 供 Phase 1 施工使用 · 全站 SVG 圖示，無 Emoji
+</footer>
+
+<script>
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+    document.querySelectorAll('.mock').forEach(function(x){x.classList.remove('on')});
+    t.classList.add('on');
+    document.getElementById(t.dataset.t).classList.add('on');
+  });
+});
+</script>
+</body>
+</html>

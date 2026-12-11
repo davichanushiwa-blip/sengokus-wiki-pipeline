@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>戰國魂攻城團｜品牌一致性推廣策略與整合營銷計劃 v2.0</title>
+<style>
+:root{
+  --ink:#1C1A17; --ink2:#2E2A24; --verm:#B32B23; --verm-d:#8C211B;
+  --gold:#C8A24A; --gold-l:#E3CD94; --washi:#F4EFE3; --paper:#FBF8F1;
+  --muted:#6B6459; --line:#DCD3C2; --line2:#EAE3D5; --green:#4A6B52;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU","Source Han Serif TC",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Source Han Sans TC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--washi);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:var(--verm-d);text-decoration:none;border-bottom:1px solid rgba(179,43,35,.3)}
+a:hover{border-bottom-color:var(--verm)}
+svg.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.13em;flex:none}
+
+/* ---------- Cover ---------- */
+.cover{background:var(--ink);color:var(--washi);position:relative;overflow:hidden;padding:0}
+.cover::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 88% 12%,rgba(200,162,74,.16),transparent 42%),
+  radial-gradient(circle at 8% 92%,rgba(179,43,35,.20),transparent 46%);pointer-events:none}
+.cover-inner{position:relative;max-width:1180px;margin:0 auto;padding:64px 48px 56px}
+.crest{width:96px;height:96px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin-bottom:38px;position:relative}
+.crest::after{content:"";position:absolute;inset:7px;border:1px solid rgba(200,162,74,.45);border-radius:50%}
+.crest svg{width:52px;height:52px;stroke:var(--gold);fill:none;stroke-width:1.2}
+.kicker{font-size:12px;letter-spacing:.32em;color:var(--gold-l);text-transform:uppercase;margin:0 0 20px}
+h1.title{font-family:var(--serif);font-size:clamp(34px,5vw,58px);line-height:1.28;margin:0 0 18px;font-weight:700;letter-spacing:.03em}
+h1.title small{display:block;font-size:.46em;color:var(--gold-l);letter-spacing:.14em;margin-top:16px;font-weight:400}
+.lede{font-family:var(--serif);font-size:clamp(16px,2vw,20px);color:#D9D1C0;max-width:760px;margin:0 0 34px;line-height:1.9}
+.cover-meta{display:flex;flex-wrap:wrap;gap:10px 32px;border-top:1px solid rgba(244,239,227,.2);padding-top:22px;font-size:12.5px;letter-spacing:.08em;color:#A9A092}
+.cover-meta b{color:var(--gold-l);font-weight:500}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 48px;display:grid;grid-template-columns:212px minmax(0,1fr);gap:56px}
+.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:40px 0 60px;font-size:12.5px}
+.toc h4{font-size:11px;letter-spacing:.24em;color:var(--muted);margin:0 0 16px;font-weight:600}
+.toc a{display:block;padding:6px 0 6px 12px;border-left:2px solid var(--line);color:var(--muted);border-bottom:none;line-height:1.5}
+.toc a:hover,.toc a.on{color:var(--verm);border-left-color:var(--verm);background:linear-gradient(90deg,rgba(179,43,35,.06),transparent)}
+.toc .num{color:var(--gold);margin-right:8px;font-family:var(--serif)}
+main{padding:44px 0 100px;min-width:0}
+section{scroll-margin-top:24px;margin-bottom:76px}
+.sec-head{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:28px}
+.sec-num{font-family:var(--serif);font-size:13px;color:var(--verm);letter-spacing:.2em;white-space:nowrap}
+h2{font-family:var(--serif);font-size:clamp(23px,3vw,30px);margin:0;font-weight:700;letter-spacing:.04em;line-height:1.4}
+.sec-sub{font-size:12.5px;color:var(--muted);margin-left:auto;text-align:right;white-space:nowrap}
+h3{font-family:var(--serif);font-size:19px;margin:38px 0 14px;font-weight:700;letter-spacing:.03em;display:flex;align-items:center;gap:10px}
+h3::before{content:"";width:5px;height:19px;background:var(--verm);display:block;flex:none}
+h4{font-size:15px;margin:26px 0 10px;font-weight:700;color:var(--ink2)}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin:5px 0}
+strong{font-weight:700}
+em{font-style:normal;background:linear-gradient(transparent 62%,rgba(200,162,74,.42) 62%);font-weight:600}
+code{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.88em;background:#EDE6D8;color:var(--verm-d);padding:2px 6px;border-radius:3px}
+
+/* ---------- Components ---------- */
+.callout{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--gold);padding:20px 24px;margin:22px 0;border-radius:2px}
+.callout.primary{border-left-color:var(--verm);background:#FCF4F1}
+.callout.warn{border-left-color:#B7791F;background:#FBF5E7}
+.callout .lbl{font-size:11px;letter-spacing:.2em;color:var(--verm);font-weight:700;display:block;margin-bottom:8px}
+.callout p:last-child{margin-bottom:0}
+.quote{font-family:var(--serif);font-size:20px;line-height:1.8;text-align:center;padding:30px 24px;margin:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink)}
+.quote span{display:block;font-size:12px;letter-spacing:.2em;color:var(--muted);margin-top:14px;font-family:var(--sans)}
+.card-grid{display:grid;gap:16px;margin:22px 0}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);padding:20px 20px 18px;border-radius:2px;position:relative}
+.card .tag{font-size:10.5px;letter-spacing:.16em;color:var(--verm);font-weight:700;display:block;margin-bottom:10px}
+.card h4{margin:0 0 8px;font-family:var(--serif);font-size:17px}
+.card p{font-size:13.5px;color:var(--ink2);margin:0;line-height:1.75}
+.card ul{font-size:13px;padding-left:18px;margin:8px 0 0}
+.card li{margin:3px 0}
+.decision{border:1px dashed var(--verm);background:#FCF4F1}
+.decision .tag{color:var(--verm)}
+
+.tw{overflow-x:auto;margin:20px 0;border:1px solid var(--line);background:var(--paper)}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
+th{background:var(--ink);color:var(--washi);text-align:left;padding:11px 13px;font-weight:600;font-size:12px;letter-spacing:.06em;vertical-align:bottom}
+td{padding:11px 13px;border-bottom:1px solid var(--line2);vertical-align:top;line-height:1.65}
+tbody tr:nth-child(even){background:#F7F2E8}
+tbody tr:last-child td{border-bottom:none}
+td b{color:var(--verm-d)}
+.nowrap{white-space:nowrap}
+.pill{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:20px;letter-spacing:.05em;font-weight:600;white-space:nowrap}
+.pill.r{background:#F6E0DC;color:var(--verm-d)}
+.pill.g{background:#DDE8DE;color:var(--green)}
+.pill.y{background:#F3E6C4;color:#7A5B14}
+.pill.k{background:#E4DED2;color:var(--muted)}
+
+.chk{list-style:none;padding:0;margin:16px 0}
+.chk li{position:relative;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line2);font-size:13.5px}
+.chk li::before{content:"";position:absolute;left:2px;top:12px;width:14px;height:14px;border:1.5px solid var(--gold);border-radius:2px}
+.chk li:last-child{border-bottom:none}
+
+.timeline{position:relative;margin:26px 0 10px;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:14px;width:2px;background:linear-gradient(var(--verm),var(--gold),var(--line))}
+.phase{position:relative;margin-bottom:28px}
+.phase::before{content:"";position:absolute;left:-30px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:3px solid var(--verm)}
+.phase:nth-child(3)::before{border-color:var(--gold)}
+.phase:nth-child(4)::before{border-color:var(--green)}
+.phase .ph{font-size:11px;letter-spacing:.2em;color:var(--verm);font-weight:700}
+.phase h4{margin:4px 0 8px;font-family:var(--serif);font-size:18px}
+.phase p{font-size:13.5px;margin-bottom:8px}
+
+.bar-row{display:flex;align-items:center;gap:12px;margin:9px 0;font-size:13px}
+.bar-row .bl{width:190px;flex:none}
+.bar-track{flex:1;height:20px;background:#EDE6D8;border-radius:2px;overflow:hidden}
+.bar-fill{height:100%;background:var(--verm);display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-size:11px;font-weight:700}
+.bar-fill.b2{background:var(--gold)} .bar-fill.b3{background:var(--green)} .bar-fill.b4{background:var(--muted)}
+.pv{width:46px;text-align:right;flex:none;font-weight:700;color:var(--ink2)}
+
+.prompt{background:#211F1B;color:#E8E1D2;border-radius:3px;padding:18px 20px;margin:14px 0;font-size:12.8px;line-height:1.8;position:relative}
+.prompt .pl{display:block;font-size:10.5px;letter-spacing:.2em;color:var(--gold-l);margin-bottom:9px;font-weight:700}
+.prompt pre{margin:0;white-space:pre-wrap;font-family:var(--sans);font-size:12.8px}
+.prompt .copy-hint{font-size:11px;color:#8C8577;margin-top:10px;display:block}
+.prompt code{background:rgba(200,162,74,.16);color:var(--gold-l)}
+
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:22px 0}
+.flow .node{flex:1 1 150px;min-width:140px;background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--verm);padding:14px 14px 12px;position:relative}
+.flow .node:nth-child(even){border-top-color:var(--gold)}
+.flow .node .n{font-size:10px;letter-spacing:.18em;color:var(--muted)}
+.flow .node b{display:block;font-family:var(--serif);font-size:15px;margin:5px 0 6px}
+.flow .node span{font-size:12px;color:var(--ink2);line-height:1.6;display:block}
+.flow .arw{align-self:center;color:var(--gold);font-size:18px;flex:none}
+
+.swatch{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.sw{width:104px}
+.sw .box{height:64px;border:1px solid rgba(0,0,0,.12);border-radius:2px}
+.sw .nm{font-size:11.5px;font-weight:700;margin-top:6px}
+.sw .hx{font-size:10.5px;color:var(--muted);font-family:ui-monospace,monospace}
+
+.src{font-size:12px;color:var(--muted);line-height:1.75}
+.src li{margin:6px 0}
+.sup{font-size:10px;color:var(--verm);font-weight:700;vertical-align:super;margin-left:2px}
+footer{background:var(--ink);color:#9C9587;padding:34px 48px;font-size:12px;text-align:center;letter-spacing:.06em}
+footer b{color:var(--gold-l)}
+
+@media(max-width:900px){
+  .wrap{grid-template-columns:1fr;gap:0;padding:0 22px}
+  .toc{position:static;max-height:none;padding:24px 0;border-bottom:1px solid var(--line);margin-bottom:8px;display:none}
+  main{padding:30px 0 70px}
+  .cover-inner{padding:44px 22px 40px}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .sec-sub{display:none}
+  .bl{width:120px}
+}
+@media print{
+  body{background:#fff;font-size:11px}
+  .cover{background:#1C1A17 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .toc{display:none}
+  .wrap{display:block;padding:0 12px;max-width:none}
+  section{page-break-inside:avoid;margin-bottom:36px}
+  .card,.callout,.tw,.prompt,.phase{page-break-inside:avoid}
+  th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bar-fill{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-crest" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="20"/><path d="M32 8v48M8 32h48M15 15l34 34M49 15L15 49"/><circle cx="32" cy="32" r="6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3L2 20h20z"/><path d="M12 9v5M12 17.5v.5"/></symbol>
+  <symbol id="i-layer" viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 21h18M6 17v-5M11 17V7M16 17v-8M21 17V4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l2-2A5 5 0 0012.5 4.5l-1.2 1.2"/><path d="M14 11a5 5 0 00-7.5-.5l-2 2A5 5 0 0011.5 19.5l1.2-1.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+</svg>
+
+<header class="cover">
+  <div class="cover-inner">
+    <div class="crest"><svg viewBox="0 0 64 64"><use href="#i-crest"/></svg></div>
+    <p class="kicker">Brand Guardian · Integrated Marketing Plan</p>
+    <h1 class="title">戰國魂攻城團<br>品牌一致性推廣策略
+      <small>從「品牌憲法」到 Google Power Pack 的 90 天作戰計劃</small>
+    </h1>
+    <p class="lede">你聽到的八個功能，其實都是「讓 AI 替你寫文案、挑落地頁、裁影片、生成圖片」。自動化愈強，品牌走音走色的速度就愈快。這份計劃先立規矩、再放權：以「戰國魂攻城團」為母品牌，把線上遊戲、攻略百科、實地走訪三層世界觀收進一份憲法，灌進三個 AI 控制點，讓 wiki.sengokus.jp 與文章頁成為知識中樞，再用數據回流校正。</p>
+    <div class="cover-meta">
+      <span><b>品牌</b>　戰國魂攻城團（母）／戰國魂の野望（附屬遊戲）</span>
+      <span><b>主推</b>　wiki.sengokus.jp ＋ 文章頁</span>
+      <span><b>據點</b>　sengokus.jp（遊戲實況）・實地走訪社群</span>
+      <span><b>渠道</b>　官網・小紅書・微信視頻號・YouTube・Facebook・Instagram・Threads</span>
+      <span><b>版本</b>　v2.0　2026-11-20</span>
+      <span><b>狀態</b>　三項決策已確認</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h4>目次</h4>
+    <a href="#s0"><span class="num">序</span>一句話策略</a>
+    <a href="#s1"><span class="num">壹</span>講座筆記校正</a>
+    <a href="#s2"><span class="num">貳</span>三層世界觀與 wiki 主戰場</a>
+    <a href="#s3"><span class="num">叁</span>品牌憲法：聲音</a>
+    <a href="#s4"><span class="num">肆</span>品牌憲法：視覺</a>
+    <a href="#s5"><span class="num">伍</span>內容原子化</a>
+    <a href="#s6"><span class="num">陸</span>七渠道角色矩陣</a>
+    <a href="#s7"><span class="num">柒</span>Google 整合架構</a>
+    <a href="#s8"><span class="num">捌</span>三大控制點對照</a>
+    <a href="#s9"><span class="num">玖</span>90 天路線圖</a>
+    <a href="#s10"><span class="num">拾</span>KPI 與歸因</a>
+    <a href="#s11"><span class="num">拾壹</span>合規與風險</a>
+    <a href="#s12"><span class="num">拾貳</span>決策確認與 sitemap</a>
+    <a href="#s13"><span class="num">拾叁</span>提示詞包</a>
+    <a href="#s14"><span class="num">附</span>術語與來源</a>
+  </nav>
+
+  <main>
+
+  <!-- ============ 序 ============ -->
+  <section id="s0">
+    <div class="sec-head"><span class="sec-num">序</span><h2>一句話策略</h2><span class="sec-sub">Executive Summary</span></div>
+    <div class="quote">
+      「先把品牌寫成機器讀得懂的規矩，<br>再把 AI 放出去幫你跑。」
+      <span>THE CORE IDEA</span>
+    </div>
+    <p>品牌一致性在 2026 年的難題，不再是「各渠道有沒有用同一張圖」，而是 <em>Google 會自動幫你寫標題、自動改落地頁、自動把橫式影片裁成直式、自動補生成圖片</em>。你沒有下指令，廣告已經用另一種語氣、另一個顏色、另一個頁面在跟人講話了。</p>
+    <p>所以「品牌守護者」的工作要往上游移：不是事後檢查貼文，而是<strong>在開啟自動化之前，把品牌規範填進 Google 的三個控制點</strong>（Brand Guidelines、文案規範、視覺規範），並把 wiki.sengokus.jp 整理成 AI 抓得懂、也不會抓錯的知識中樞。</p>
+
+    <div class="flow">
+      <div class="node"><span class="n">01 / DEFINE</span><b>品牌憲法</b><span>名稱階層・聲音三支柱・色碼・詞彙表・禁用詞</span></div>
+      <div class="arw">›</div>
+      <div class="node"><span class="n">02 / INJECT</span><b>三個控制點</b><span>Brand / Text / Visual Guidelines＋網址排除＋負面字詞</span></div>
+      <div class="arw">›</div>
+      <div class="node"><span class="n">03 / SUPPLY</span><b>素材母檔庫</b><span>16:9 / 1:1 / 9:16 三比例・中央安全區・UTM 規範</span></div>
+      <div class="arw">›</div>
+      <div class="node"><span class="n">04 / HUB</span><b>wiki 為知識中樞</b><span>條目頁逐頁過三問・Schema・llms.txt・單一 CTA</span></div>
+      <div class="arw">›</div>
+      <div class="node"><span class="n">05 / LOOP</span><b>數據回流</b><span>增強轉換・資料驅動歸因・月度一致性稽核</span></div>
+    </div>
+
+    <div class="callout primary">
+      <span class="lbl">鐵律：GATING</span>
+      <p><strong>品牌套件未填完，不開任何 AI 自動化。</strong>自動化不會修正不一致，它只會把不一致用更便宜、更快的速度放大到七個渠道。這是整份計劃唯一不能妥協的一條。</p>
+    </div>
+
+    <h3>這份計劃會給你什麼</h3>
+    <div class="card-grid g4">
+      <div class="card"><span class="tag">CORRECT</span><h4>筆記校正</h4><p>把講座八個項目還原成官方定義與正確層級，補上2026 年新控件。</p></div>
+      <div class="card"><span class="tag">DEFINE</span><h4>品牌規範</h4><p>聲音、視覺、詞彙、禁用詞，可直接貼進廣告後台。</p></div>
+      <div class="card"><span class="tag">DEPLOY</span><h4>帳戶與渠道</h4><p>Power Pack 結構、預算配比、七渠道分工與內容節奏。</p></div>
+      <div class="card"><span class="tag">MEASURE</span><h4>90 天與 KPI</h4><p>四階段路線圖、驗收清單、品牌一致性指標與護欄。</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 壹 ============ -->
+  <section id="s1">
+    <div class="sec-head"><span class="sec-num">壹</span><h2>先校正：你的講座筆記</h2><span class="sec-sub">Fact-check · 截至 2026-11</span></div>
+    <p>筆記方向是對的，但有兩個層級需要調整，否則後面配置會錯位：</p>
+    <div class="card-grid g2">
+      <div class="card"><span class="tag">修正 01</span><h4>八項不是八個並列功能</h4><p>它們是 <strong>2 大引擎 + 6 個開關</strong>：Performance Max 與 AI Max 是兩個載體；其餘六項是掛在載體上的自動化功能。AI Max 尤其不是新廣告系列類型，而是加在既有 Search 廣告系列上的一組開關。<sup class="sup">1,2</sup></p></div>
+      <div class="card"><span class="tag">修正 02</span><h4>Power Pair 已升級為 Power Pack</h4><p>「廣泛比對 + 智慧出價的 Search」搭配 PMax 是 2023–24 的 Power Pair；2025 Google Marketing Live 起改推 <strong>Power Pack＝PMax＋AI Max for Search＋Demand Gen</strong> 三件頭，補上中上層漏斗。<sup class="sup">3,4</sup></p></div>
+    </div>
+
+    <h3>八項逐條對照</h3>
+    <div class="tw"><table>
+      <thead><tr><th style="width:16%">你的筆記</th><th style="width:26%">官方定位</th><th style="width:32%">它實際會做什麼</th><th style="width:26%">對品牌一致性的意義</th></tr></thead>
+      <tbody>
+        <tr><td><b>Performance Max</b><br><span class="pill k">引擎 A</span></td><td>跨全版位的轉換廣告系列</td><td>一個廣告系列同時投 Search、Shopping、YouTube、Display、Discover、Gmail、Maps，由 AI 決定版位與組合。</td><td>版位最多＝最容易出現「不像你」的版面。必須綁 Brand Guidelines。</td></tr>
+        <tr><td><b>Google Power Pair</b><br><span class="pill k">框架</span></td><td>Search（廣泛比對＋智慧出價）＋ PMax</td><td>用 Search 接高意圖、PMax 撿增量。2025 起擴充為 Power Pack（再加 Demand Gen）。</td><td>決定「誰看到」。三系列若沒分工，會互搶同一批查詢、用不同語氣講話。</td></tr>
+        <tr><td><b>Image upscaling</b><br><span class="pill y">PMax 開關</span></td><td>圖片放大強化（image upscaling enhancement）</td><td>上傳圖太小（方圖低於 300×300）時，AI 放大並銳化到最低尺寸；建議母檔 1200×1200、橫 1200×628。僅適用 PMax 素材群組與回應式多媒體廣告。<sup class="sup">5</sup></td><td>放大不等於還原細節。糊掉的家紋、變形的 Logo 會直接進廣告。<strong>母檔要自己給足</strong>。</td></tr>
+        <tr><td><b>Video auto flipping</b><br><span class="pill y">PMax 開關</span></td><td>影片強化（自動轉向／剪短／自動生成）</td><td>把 16:9 自動重構圖成 9:16 與 1:1、自動剪短；若完全沒給影片，會用你的圖片＋文字自動生成。預設開啟，可逐項停用或移除單支自動素材。<sup class="sup">6,7</sup></td><td><strong>最危險的一項</strong>：字幕、Logo、家紋、免責文字可能被裁掉或錯位。解法是中央安全區＋自備三比例母片。</td></tr>
+        <tr><td><b>AI Max</b><br><span class="pill r">引擎 B</span></td><td>Search 廣告系列的 AI 功能套件（非新類型）</td><td>一個總開關帶三項功能；須搭配「以轉換為依據的智慧出價」（盡量爭取轉換／tCPA／tROAS）才有效。官方 2025 內部資料：非零售廣告主約 +14% 轉換或轉換價值，CPA/ROAS 相近。<sup class="sup">1,2,8</sup></td><td>它會讀你的官網文案來寫廣告。<strong>官網寫得不一致，廣告就跟著不一致</strong>。</td></tr>
+        <tr><td><b>Search term matching</b><br><span class="pill y">AI Max ①</span></td><td>搜尋字詞比對</td><td>廣泛比對＋「無關鍵字」技術，從你的關鍵字、素材、網址學習，找出你沒買但意圖相符的新查詢。廣告系列層級開、廣告群組層級可關。<sup class="sup">1</sup></td><td>會撈到意想不到的詞（例如把「戰國」聯到動漫、手遊）。前兩週要密集看報表加負面詞。</td></tr>
+        <tr><td><b>Text customisation</b><br><span class="pill y">AI Max ②</span></td><td>文案適配（舊稱「自動建立的素材資源 ACA」）</td><td>擷取現有廣告與到達網頁文案，用生成式 AI 產出更貼合該次搜尋的標題與說明。可用「文案規範」設定語氣、字詞排除、訊息限制。<sup class="sup">1,2,9</sup></td><td><strong>品牌聲音的主戰場</strong>。你的詞彙表與禁用詞要寫進這裡，不是寫在簡報裡。</td></tr>
+        <tr><td><b>Final URL expansion</b><br><span class="pill y">AI Max ③</span></td><td>最終到達網址擴展</td><td>依搜尋意圖把使用者送到站內「最相關」頁面，而非你指定的落地頁；需先開文案適配，可設網址排除。啟用後可能略過你釘選的 RSA 素材。<sup class="sup">1,2</sup></td><td>AI 可能把付費流量丟進「大事件記錄」那種沒有 CTA 的長列表頁。<strong>每個內頁都必須是合格落地頁</strong>。</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="callout">
+      <span class="lbl">講座大概沒講，但對你最關鍵的三個 2026 控件</span>
+      <p><strong>① Brand Guidelines（品牌規範）</strong>——PMax／Demand Gen 內可設：商家名稱（上限 25 字元）、方形與橫式 Logo（最多約 5 組）、主色＋輔色 Hex、字體（從支援清單挑最接近的，<em>不能上傳自有字檔</em>）。<sup class="sup">10,11</sup><br>
+      <strong>② Text Guidelines（文案規範）</strong>——字詞排除（例如排除「最強」「便宜」）＋訊息限制（約可設 40 條、每條 300 字，用自然語言交代語氣與禁止事項）。<sup class="sup">2,9</sup><br>
+      <strong>③ Visual Guidelines（視覺規範，2026-11 新登場）</strong>——可上傳最多 3 張參考圖，並用每條 300 字的規則描述「應有的風格／應出現的內容／應避免的內容」，專門導引 AI 生成與強化的圖片。<sup class="sup">12</sup></p>
+      <p style="margin-top:10px;color:var(--muted);font-size:13px">注意：這些是<strong>指引，不是鐵律</strong>。Google 可能為了成效覆寫你的顏色或字體，部分帳戶也還沒開放字體／視覺規範。所以仍要人工審預覽、定期抽檢；帳戶後台與 API 對「文案適配／網址擴展」的預設值說法也不完全一致，上線前請逐項目視確認開關狀態。<sup class="sup">1,2,10</sup></p>
+    </div>
+
+    <div class="callout warn">
+      <span class="lbl">一個實務陷阱</span>
+      <p>AI Max 與 PMax 同時在帳戶裡，同一筆搜尋若兩邊都合格，<strong>由 Ad Rank 較高者勝出</strong>；業界分析 503 個帳戶發現 91.45% 存在 Search／PMax 關鍵字重疊，PMax 常把品牌詞的功勞領走，讓報表很好看但其實沒有增量。<sup class="sup">4,13</sup> 對一個名字很獨特、品牌詞很少的品牌（正是你的情況），這件事特別要顧。</p>
+    </div>
+  </section>
+
+  <!-- ============ 貳 ============ -->
+  <section id="s2">
+    <div class="sec-head"><span class="sec-num">貳</span><h2>三層世界觀與 wiki 主戰場</h2><span class="sec-sub">實站勘查 · 2026-11-20</span></div>
+    <p>我實際讀過 <a href="https://wiki.sengokus.jp" target="_blank">wiki.sengokus.jp</a> 與 sengokus.jp。最重要的發現是：你所謂「立體化整個日本戰國世界觀」<strong>不是願景，是已經跑起來的三層結構</strong>——wiki 上把它寫得很清楚：「遊戲中攻下的每一座城，現實中都有一條實地探訪的路線等著你」。</p>
+
+    <div class="tw"><table>
+      <thead><tr><th style="width:12%">層</th><th style="width:20%">據點</th><th style="width:32%">內容</th><th style="width:20%">品牌角色</th><th style="width:16%">漏斗位置</th></tr></thead>
+      <tbody>
+        <tr><td><b>L1 知識層</b><br><span class="pill r">主推</span></td><td>wiki.sengokus.jp<br>＋ 文章頁</td><td>攻略百科：新手四步、五階段野戰、真實後勤、金米經濟、天下地圖、城郭考據文章</td><td>可信度、長尾搜尋資產、AI 引用來源</td><td>認知 → 考慮</td></tr>
+        <tr><td><b>L2 實況層</b></td><td>sengokus.jp</td><td>永祿十一年起的旬戰報編年史、天下現況、大名勢力版圖</td><td>即時性、社群話題、遊戲本體</td><td>考慮 → 轉換</td></tr>
+        <tr><td><b>L3 實地層</b></td><td>攻城團歷史社群</td><td>實地走訪春日山城、躑躅崎館等古城；逾 7 千名活躍用戶、每月 40 萬人次瀏覽</td><td>線下信任、UGC、權威背書</td><td>信任 → 倡議</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="callout primary">
+      <span class="lbl">建議直接升級為品牌價值主張</span>
+      <p>「<strong>遊戲中攻下的每一座城，現實中都有一條實地探訪的路線。</strong>」<br>這句比任何形容詞都更能說明「立體化」，而且可驗證、不含絕對化用語。它同時能當廣告標題、wiki 首頁定位句、以及七渠道的統一句——正好取代下面風險 02 要改掉的「最真實」。</p>
+    </div>
+
+    <h3>wiki 實際結構（我看到的）</h3>
+    <div class="tw"><table>
+      <thead><tr><th style="width:28%">路徑</th><th style="width:34%">內容</th><th style="width:38%">對 SEO／GEO 的價值</th></tr></thead>
+      <tbody>
+        <tr><td><code>/getting-started/</code><br><span class="pill k">#create #serve #domestic #first-battle</span></td><td>建立武將（180 點）→ 仕官 → 內政 → 初陣，四步附情境插畫</td><td>典型「問題＋具體答案」，最適合 FAQPage Schema 與 AI 引用</td></tr>
+        <tr><td><code>/battle/</code><br><span class="pill k">#stages #logistics #siege</span></td><td>五階段野戰、真實後勤（連續斷糧兩旬全軍崩潰）、天下布武攻城</td><td>長尾意圖密集，是 Final URL expansion 的高價值落地池</td></tr>
+        <tr><td><code>/economy/</code></td><td>金米經濟、秋收春荒、物價波動</td><td>可獨立做維度聚合頁</td></tr>
+        <tr><td><code>/realm/</code></td><td>天下地圖：大名版圖、行軍部隊、圍城進度</td><td>VideoObject／ImageObject、可被 AI 引用的即時數據</td></tr>
+        <tr><td><code>/images/guide/flow-*.png</code></td><td>暮色浪人、燭光仕官、秋收、燃燒城門等情境插畫，<strong>已寫 alt</strong></td><td>直接可作為 Visual Guidelines 的 3 張參考圖來源</td></tr>
+      </tbody>
+    </table></div>
+    <p>技術上它是 <strong>Next.js App Router ＋ Vercel 的 ISR 預渲染站</strong>（<code>server: Vercel</code>、<code>x-nextjs-prerender: 1</code>、<code>x-nextjs-stale-time: 300</code>、由 v0.app 產生；wiki 子域對應站內 <code>/guide</code> 路由），站上<strong>另有需 Bearer Token 授權的發文 API</strong>（<code>POST／GET /api/wiki/articles</code>，由 WorkBuddy 設定提供；匿名探測無法看見此類端點）。但內容面已相當成熟：URL 乾淨、錨點語意清楚、首段採倒金字塔、內文有具體數字、圖片有 alt、首頁已有明確 CTA（「全軍、突擊！」「立即進入戰國世界」「查看天下地圖」）。<strong>這正是 GEO 與 AI 引用最吃的內容形狀</strong>，也遠比遊戲首頁的事件流水帳成熟——你選 wiki 當主推是對的。<sup class="sup">14</sup></p>
+
+    <h3>「文章頁為主打」＝ 四層關鍵字矩陣直接落在 wiki 上</h3>
+    <p>把 SOP 的四層關鍵字矩陣對應到你的 wiki，文章頁就是長尾詞與維度詞的產出線：<sup class="sup">14</sup></p>
+    <div class="tw"><table>
+      <thead><tr><th style="width:14%">層級</th><th style="width:44%">建議關鍵詞（範例，實際以搜尋量覆核）</th><th style="width:42%">落地頁</th></tr></thead>
+      <tbody>
+        <tr><td><b>核心詞</b><br>約 7 個</td><td>日本戰國 攻略、戰國魂攻城團、戰國魂の野望、戰國 SLG、攻城團</td><td>wiki 首頁、品牌頁、關於我們</td></tr>
+        <tr><td><b>業務詞</b><br>約 12 個</td><td>合戰陣形、五階段野戰、金米經濟、兵糧、仕官、內政、攻城規則、天下布武、武將能力配點</td><td><code>/battle/</code> <code>/economy/</code> <code>/getting-started/</code> <code>/realm/</code></td></tr>
+        <tr><td><b>長尾詞</b><br>12+ 篇</td><td>「斷糧兩旬會怎樣」「180 點怎麼分配」「新手先仕官還是徵兵」「騎兵槍兵弓兵怎麼配」「秋收春荒怎麼買賣」</td><td><strong>文章頁／FAQ</strong>（你指定的主打）</td></tr>
+        <tr><td><b>維度詞</b></td><td>按城郭（春日山城、躑躅崎館、河越城）／按大名／按兵種／按實地探訪路線</td><td>聚合頁＋城郭圖鑑＋實地路線頁</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>仍要先補掉的四個風險</h3>
+    <div class="tw"><table>
+      <thead><tr><th style="width:6%">#</th><th style="width:28%">現況</th><th style="width:34%">為什麼會被 AI 放大</th><th style="width:32%">補法</th></tr></thead>
+      <tbody>
+        <tr><td><b>01</b></td><td><b>四種稱呼並存</b>：母品牌「戰國魂攻城團」、附屬遊戲「戰國魂の野望」、wiki 內文簡稱「攻城團」、wiki 標題「戰國魂の野望 攻略百科」。</td><td>品牌詞被切散；AI 與 Google 商家名稱無法判斷主體，文案適配會混用。</td><td>定案階層（見第叁章），全稱只用於正式場合，內文簡稱「攻城團」須有對照表；Google 商家名稱、Schema <code>Organization.name</code>、七渠道顯示名統一。</td></tr>
+        <tr><td><b>02</b><br><span class="pill r">最急</span></td><td><b>違禁詞已上線</b>：wiki 首頁「<b>最真實</b>的日本戰國策略」「全日本<b>最具規模</b>的歷史觀光媒體之一」。</td><td>文案適配會直接讀官網文案生成標題，等於把絕對化用語自動搬進廣告；簡中平台（小紅書、視頻號）有廣告法風險。</td><td>換成<strong>可驗證事實</strong>：「收錄新手四步、五階段野戰與金米經濟規則」「逾 7 千名活躍用戶、每月 40 萬人次瀏覽」。同時把這批詞全數填入文案規範的字詞排除。<strong>複勘補充：</strong>「最真實」也藏在 <code>meta description</code>、<code>og:description</code> 與 JSON-LD 的 <code>WebSite.description</code>——AI 起草文章時會優先讀 meta 當語氣範本，必須一併清除；且 <code>metaDescription</code> 正是發文 API 的必填欄位，AI 起草時會直接沿用。<sup class="sup">14</sup></td></tr>
+        <tr><td><b>03</b></td><td><b>wiki 條目頁是 Final URL expansion 的主要落地池</b>，但多以規則說明為主。</td><td>付費流量可能被送進「只講規則、沒有品牌說明也沒有加入入口」的條目頁，看完無路可走。</td><td>每個條目頁都要過<strong>一頁檢驗法三問</strong>並有 CTA（SOP 鐵律 11）；條目模板見另附設計稿。網址排除清單只擋掉後台與分頁，不擋條目本身。</td></tr>
+        <tr><td><b>04</b></td><td><b>雙子域</b>：<code>sengokus.jp</code> 與 <code>wiki.sengokus.jp</code> 是兩個獨立 host，跨站連結回遊戲本體。</td><td>Search Console／sitemap／歸因若分開處理，AI 與分析會把同一個人算成兩次；收錄訊號也分散。</td><td>用 Search Console <strong>網域資源</strong>一次涵蓋兩個子域、<strong>維持一份統一 sitemap</strong>（複勘：目前僅主域 <code>sengokus.jp/sitemap.xml</code> 共 10 筆，且無任何文章詳情頁）、GA4 設跨網域追蹤、UTM 統一、補 <code>hreflang</code> 與 <code>lang="zh-Hant"</code>。</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="callout primary">
+      <span class="lbl">體檢結論（v2.0）</span>
+      <p>你的問題不是「內容不夠」，而是<strong>「三層世界觀還沒被收進一份可執行的品牌階層，wiki 的條目頁也還沒全部變成合格落地頁」</strong>。先把名稱、定位、違禁詞與條目模板定下來，再讓 AI 去擴散——順序反了，就會得到七個長得不一樣的戰國魂攻城團。</p>
+    </div>
+  </section>
+
+  <!-- ============ 叁 ============ -->
+  <section id="s3">
+    <div class="sec-head"><span class="sec-num">叁</span><h2>品牌憲法之一：聲音</h2><span class="sec-sub">Brand Voice</span></div>
+    <p><strong>已確認定案（決策 A／B）</strong>。這不只是內部文件——它會被拆成「文案規範」直接貼進 Google Ads，變成 AI 寫文案時的限制條件。<span class="pill g">已確認</span></p>
+
+    <h3>核心定義（定案）</h3>
+    <div class="card-grid g3">
+      <div class="card"><span class="tag">POSITIONING</span><h4>一句話定位</h4><p>「以攻略百科、旬戰報與實地走訪，把日本戰國立體化的歷史社群。」</p></div>
+      <div class="card"><span class="tag">VALUE</span><h4>價值主張</h4><p>「遊戲中攻下的每一座城，現實中都有一條實地探訪的路線。」——取自 wiki 原文，可驗證、無絕對化用語。</p></div>
+      <div class="card"><span class="tag">NAME</span><h4>名稱階層（決策 A）</h4><p><b>母品牌：戰國魂攻城團</b>（對外主名）／<b>附屬遊戲：戰國魂の野望</b>／知識據點：wiki.sengokus.jp／實況據點：sengokus.jp／內文簡稱「攻城團」僅限非正式語境。<span class="pill g">已確認</span></p></div>
+    </div>
+
+    <h3>訊息屋：三支柱</h3>
+    <div class="card-grid g3">
+      <div class="card"><span class="tag">PILLAR 01 · L1 知識層</span><h4>考據</h4><p>年號、令制國、城郭、武將、陣形皆有所本。用詞精確，不確定的事不寫死。</p><ul><li>wiki 條目・攻略文章</li><li>城郭圖鑑・史料對照</li></ul></div>
+      <div class="card"><span class="tag">PILLAR 02 · L2 實況層</span><h4>臨場</h4><p>兵力、攻城進度、馳援、兵糧、士氣——用具體數字製造「戰報正在發生」的感覺。</p><ul><li>旬戰報・戰役復盤</li><li>天下地圖・數據視覺化</li></ul></div>
+      <div class="card"><span class="tag">PILLAR 03 · L3 實地層</span><h4>共鬥與實地</h4><p>同盟、婚姻、宣戰、求和都是人的決定；再加上實地走訪古城的路線與照片，讓線上線下接起來。</p><ul><li>實地探訪路線・古城遊記</li><li>決策投票・團員招募</li></ul></div>
+    </div>
+
+    <h3>聲音三支柱與語域微調</h3>
+    <p><strong>原則：核心不變，語域可調。</strong>三支柱的比重隨渠道調整，但用詞表、專名寫法、禁用詞、CTA 句子七個渠道完全一致。</p>
+    <div class="tw"><table>
+      <thead><tr><th>聲音支柱</th><th>特質</th><th>示範（定案）</th><th>主要出場渠道</th></tr></thead>
+      <tbody>
+        <tr><td><b>史官之筆</b></td><td>準確、克制、第三人稱、以時間開頭</td><td>「永祿十一年十一月中旬，六角家圍近江，攻城進度 25%。」</td><td>官網戰報・Threads・小紅書圖文</td></tr>
+        <tr><td><b>軍師之謀</b></td><td>有觀點、會拆解、給出取捨理由</td><td>「為何不馳援河越？先看兵糧與兩線距離。」</td><td>YouTube 長片・小紅書攻略・官網專欄</td></tr>
+        <tr><td><b>同袍之誼</b></td><td>有溫度、第一人稱複數、邀請感</td><td>「這一旬換你守城，我們在城下等你。」</td><td>IG・FB・視頻號・招募頁</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>用詞表與禁用詞（直接餵給文案規範）</h3>
+    <div class="card-grid g2">
+      <div class="card"><span class="tag" style="color:var(--green)">DO · 統一寫法</span><h4>專有名詞表</h4><ul>
+        <li>繁體中文為正字；簡中渠道另做<strong>對照表轉換</strong>，不在同一則內容混用簡繁。</li>
+        <li>年號格式統一：<code>永祿十一年（1568）十一月中旬</code>。</li>
+        <li>令制國綴「國」：武藏國、越中國、近江國、周防國、上野國。</li>
+        <li>城名綴「城」：河越城、魚津城、小谷城、春日山城、河原田城。</li>
+        <li>數字統一用阿拉伯數字＋單位：5,000 兵、攻城進度 25%、戰力比 57.09。</li>
+        <li>CTA 統一一句：<code>查看最新戰報 / 加入攻城團</code>。</li>
+      </ul></div>
+      <div class="card"><span class="tag">DON'T · 字詞排除清單</span><h4>禁用詞表</h4><ul>
+        <li>絕對化用語：最強、天下第一、全網第一、唯一、100%、頂級、必勝、無敵。</li>
+        <li>現代行銷腔：錯過可惜、限時瘋搶、史無前例、碾压、封神。</li>
+        <li>與史實衝突的形容：100% 還原、真實重現、官方授權（未取得時）。</li>
+        <li>簡繁混用、錯別專名、把真實歷史人物做成促銷梗。</li>
+        <li>任何現實政治映射、民族情緒用語、地域對立表述。</li>
+        <li>Emoji 當作圖示使用（按鈕／標題／卡片／導覽一律用 SVG 圖示）。</li>
+      </ul></div>
+    </div>
+    <div class="callout">
+      <span class="lbl">為何要寫成「字詞排除」而不是寫在簡報裡</span>
+      <p>因為 Text customisation 會自己生成標題與說明。你寫在簡報裡，AI 看不到；你填進後台的「字詞排除＋訊息限制」，它才會遵守。<strong>品牌規範必須是機器可讀的設定，才算數。</strong><sup class="sup">2,9</sup></p>
+    </div>
+  </section>
+
+  <!-- ============ 肆 ============ -->
+  <section id="s4">
+    <div class="sec-head"><span class="sec-num">肆</span><h2>品牌憲法之二：視覺</h2><span class="sec-sub">Visual Identity</span></div>
+    <div class="callout primary"><span class="lbl">決策 C 已確認 · 採用甲案墨朱金</span><p>配色、字體、Logo 與圖示規則已定案，並已產出<strong>配色效果圖＋wiki 入口頁／條目頁／文章頁設計稿</strong>（另附 HTML 檔）。下表乙、丙兩案保留為未來 A/B 測試或子品牌備案，不變動主視覺。<span class="pill g">已確認</span></p></div>
+
+    <h3>定案：甲・墨朱金</h3>
+    <div class="swatch">
+      <div class="sw"><div class="box" style="background:#1C1A17"></div><div class="nm">墨黑</div><div class="hx">#1C1A17</div></div>
+      <div class="sw"><div class="box" style="background:#B32B23"></div><div class="nm">朱紅</div><div class="hx">#B32B23</div></div>
+      <div class="sw"><div class="box" style="background:#C8A24A"></div><div class="nm">金</div><div class="hx">#C8A24A</div></div>
+      <div class="sw"><div class="box" style="background:#F4EFE3"></div><div class="nm">和紙白</div><div class="hx">#F4EFE3</div></div>
+      <div class="sw"><div class="box" style="background:#6B6459"></div><div class="nm">墨灰</div><div class="hx">#6B6459</div></div>
+    </div>
+    <p style="font-size:13px;color:var(--muted)">Google Ads Brand Guidelines 只接受<strong>一個主色＋一個輔色</strong>：<strong>定案填 <code>#B32B23</code> 主色、<code>#1C1A17</code> 輔色</strong>（已寫入規範包）；金色留給自家素材，不要指望後台重現。<sup class="sup">10,11</sup></p>
+
+    <div class="tw"><table>
+      <thead><tr><th>方案</th><th>主色 / 輔色</th><th>氣質</th><th>適合</th><th>風險</th></tr></thead>
+      <tbody>
+        <tr><td><b>甲・墨朱金</b><span class="pill g">已確認</span></td><td>#B32B23 / #1C1A17</td><td>史料感、旗幟感、辨識度高</td><td>戰報、招募、YouTube 封面、广告</td><td>紅色在部分版位易與警示聯想，需留白</td></tr>
+        <tr><td>乙・鐵紺銀</td><td>#2B3A4A / #8C9AA5</td><td>冷靜、軍略、現代</td><td>數據視覺化、攻略、長文</td><td>與大量同類歷史內容不易區分</td></tr>
+        <tr><td>丙・土黃苔綠</td><td>#7A6A3A / #4A5B3C</td><td>城郭、地圖、考古</td><td>城郭圖鑑、小紅書美學</td><td>對比度偏低，小字可讀性要注意</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>字體、Logo 與圖示</h3>
+    <div class="card-grid g3">
+      <div class="card"><span class="tag">TYPE</span><h4>字體</h4><p>標題：明朝／宋體系（Noto Serif TC、思源宋體）；內文：黑體系（Noto Sans TC）；數字與戰報數據用等寬或襯線數字強化「紀錄」感。<strong>後台字體只能從支援清單挑最接近的一款</strong>，選「氣質相近」而非「名字相近」。<sup class="sup">10</sup></p></div>
+      <div class="card"><span class="tag">LOGO</span><h4>Logo 套件</h4><p>必備：1:1 方形、橫式、深底版、淺底版、單色版（約 5 組）。商家名稱 ≤25 字元。小尺寸仍要能辨識，<strong>不要放會糊掉的標語</strong>。<sup class="sup">10,11</sup></p></div>
+      <div class="card"><span class="tag">ICON</span><h4>圖示</h4><p>全站與全渠道禁用 Emoji 當圖示，統一 SVG 圖示庫（家紋、城郭、矢印、旗、卷軸），線寬與尺寸一致。</p></div>
+    </div>
+
+    <h3>素材母檔規格：專門對付 auto-flipping 與 upscaling</h3>
+    <div class="callout primary"><span class="lbl">中央 80% 安全區</span><p>凡是<strong>Logo、家紋、字幕、人物臉孔、免責文字、CTA</strong> 一律放在畫面中央 80% 安全框內；邊緣只放可裁切的背景紋理。每一支影片母片都要自己輸出 16:9、1:1、9:16 三版，不要只丟橫式給 AI 裁。<sup class="sup">6,7</sup></p></div>
+    <div class="tw"><table>
+      <thead><tr><th>類型</th><th>比例</th><th>建議尺寸</th><th>最低門檻</th><th>用途</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="3"><b>圖片</b></td><td>1:1 方</td><td>1200×1200</td><td>300×300</td><td>PMax／Display／IG 輪播／FB</td></tr>
+        <tr><td>1.91:1 橫</td><td>1200×628</td><td>600×314</td><td>PMax／Display／YouTube 縮圖／FB</td></tr>
+        <tr><td>9:16 直</td><td>1080×1920</td><td>600×960</td><td>Shorts／Reels／視頻號／限動／小紅書</td></tr>
+        <tr><td rowspan="3"><b>影片</b></td><td>16:9</td><td>1920×1080</td><td>—</td><td>YouTube 長片／PMax 橫式版位</td></tr>
+        <tr><td>1:1</td><td>1080×1080</td><td>—</td><td>FB／IG／PMax 方形版位</td></tr>
+        <tr><td>9:16</td><td>1080×1920（10–60s）</td><td>—</td><td>YouTube Shorts／Reels／視頻號</td></tr>
+      </tbody>
+    </table></div>
+    <ul style="font-size:13.5px">
+      <li>每個比例至少準備一張<strong>完全沒有疊字</strong>的乾淨主圖，讓 AI 有安全的排版底圖。<sup class="sup">5</sup></li>
+      <li>PNG 優先、單檔 &lt;5MB、72 DPI；不要用截圖或壓縮過的社群轉存圖當母檔。<sup class="sup">5</sup></li>
+      <li>官方數據：PMax 素材組含至少一支影片，轉換平均約 +12%；橫／方／直三種方向都齊全，YouTube 轉換比只有橫式再多約 20%。<sup class="sup">6</sup> 這是「自己做三版」最直接的回報。</li>
+      <li>Visual Guidelines 的 3 張參考圖，請挑<strong>最能代表品牌的一張主視覺、一張城郭實景、一張人物／家紋特寫</strong>，並寫明「避免現代元素、避免高飽和霓虹色、避免大量疊字」。<sup class="sup">12</sup></li>
+    </ul>
+  </section>
+
+  <!-- ============ 伍 ============ -->
+  <section id="s5">
+    <div class="sec-head"><span class="sec-num">伍</span><h2>一源多用：內容原子化</h2><span class="sec-sub">Content Atomization</span></div>
+    <p>七個渠道不該是七份工作。<strong>一則「旬戰報」就是一顆原子</strong>，先在官網落成唯一事實版本，再往下拆成六種形態。這樣做有兩個好處：內容不會互相矛盾（一致性），而且官網永遠是 AI Max 文案適配與 Final URL expansion 抓得到的正確來源。</p>
+
+    <div class="tw"><table>
+      <thead><tr><th style="width:15%">層</th><th style="width:26%">產出</th><th style="width:31%">動作</th><th style="width:28%">一致性約束</th></tr></thead>
+      <tbody>
+        <tr><td><b>Source</b><br><span class="pill r">唯一來源</span></td><td><b>wiki 條目／攻略文章</b>（主推）＋旬戰報</td><td>完整規則、數字、時間、專名；加 Article／FAQPage Schema；附一張主圖；首段倒金字塔。</td><td>專名表、年號格式、CTA、UTM 起點</td></tr>
+        <tr><td>Depth</td><td>YouTube 長片</td><td>軍師之謀：拆解為何這一步這樣下，8–12 分鐘。</td><td>片頭片尾同一組 Logo 動畫與色帶</td></tr>
+        <tr><td>Short</td><td>Shorts／Reels／視頻號</td><td>從長片取 20–45s，同一支母片輸出 9:16；字幕在安全區內。</td><td>字幕字體、CTA 尾卡統一</td></tr>
+        <tr><td>Editorial</td><td>小紅書圖文筆記</td><td>考據卡／城郭圖鑑／攻略，6–9 圖，封面用統一模板。</td><td>簡中用詞走對照表，專名不改寫</td></tr>
+        <tr><td>Visual</td><td>IG 輪播＋限動</td><td>主視覺與家紋細節，視覺考據為主、文字為輔。</td><td>色票與留白比例固定</td></tr>
+        <tr><td>Community</td><td>FB 貼文／社團</td><td>公告視角＋一個開放式提問，導回官網或活動。</td><td>CTA 句子一致</td></tr>
+        <tr><td>Realtime</td><td>Threads 短串</td><td>史官碎念、即時戰況、投票「該馳援還是籠城」。</td><td>禁用詞表照樣適用（最鬆的語域也不放水）</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="callout">
+      <span class="lbl">UTM 規範（少做了這步，後面全部無法歸因）</span>
+      <p>所有渠道、所有廣告、所有簡介連結统一 <code>utm_source</code>／<code>utm_medium</code>／<code>utm_campaign</code>／<code>utm_content</code> 命名，例如 <code>utm_source=threads&amp;utm_medium=social&amp;utm_campaign=eiyaku11&amp;utm_content=senpo_01</code>。Google Ads 端開自動標記並與 GA4 串接，避免同一筆轉換被算兩次。</p>
+    </div>
+  </section>
+
+  <!-- ============ 陸 ============ -->
+  <section id="s6">
+    <div class="sec-head"><span class="sec-num">陸</span><h2>七渠道角色矩陣</h2><span class="sec-sub">Channel Roles</span></div>
+    <p>一致不等於一樣。下表固定的是<strong>角色、CTA、聲音底線、視覺規範</strong>；可調的是語域比重與格式。<span class="pill g">頁面／渠道清單已確認</span></p>
+    <div class="tw"><table>
+      <thead><tr><th style="width:13%">渠道</th><th style="width:11%">漏斗</th><th style="width:21%">角色（不可替代的任務）</th><th style="width:16%">主力格式</th><th style="width:9%">節奏</th><th style="width:14%">聲音比重</th><th style="width:16%">主 KPI</th></tr></thead>
+      <tbody>
+        <tr><td><b>wiki 攻略百科</b><br>wiki.sengokus.jp<br><span class="pill r">主推 HUB</span></td><td>全漏斗／轉換</td><td>知識中樞、品牌詞落地頁、長尾搜尋與 AI 引用正本、加入終點</td><td>攻略條目、文章頁、城郭圖鑑、FAQ、天下地圖</td><td>週 2–3 篇</td><td>史官 60／軍師 30／同袍 10</td><td>加入數、品牌詞自然搜尋、文章頁進站、AI 引用數</td></tr>
+        <tr><td><b>遊戲實況</b><br>sengokus.jp</td><td>考慮→轉換</td><td>旬戰報與天下現況，提供即時性與社群話題；導回 wiki 查規則</td><td>編年史事件流、勢力版圖</td><td>每旬</td><td>史官 80／同袍 20</td><td>回訪率、戰報分享、導入 wiki 點擊</td></tr>
+        <tr><td><b>YouTube</b></td><td>興趣→深度</td><td>可長期被搜尋的「軍略資產」，同時是 PMax／Demand Gen 的影片素材來源</td><td>8–12min 解說＋Shorts</td><td>週 1 長／週 3 短</td><td>軍師 60／史官 30／同袍 10</td><td>觀看時長、訂閱、說明欄進站率</td></tr>
+        <tr><td><b>小紅書</b></td><td>認知→興趣</td><td>繁簡圈交叉種草；考據美學與攻略，吃關鍵字搜尋流量</td><td>6–9 圖圖文筆記</td><td>週 3–4</td><td>考據 50／同袍 40／軍師 10</td><td>收藏率、筆記搜尋排名、進站率</td></tr>
+        <tr><td><b>微信視頻號</b></td><td>認知→社群</td><td>簡中短影音與私域沉澱、直播預告</td><td>60–90s 戰報</td><td>週 3</td><td>同袍 50／史官 50</td><td>完播率、轉發、社群新增</td></tr>
+        <tr><td><b>Instagram</b></td><td>認知</td><td>視覺品牌錨點，面向國際與日本受眾</td><td>Reels、輪播、限動</td><td>週 3–4＋日限動</td><td>視覺考據為主</td><td>儲存／分享、主頁連結點擊</td></tr>
+        <tr><td><b>Facebook</b></td><td>考慮→社群</td><td>社團組織、活動與直播、較成熟受眾的公告板</td><td>貼文、活動、社團</td><td>週 3</td><td>同袍 60／史官 40</td><td>社團加入、活動報名、互動率</td></tr>
+        <tr><td><b>Threads</b></td><td>認知→對話</td><td>即時戰報、人格化、最低門檻的雙向對話</td><td>短文字串、單圖、投票</td><td>日 1–3</td><td>史官 70／同袍 30</td><td>回覆數、品牌提及、正面情緒比</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout"><span class="lbl">統一的東西（七渠道一個字都不能改）</span><p>對外顯示名稱（戰國魂攻城團）、Logo、主色、CTA 句子、專有名詞寫法、年號格式、禁用詞、UTM、版權與免責文字、落地頁。<strong>可調的只有語域與版型。</strong>另注意兩個子域要設跨網域追蹤，讓 wiki 與遊戲實況算成同一個使用者旅程。</p></div>
+  </section>
+
+  <!-- ============ 柒 ============ -->
+  <section id="s7">
+    <div class="sec-head"><span class="sec-num">柒</span><h2>Google 整合架構：Power Pack 怎麼配</h2><span class="sec-sub">Account Architecture</span></div>
+    <p>不要照抄電商建議（PMax 吃 60–70%）。你是<strong>內容／社群招募型</strong>，不是零售；而且 AI Max 官方那個 +14% 基準明確<strong>排除零售帳戶</strong>，反而更貼你的型態。<sup class="sup">8,13</sup> 建議把重心放在意圖最明確的 Search／AI Max，PMax 用來撿增量，Demand Gen 最後才開。</p>
+
+    <h3>預算配比（起步建議，金額待你填）</h3>
+    <div class="bar-row"><span class="bl">Search ＋ AI Max</span><div class="bar-track"><div class="bar-fill" style="width:55%">55%</div></div><span class="pv">55%</span></div>
+    <div class="bar-row"><span class="bl">Performance Max</span><div class="bar-track"><div class="bar-fill b2" style="width:35%">35%</div></div><span class="pv">35%</span></div>
+    <div class="bar-row"><span class="bl">Demand Gen（Phase 3）</span><div class="bar-track"><div class="bar-fill b3" style="width:10%">10%</div></div><span class="pv">10%</span></div>
+    <div class="bar-row"><span class="bl">素材製作／工具</span><div class="bar-track"><div class="bar-fill b4" style="width:15%">另計</div></div><span class="pv">另計</span></div>
+    <p style="font-size:12.5px;color:var(--muted)">服務／招募型品牌的業界做法常把 Google 的建議比例反過來（Search 50–60%、PMax 30–40%），理由是意圖最強的查詢在 Search；Demand Gen 只在核心系列已穩定獲利、且素材與預算有餘裕時才測。<sup class="sup">13</sup></p>
+
+    <h3>三層分工</h3>
+    <div class="card-grid g3">
+      <div class="card"><span class="tag">LAYER 1 · 55%</span><h4>Search ＋ AI Max</h4><ul>
+        <li><strong>品牌詞獨立廣告系列</strong>，用精準比對持有，確保品牌詞不被 PMax 領走功勞。</li>
+        <li>一般詞用廣泛比對＋智慧出價（tCPA／盡量爭取轉換）。</li>
+        <li>AI Max <strong>逐項開</strong>：先 search term matching → 兩週觀察 → 文案適配 → 最後網址擴展。</li>
+        <li>前提：已有足夠轉換量，否則 AI 學不動。</li>
+      </ul></div>
+      <div class="card"><span class="tag">LAYER 2 · 35%</span><h4>Performance Max</h4><ul>
+        <li>綁完整 Brand Guidelines＋Text Guidelines＋Visual Guidelines。</li>
+        <li>品牌詞用<strong>品牌排除清單</strong>擋掉；廣告系列層級負面關鍵字擋掉高價值自有詞。</li>
+        <li>Search Themes 不要與 Search 關鍵字重複，避免同帳戶互搶。</li>
+        <li>素材齊全（三比例圖＋三方向影片）才開；用再行銷／新客區隔控制受眾。</li>
+        <li>每週看<strong>渠道層級報表</strong>，確認預算沒被 Display 吃掉。</li>
+      </ul></div>
+      <div class="card"><span class="tag">LAYER 3 · 10%</span><h4>Demand Gen</h4><ul>
+        <li>Phase 3 才測，跑 YouTube／Discover／Gmail 的視覺種草。</li>
+        <li>直接複用 YouTube 長片與 Shorts 母片，成本最低。</li>
+        <li>開品牌適宜性設定排除不合適版位、可用新客開發模式。</li>
+        <li>它是「製造需求」，不要拿 ROAS 直接跟 Search 比。</li>
+      </ul></div>
+    </div>
+
+    <h3>數據地基（比開哪個功能更重要）</h3>
+    <div class="card-grid g4">
+      <div class="card"><h4><svg class="ic"><use href="#i-target"/></svg> 轉換追蹤</h4><p>先定義「加入／註冊／訂閱」為主要轉換，其餘設為次要，別讓 AI 去優化按讚。</p></div>
+      <div class="card"><h4><svg class="ic"><use href="#i-link"/></svg> 增強轉換</h4><p>Enhanced Conversions＋資料驅動歸因（DDA），把乾淨訊號餵給智慧出價。</p></div>
+      <div class="card"><h4><svg class="ic"><use href="#i-layer"/></svg> UTM 與去重</h4><p>統一名稱、自動標記、GA4 串接，避免同一轉換雙算。</p></div>
+      <div class="card"><h4><svg class="ic"><use href="#i-chart"/></svg> 品牌詞監測</h4><p>追蹤品牌詞曝光比重與自然搜尋量，作為一致性的領先指標。</p></div>
+    </div>
+
+    <div class="callout warn">
+      <span class="lbl">雙子域的追蹤細節（因為主推改成 wiki）</span>
+      <p><code>wiki.sengokus.jp</code> 與 <code>sengokus.jp</code> 是兩個獨立 host。請用 Search Console <strong>網域資源</strong>一次涵蓋、<strong>維持一份統一 sitemap 並由發文管線自動追加文章詳情頁</strong>、GA4 設<strong>跨網域追蹤</strong>（允許連結器串起兩個網域）、轉換動作統一在同一個 Google Ads 帳戶、UTM 命名共用一套。否則 AI 會把知識層與實況層讀成兩個不同品牌，歸因也會把一次加入算成兩筆。</p>
+    </div>
+
+    <div class="callout primary">
+      <span class="lbl">沒有乾淨的轉換訊號，所有 AI 都只是在亂猜</span>
+      <p>AI Max 的三個功能都<strong>要求以轉換為依據的智慧出價</strong>才能有效運作。<sup class="sup">1,2,8</sup> 若追蹤沒設好就急著開，你會得到「很會花錢、但不知道花去哪」的自動化。這是 Phase 1 必須先完成的理由。</p>
+    </div>
+
+    <h3>上線順序（不可跳）</h3>
+    <div class="flow">
+      <div class="node"><span class="n">GATE 1</span><b>規範填完</b><span>Brand / Text / Visual Guidelines＋字詞排除＋網址排除＋負面關鍵字</span></div>
+      <div class="arw">›</div>
+      <div class="node"><span class="n">GATE 2</span><b>官網合格</b><span>每頁過三問、有 CTA、Schema／llms.txt、追蹤與 UTM</span></div>
+      <div class="arw">›</div>
+      <div class="node"><span class="n">GATE 3</span><b>素材齊全</b><span>三比例圖、三方向影片、安全區、乾淨底圖</span></div>
+      <div class="arw">›</div>
+      <div class="node"><span class="n">GATE 4</span><b>才開自動化</b><span>先 Search／AI Max 小額，再 PMax，最後 Demand Gen</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 捌 ============ -->
+  <section id="s8">
+    <div class="sec-head"><span class="sec-num">捌</span><h2>三大控制點：功能 × 風險 × 防護</h2><span class="sec-sub">The Guardrail Map</span></div>
+    <p>這張表是整份計劃的核心，也是「品牌守護者」每個月要拿出來對一次的表。左邊是 AI 會自己做的事，右邊是你必須先設好的剎車。</p>
+    <div class="tw"><table>
+      <thead><tr><th style="width:15%">AI 自動化</th><th style="width:23%">品牌風險</th><th style="width:27%">對應控件</th><th style="width:20%">官網／素材前置</th><th style="width:15%">稽核頻率</th></tr></thead>
+      <tbody>
+        <tr><td><b>Text customisation</b></td><td>簡繁混用、專名寫錯、冒出「最強」等違禁詞、語氣變成現代行銷腔</td><td>文案規範：字詞排除（禁用詞表全數填入）＋訊息限制（「以史官筆法、繁體中文、不得改寫武將與城名」）；品牌標題釘選</td><td>官網文案先改成規範寫法——<strong>它是 AI 的訓練語料</strong></td><td>週（前兩週）→月</td></tr>
+        <tr><td><b>Final URL expansion</b></td><td>付費流量被送進只有規則、沒有品牌說明與加入入口的 wiki 條目頁；或送進 sengokus.jp 的事件流水帳</td><td>網址排除清單（後台／API 皆可設）；廣告群組主題 ↔ wiki 條目對應表；排除遊戲首頁的純事件列表</td><td><strong>每個 wiki 條目／文章頁過一頁檢驗法</strong>：做什麼／憑什麼信／怎麼加入，且都有 CTA（見設計稿條目模板）</td><td>週</td></tr>
+        <tr><td><b>Image upscaling<br>＋ AI 生圖</b></td><td>家紋糊化、Logo 變形、生成出與品牌無關的圖（風格漂移）</td><td>Brand Guidelines 主／輔色＋商家名稱＋Logo 套件；Visual Guidelines 3 張參考圖＋應避免項目</td><td>母圖 ≥1200px、每比例至少一張無疊字乾淨圖、PNG</td><td>週（素材報告）</td></tr>
+        <tr><td><b>Video auto flipping</b></td><td>字幕／Logo／免責文字被裁、構圖錯位、自動生成影片講錯內容</td><td>自備三方向母片；必要時在「廣告系列設定 → 素材最佳化 → 影片」停用強化，或逐支移除不合格自動素材</td><td>中央 80% 安全區、邊緣只放背景、字幕在框內</td><td>上線前逐支審＋月抽檢</td></tr>
+        <tr><td><b>Search term matching</b></td><td>撈到不相干意圖（動漫、競品、現實政治聯想）、品牌詞被稀釋</td><td>品牌納入／排除清單、廣告系列負面關鍵字、廣告群組層級開關、逐月人工核驗 top 轉換查詢</td><td>四層關鍵字矩陣＋負面詞表</td><td>前兩週密集，其後週</td></tr>
+        <tr><td><b>PMax 全版位投放</b></td><td>品牌出現在不合適版位；PMax 把品牌詞功勞領走，報表虛胖</td><td>品牌排除、Search 用精準比對持有品牌詞且<strong>不要受限於預算</strong>、Search Themes 不重複、渠道層級報表、品牌適宜性設定</td><td>品牌詞清單、Landing page 對照</td><td>週＋月增量檢視</td></tr>
+        <tr><td><b>AI Max × PMax 競價</b></td><td>同帳戶互搶同查詢，兩邊用不同語氣講話，成本被推高</td><td>明確分工與預算閘門、監控跨廣告系列重疊與 Search 曝光比重</td><td>統一的文案規範同時套用兩邊</td><td>月</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout warn"><span class="lbl">記住「指引 ≠ 鐵律」</span><p>Google 可能為了成效覆寫你設的顏色或字體，字體／視覺規範也不是每個帳戶都有。<sup class="sup">10,12</sup> 因此<strong>人工審預覽是必要成本，不是可省步驟</strong>：每次上線新素材組，先把系統組好的版位預覽看過一輪再放行。</p></div>
+  </section>
+
+  <!-- ============ 玖 ============ -->
+  <section id="s9">
+    <div class="sec-head"><span class="sec-num">玖</span><h2>90 天執行路線圖</h2><span class="sec-sub">Roadmap</span></div>
+    <p>先上線再優化：Day 30 就要有一個「品牌一致、可追蹤、可被 AI 正確讀取」的可用底座，廣告在 Day 31 才小額進場。完整檢核表另附 CSV。</p>
+
+    <div class="timeline">
+      <div class="phase"><span class="ph">PHASE 0 · DAY 1–10 · 立憲</span><h4>把品牌寫成規矩</h4>
+        <p>名稱階層定案、色彩系統定案、聲音三支柱定案；產出品牌憲法 v1、詞彙表、禁用詞表、Logo 套件、渠道名稱對照表。開啟 Git 版本管理，每次確認提交一版。</p>
+        <p><span class="pill g">決策 A / B / C 已確認 · Phase 0 定稿，可直接施工</span></p>
+      </div>
+      <div class="phase"><span class="ph">PHASE 1 · DAY 11–30 · 地基</span><h4>wiki 成為知識中樞</h4>
+        <p>以 <b>wiki.sengokus.jp</b> 為主戰場：統一首頁定位句與 FAQ、逐頁改造 wiki 條目與文章頁模板（每頁過三問＋CTA＋同類推薦），補關於我們／招募頁；清掉「最真實／最具規模」等違禁詞；加 Article／FAQPage／VideoObject Schema、llms.txt、robots.txt、hreflang；完成統一 sitemap（含文章詳情頁）與跨網域追蹤＋增強轉換＋DDA＋UTM；建立三比例素材母檔庫。</p>
+        <p><strong>產出：</strong>改造後 wiki、文章頁模板、sitemap、素材庫、違禁詞替換紀錄、追蹤驗證報告。</p>
+      </div>
+      <div class="phase"><span class="ph">PHASE 2 · DAY 31–55 · 小額驗證</span><h4>先開規範，再開自動化</h4>
+        <p>填完 Brand／Text／Visual Guidelines、字詞排除、網址排除、負面關鍵字 → 建立品牌詞精準比對 Search 廣告系列 → 選<strong>一個</strong>廣告群組試 AI Max，只開 search term matching → 前兩週密集看搜尋字詞並加負面詞 → 穩定後依序開文案適配、最終網址擴展。同步啟動七渠道內容節奏（先跑兩週，確認語域與版型）。</p>
+        <p><strong>產出：</strong>廣告後台設定截圖存檔、搜尋字詞週報、AI 生成素材審核紀錄。</p>
+      </div>
+      <div class="phase"><span class="ph">PHASE 3 · DAY 56–90 · 放大與沉澱</span><h4>PMax 上線，建立月度稽核</h4>
+        <p>素材齊全後開 PMax（品牌詞排除、完整素材組、渠道報表週檢）；Demand Gen 小額測試；建立再行銷受眾；做第一次「品牌一致性稽核」（七渠道名稱／色碼／CTA／專名抽檢）；跑 PMax 增量實驗，不看最後點擊就下結論；<strong>啟動 wiki 自動發文管線</strong>（API 直發：AI 起草 → G1–G10 品牌閘門 → 編譯 JSON body → 人工簽核 → POST → 內文快照進 Git，詳另附《wiki 自動發文管線與品牌閘門》v2.1）；產出 v2 憲法與下一季內容月曆。</p>
+        <p><strong>產出：</strong>月度儀表板、一致性稽核報告、下季預算建議。</p>
+      </div>
+    </div>
+
+    <div class="callout"><span class="lbl">版本管理（全程）</span><p>品牌憲法、文案規範、素材母檔、官網都進 Git。每階段驗收通過提交一版；想試新配色或新語域先開分支；你說「回退」就回到上一提交，最多損失一步。這也是品牌守護者最實用的保險。</p></div>
+  </section>
+
+  <!-- ============ 拾 ============ -->
+  <section id="s10">
+    <div class="sec-head"><span class="sec-num">拾</span><h2>KPI 與歸因</h2><span class="sec-sub">Measurement</span></div>
+    <p>只盯 CPA 會看不到品牌走鐘。要同時看<strong>一致性領先指標</strong>和<strong>成效落後指標</strong>，並設護欄。</p>
+    <div class="tw"><table>
+      <thead><tr><th style="width:18%">類別</th><th style="width:36%">指標</th><th style="width:26%">為什麼要量</th><th style="width:20%">建議節奏／護欄</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="5"><b>品牌一致性<br>（領先）</b></td><td>七渠道名稱／Logo／主色／CTA 一致率</td><td>最直接的一致性體檢</td><td>月，目標 100%</td></tr>
+        <tr><td>AI 生成素材合規率（通過人工審核比例）</td><td>直接量化「AI 有沒有走鐘」</td><td>週；不符者逐支移除</td></tr>
+        <tr><td>品牌詞自然搜尋量、直接流量佔比</td><td>品牌被記住的程度</td><td>月，趨勢向上</td></tr>
+        <tr><td>UTM 完整率、跨渠道專名一致率</td><td>資料能不能用、文案有沒有混</td><td>月，目標 ≥98%</td></tr>
+        <tr><td>素材複用率（一原子拆成幾渠道）</td><td>內容效率，也間接保證一致</td><td>月，目標 ≥5 渠道／原子</td></tr>
+        <tr><td rowspan="4"><b>成效<br>（落後）</b></td><td>加入／註冊數、每次取得成本 CPA</td><td>主要轉換</td><td>週／月</td></tr>
+        <tr><td>轉換值、ROAS（若有商品／會員）</td><td>價值而非單純量</td><td>月</td></tr>
+        <tr><td>YouTube 觀看時長、小紅書收藏率、進站率</td><td>各渠道的角色是否被達成</td><td>週</td></tr>
+        <tr><td>AI 引用／AI 搜尋提及（GEO）</td><td>官網是否成為 AI 願意引用的來源</td><td>季</td></tr>
+        <tr><td rowspan="3"><b>護欄<br>（不可惡化）</b></td><td>品牌詞 CPA、PMax 品牌詞曝光佔比</td><td>防止 PMax 領走功勞</td><td>週；升高即查重疊</td></tr>
+        <tr><td>無效搜尋字詞比率、非品牌詞轉換佔比</td><td>防止 AI 亂撈意圖</td><td>週；前兩週每日看</td></tr>
+        <tr><td>違規文案件數（禁用詞／簡繁混用／專名錯）</td><td>合規底線</td><td>目標 <b>0</b></td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout warn"><span class="lbl">歸因提醒</span><p>用<strong>資料驅動歸因</strong>而非最後點擊；PMax 與 Search 的效果要用增量實驗（PMax  uplift／vs Standard Shopping 等實驗類型）或 branded impression share 交叉驗證，不要只看廣告後台自我歸功的數字。<sup class="sup">4,13</sup></p></div>
+  </section>
+
+  <!-- ============ 拾壹 ============ -->
+  <section id="s11">
+    <div class="sec-head"><span class="sec-num">拾壹</span><h2>合規與風險</h2><span class="sec-sub">Compliance</span></div>
+    <div class="card-grid g2">
+      <div class="card"><span class="tag"><svg class="ic"><use href="#i-warn"/></svg> 廣告法與平台用語</span><h4>小紅書、微信視頻號尤其要注意</h4><p>簡中平台適用絕對化用語規範。把「最強大名／天下第一／100% 還原／史無前例」改成<strong>可驗證的具體事實</strong>：</p><ul>
+        <li>「收錄 60 餘國城郭與逐旬戰報」</li>
+        <li>「依永祿年間紀年與令制國編寫」</li>
+        <li>「攻城進度、兵力、戰力比皆為站內實際紀錄」</li>
+      </ul><p style="margin-top:8px">同一份替換表直接填進文案規範的字詞排除，讓 AI 生成的廣告文案也不踩線。<sup class="sup">14</sup></p></div>
+      <div class="card"><span class="tag"><svg class="ic"><use href="#i-warn"/></svg> 歷史／戰爭題材</span><h4>保持中性，避免映射</h4><ul>
+        <li>人物評價要有史料依據，不做褒貶式標題。</li>
+        <li>避免任何現實政治、民族情緒、地域對立的表述或聯想。</li>
+        <li>.jp 網域＋跨地區受眾，用詞以中性史料語言為準。</li>
+        <li>若涉史料引用，標明出處；不確定的事不寫成定論。</li>
+      </ul></div>
+      <div class="card"><span class="tag"><svg class="ic"><use href="#i-shield"/></svg> AI 生成內容標示</span><h4>誠實標示</h4><p>Google Ads 以 SynthID 為生成圖片加隱形浮水印、並附開放標準中繼資料。<sup class="sup">6</sup> 自家渠道若使用 AI 生成或強化的圖／影片，依各平台規定標示；自動生成的影片可能出現與落地頁不一致的內容，上線前逐支核對。<sup class="sup">7</sup></p></div>
+      <div class="card"><span class="tag"><svg class="ic"><use href="#i-shield"/></svg> 品牌安全與隱私</span><h4>版位與資料</h4><ul>
+        <li>Demand Gen 開品牌適宜性設定、排除不合適版位；PMax 用渠道報表監控去處。</li>
+        <li>官網有表單／註冊就要有隱私政策與使用者條款。</li>
+        <li>跨日本、港澳台、內地受眾，各自留意適用的資料與廣告規範。</li>
+        <li>逐項確認 HTTPS、安全標頭、表單防刷等基本安全基線。</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- ============ 拾貳 ============ -->
+  <section id="s12">
+    <div class="sec-head"><span class="sec-num">拾貳</span><h2>決策已確認與 sitemap</h2><span class="sec-sub">CONFIRMED</span></div>
+    <div class="callout primary"><span class="lbl">三項決策已於 2026-11-20 確認，Phase 0 定稿</span><p>色彩、聲音、名稱階層、主推據點皆已定案；配色效果圖與 wiki 入口頁／條目頁／文章頁設計稿已另附 HTML 檔。接下來可直接進入 Phase 1 施工，遇到想試的新風格先開 Git 分支。</p></div>
+    <div class="card-grid g3">
+      <div class="card"><span class="tag" style="color:var(--green)">決策 A · 已確認</span><h4>名稱階層</h4><p>母品牌 <b>戰國魂攻城團</b>（對外主名）；<b>戰國魂の野望</b> 為附屬網頁 SLG 遊戲；原意是<strong>立體化整個日本戰國世界觀</strong>。據點：wiki（知識）／sengokus.jp（實況）／攻城團（實地）。</p></div>
+      <div class="card"><span class="tag" style="color:var(--green)">決策 B · 已確認</span><h4>色彩與聲音</h4><p>採用<b>甲案墨朱金</b>（<code>#B32B23</code>／<code>#1C1A17</code>）；聲音三支柱「史官之筆／軍師之謀／同袍之誼」與三層訊息屋照案執行。</p></div>
+      <div class="card"><span class="tag" style="color:var(--green)">決策 C · 已確認</span><h4>主推據點</h4><p>以 <b>wiki.sengokus.jp</b> 頁面為主，<b>文章頁為主打</b>；sengokus.jp 退居實況／轉換支援角色。七渠道角色與優先序照第陸章表。</p></div>
+    </div>
+
+    <h3>wiki 主導覽與頁面清單（sitemap）</h3>
+    <p>依 SOP 第五步：兩行布局、FAQ 放主導覽、導覽只放欄目連結不放 CTA；依第六步：同類型先做一個模板確認再批量。<strong>進入戰國世界</strong>這顆轉換鈕只放首屏與內容板塊。</p>
+    <div class="tw"><table>
+      <thead><tr><th style="width:18%">主導覽</th><th style="width:30%">對應頁面</th><th style="width:26%">頁面類型／關鍵詞層</th><th style="width:26%">必備轉化與信任</th></tr></thead>
+      <tbody>
+        <tr><td><b>首頁</b></td><td><code>/</code>（wiki 入口）</td><td>核心詞；一句話定位＋三層世界觀</td><td>雙 CTA、數據信任區、FAQ 3–5 則</td></tr>
+        <tr><td><b>新手入門</b></td><td><code>/getting-started/</code>（#create #serve #domestic #first-battle）</td><td>業務詞；四步教學</td><td>條目模板：三問＋CTA＋同類推薦</td></tr>
+        <tr><td><b>合戰軍略</b></td><td><code>/battle/</code>（#stages #logistics #siege）</td><td>業務詞；五階段／後勤／攻城</td><td>同上＋規則數字表</td></tr>
+        <tr><td><b>金米經濟</b></td><td><code>/economy/</code></td><td>業務詞</td><td>同上</td></tr>
+        <tr><td><b>天下地圖</b></td><td><code>/realm/</code></td><td>即時數據；VideoObject／ImageObject</td><td>同上＋導回遊戲實況</td></tr>
+        <tr><td><b>城郭圖鑑</b></td><td><code>/castles/</code>＋各城單頁（春日山城、躑躅崎館…）</td><td><b>維度詞</b>；每城一頁含實地探訪路線</td><td>實地照片、路線、加入 CTA</td></tr>
+        <tr><td><b>文章／戰報</b><br><span class="pill r">主打</span></td><td><code>/articles/</code> 列表（10–15 篇分頁）＋文章詳情頁</td><td><b>長尾詞</b>；攻略、考據、旬戰報、實地遊記</td><td>Article Schema、同主題推薦 3–6 篇、CTA</td></tr>
+        <tr><td><b>FAQ</b></td><td><code>/faq/</code></td><td>長尾問答；FAQPage Schema</td><td>「沒找到答案？加入攻城團」</td></tr>
+        <tr><td><b>關於攻城團</b></td><td><code>/about/</code>＋<code>/join/</code></td><td>品牌實體資訊、組織 Schema</td><td>7 千用戶／40 萬瀏覽、實地走訪、招募表單</td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:13px;color:var(--muted)">跨域：<code>sengokus.jp</code> 保留旬戰報編年史與「立即進入戰國世界」，每個事件頁底部導回對應的 wiki 條目，形成 L2 → L1 的內鏈閉環。維持一份統一 sitemap（現況 10 筆，須由自動發文管線追加文章詳情頁），並以網域資源統一管理。</p>
+
+    <h3>階段驗收清單（摘錄，完整版見 CSV）</h3>
+    <h4>Phase 0 · 立憲 <span class="pill g">已定稿</span></h4>
+    <ul class="chk">
+      <li>名稱階層與對外主名定案：戰國魂攻城團（母）／戰國魂の野望（附屬遊戲）</li>
+      <li>色彩甲案墨朱金、字體、Logo 5 組變體定案，配色效果圖與頁面設計稿已產出</li>
+      <li>品牌憲法含三層世界觀、定位句、三支柱、詞彙表、禁用詞表（含「最真實／最具規模」替換）</li>
+      <li>七渠道顯示名稱、頭像、簡介、連結對照表一致；憲法與母檔已提交 Git v2.0</li>
+    </ul>
+    <h4>Phase 1 · 地基</h4>
+    <ul class="chk">
+      <li>任抽 3–5 個 <strong>wiki 條目／文章頁</strong>，皆能獨立回答「做什麼／憑什麼信／怎麼加入」且都有 CTA，無死胡同頁</li>
+      <li>wiki 首頁違禁詞已替換為可驗證事實；全站無絕對化用語、簡繁不混用、無 Emoji 當圖示</li>
+      <li>Article／FAQPage／VideoObject／Organization／BreadcrumbList Schema、llms.txt、robots.txt、hreflang 完成</li>
+      <li>統一 sitemap（含文章詳情頁）與 Search Console 網域資源、GA4 跨網域追蹤、增強轉換、DDA、UTM 驗證通過</li>
+      <li>三比例圖片、三方向影片、中央 80% 安全區、每比例至少一張無疊字乾淨圖皆備齊</li>
+      <li>文章頁列表採可抓取獨立分頁 URL，詳情頁底部有同主題推薦 3–6 篇</li>
+    </ul>
+    <h4>Phase 2 · 驗證</h4>
+    <ul class="chk">
+      <li>Brand／Text／Visual Guidelines、字詞排除、訊息限制、網址排除、負面關鍵字<strong>逐項填完並截圖存檔</strong></li>
+      <li>品牌詞（含 wiki.sengokus.jp）以精準比對獨立持有，PMax 已設品牌排除</li>
+      <li>AI Max 逐項開啟（非一次全開），前兩週有搜尋字詞日／週報與負面詞紀錄</li>
+      <li>每支 AI 生成或強化素材皆有人工審核紀錄；文案未出現違禁詞</li>
+    </ul>
+    <h4>Phase 3 · 放大</h4>
+    <ul class="chk">
+      <li>PMax 渠道層級報表每週檢視，預算未被單一低意圖版位吃掉</li>
+      <li>七渠道一致性抽檢通過（名稱／色碼／CTA／專名／UTM）</li>
+      <li>增量實驗或 branded impression share 交叉驗證完成</li>
+      <li>月度儀表板、違規件數為 0、憲法更新至 v3 並提交 Git</li>
+    </ul>
+  </section>
+
+  <!-- ============ 拾叁 ============ -->
+  <section id="s13">
+    <div class="sec-head"><span class="sec-num">拾叁</span><h2>可複製提示詞包</h2><span class="sec-sub">Prompt Pack</span></div>
+    <p>複製後把 <code>［方括號］</code> 換成你的真實資訊即可。使用時建議點「增強提示詞」並選對應專家技能（文案寫作／網頁設計／SEO 優化），效果會更貼。</p>
+
+    <div class="prompt"><span class="pl">01 · 品牌憲法（文案寫作專家）</span><pre>我們是［戰國魂攻城團］，官網 sengokus.jp，主力是［日本戰國攻城模擬／戰報編年史］，
+受眾是［繁中圈歷史與策略遊戲愛好者］。幫我寫一份《品牌憲法 v1》，包含：
+1. 名稱階層（母品牌／世界觀名／網域）與對外主名建議
+2. 一句話定位、價值主張、三條訊息支柱，各給 3 個示範句
+3. 品牌聲音三支柱（史官之筆／軍師之謀／同袍之誼）與各渠道語域比重表
+4. 專有名詞統一表（年號、令制國、城名、武將、數字格式），附繁簡對照
+5. 禁用詞表（絕對化用語、現代行銷腔、簡繁混用、政治映射）
+6. 統一的 CTA 句子與版權／免責文字
+語氣要克制、有史料感，全篇繁體中文，不使用 Emoji 當圖示。</pre><span class="copy-hint">這份產出會被拆成 Google Ads 的「文案規範」，請保持可結構化。</span></div>
+
+    <div class="prompt"><span class="pl">02 · wiki 改造成知識中樞（網頁設計＋SEO 專家）</span><pre>幫我改造 wiki.sengokus.jp（主推據點，sengokus.jp 為遊戲實況），目標是讓 wiki 成為品牌與 AI 的知識中樞。要求：
+1. 頂部兩行布局：第一行資訊欄（LOGO＋品牌名＋一句話定位），第二行主導覽單獨通欄；
+   兩行都不放轉化按鈕，CTA 只放首屏與內容板塊
+2. 首屏 3 秒內講清「你是誰／在做什麼／怎麼加入」，放兩個按鈕：［查看最新戰報］［加入攻城團］
+3. 每個內頁都要能獨立回答「做什麼／憑什麼信／怎麼加入」，且都有明確 CTA，不准有死胡同頁
+4. 把 wiki 條目（/getting-started/、/battle/、/economy/、/realm/）與文章頁改成可抓取的分頁獨立 URL，每頁配主圖、倒金字塔首段、結構化數字，並在底部放同主題推薦 3-6 篇
+5. 補 FAQ、關於攻城團（含 7 千用戶／月 40 萬瀏覽、實地走訪）、城郭圖鑑、招募頁、聯絡頁；把首頁「最真實／最具規模」改成可驗證事實
+6. 加 Article／FAQPage／VideoObject／Organization／BreadcrumbList Schema，
+   根目錄生成 llms.txt 與 llms-full.txt，robots.txt 放行主流 AI 爬蟲，補 hreflang
+7. 全站禁用 Emoji 當圖示，改用統一 SVG 圖示庫
+8. 維持一份統一 sitemap（發文時自動追加文章詳情頁）、GA4 設跨網域追蹤、補 hreflang
+先做首頁與一個 wiki 條目模板給我確認，確認後再批量做其他頁面。</pre></div>
+
+    <div class="prompt"><span class="pl">03 · 文案規範（直接貼進 Google Ads）</span><pre>把下面的品牌規則改寫成一組「文案規範 / Text Guidelines」設定，
+包含字詞排除清單與最多 40 條、每條 300 字內的訊息限制指令，
+用於約束 AI Max 文案適配與 PMax 自動生成文案：
+
+［貼上品牌憲法的聲音三支柱、專名統一表、禁用詞表、CTA 句子］
+
+要求：明確要求繁體中文、史官式第三人稱、以紀年開頭、不得改寫武將與城郭專名、
+不得使用絕對化用語與現代行銷腔、不得對真實歷史人物做促銷表述、
+不得出現任何現實政治或地域對立聯想。每條指令要具體可判斷，不要寫「保持品牌調性」這種空話。</pre></div>
+
+    <div class="prompt"><span class="pl">04 · 素材母檔與視覺規範</span><pre>依［品牌色票 Hex、字體、Logo 套件］，幫我規劃一份素材母檔規格表與拍板清單：
+1. 圖片 1:1 / 1.91:1 / 9:16 與影片 16:9 / 1:1 / 9:16 的建議與最低尺寸
+2. 標出中央 80% 安全區，列出哪些元素（Logo、字幕、免責、CTA）必須在框內
+3. 每個比例至少一張無疊字乾淨底圖，給出構圖指引
+4. 為 PMax「視覺規範」挑 3 張參考圖的方向，並寫 3 條 300 字內的規則
+   （應有風格／應出現內容／應避免內容）
+5. 列出自動裁切（video auto flipping）與圖片放大（upscaling）的逐支審核檢核點
+全篇繁體中文，禁用 Emoji。</pre></div>
+
+    <div class="prompt"><span class="pl">05 · 一源多用與月度稽核</span><pre>把［這則旬戰報原文］拆成七個渠道版本：官網長文、YouTube 長片腳本、
+Shorts/Reels/視頻號 9:16 短版、小紅書圖文筆記、IG 輪播、FB 貼文、Threads 短串。
+規則：核心事實、專名、年號、CTA、UTM 完全一致；只有語域與版型可調；
+簡中渠道走對照表轉換但專名不改寫；全部禁用詞照樣適用。
+另外幫我產生一份「月度品牌一致性稽核表」，逐一核對七渠道的名稱、Logo、
+主色、CTA、專名、UTM，以及 AI 生成素材的合規率與違規件數。</pre></div>
+  </section>
+
+  <!-- ============ 附 ============ -->
+  <section id="s14">
+    <div class="sec-head"><span class="sec-num">附</span><h2>術語對照與資料來源</h2><span class="sec-sub">Glossary &amp; Sources</span></div>
+    <h3>筆記 ↔ 官方名稱</h3>
+    <div class="tw"><table>
+      <thead><tr><th>你聽到的</th><th>Google 官方／繁中慣用</th><th>簡中</th></tr></thead>
+      <tbody>
+        <tr><td>Performance Max</td><td>最高成效廣告系列</td><td>效果最大化广告系列</td></tr>
+        <tr><td>Power Pair / Power Pack</td><td>雙引擎組合／三件頭（PMax＋AI Max＋Demand Gen）</td><td>强力组合／强力套装</td></tr>
+        <tr><td>Image upscaling</td><td>圖像升級強化功能</td><td>图片放大增强</td></tr>
+        <tr><td>Video auto flipping</td><td>影片強化（自動調整方向／縮短／自動生成）</td><td>视频增强（自动翻转）</td></tr>
+        <tr><td>AI Max</td><td>AI Max 搜尋廣告活動功能套件</td><td>AI Max 搜索广告系列</td></tr>
+        <tr><td>Search term matching</td><td>搜尋字詞比對</td><td>搜索字词匹配</td></tr>
+        <tr><td>Text customisation</td><td>文案適配（舊稱：自動建立的素材資源）</td><td>文案适配（自动创建的素材资源）</td></tr>
+        <tr><td>Final URL expansion</td><td>最終到達網址擴展</td><td>最终到达网址扩展</td></tr>
+        <tr><td>Text guidelines</td><td>文案規範（字詞排除＋訊息限制）</td><td>文案指南</td></tr>
+        <tr><td>Brand / Visual guidelines</td><td>品牌規範／視覺規範</td><td>品牌指南／视觉指南</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>資料來源</h3>
+    <ol class="src">
+      <li>Google Ads API — <a href="https://developers.google.com/google-ads/api/docs/campaigns/ai-max-for-search-campaigns/getting-started?hl=zh-tw" target="_blank">開始使用 AI Max 搜尋廣告活動</a>（功能定義、依賴關係、預設狀態）</li>
+      <li>Google Ads 說明 — <a href="https://support.google.com/google-ads/answer/15909989?hl=zh-Hant" target="_blank">設定 AI Max 搜尋廣告活動</a>（文案規範、網址排除、智慧出價前提）</li>
+      <li>Summit — <a href="https://www.summit.co.uk/" target="_blank">From the "Power Pair" to the "Power Pack"</a>（2025 GML 三件頭、Demand Gen、測試建議）</li>
+      <li>RiseUp — <a href="https://riseup.agency/insights/mastering-google-ads-in-2026-how-to-turn-automation-into-competitive-advantage/" target="_blank">Mastering Google Ads in 2026</a>（Power Pack、透明度、品牌安全）</li>
+      <li>Google Ads 說明 — <a href="https://support.google.com/google-ads/answer/12508575?hl=zh-HK" target="_blank">關於圖像升級強化功能</a>（最低尺寸、適用範圍）</li>
+      <li>Google for Business — <a href="https://business.google.com/ca-en/accelerate/resources/articles/answering-your-top-questions-about-performance-max" target="_blank">Answering Your Top Questions About Performance Max</a>（影片 +12%、三方向 +20%、SynthID）</li>
+      <li>TechWyse — <a href="https://www.techwyse.com/news/platform-updates/google-performance-max-generative-ai-video-aspect-ratio" target="_blank">PMax Generative AI Video Aspect Ratio</a>（自動重構圖風險、停用方式）</li>
+      <li>Google／Search Engine Land 轉述 — <a href="https://www.stellarsearch.co.uk/insight/power-pair-ai-max-future-proofing-search-marketing-with-googles-latest-innovations" target="_blank">Power Pair + AI Max</a>（+14% 非零售基準、智慧出價前提、+35%／+27% 數據）</li>
+      <li>Marketers Index — <a href="https://marketersindex.com/navigating-brand-identity-in-the-age-of-ai-google-ads-introduces-enhanced-brand-guideline-controls/" target="_blank">Enhanced Brand Guideline Controls</a>（字詞排除、約 40 條 × 300 字訊息限制）</li>
+      <li>PPC Rebels — <a href="https://ppcrebels.com/en/brand-guidelines-pmax-google-ads-2026/" target="_blank">Brand Guidelines in Google Ads 2026</a>（商家名稱／Logo／色碼／字體限制、指引非鐵律）</li>
+      <li>WordStream — <a href="https://www.wordstream.com/blog/google-ads-brand-guidelines" target="_blank">How to Use Google Ads Brand Guidelines</a>（設定位置、25 字元、5 組 Logo）</li>
+      <li>Hellyeah / PPC News Feed — <a href="https://www.hellyeahai.com/blog/performance-max-visual-guidelines" target="_blank">Performance Max Visual Guidelines</a>（2026-11 新增 3 張參考圖＋300 字規則）</li>
+      <li>Codeble — <a href="https://www.codeble.com.au/blog/performance-max-vs-search-campaigns" target="_blank">PMax vs Search Campaigns 2026</a>（91.45% 重疊、品牌詞自我歸功、服務型預算反轉）</li>
+      <li>Store Growers — <a href="https://www.storegrowers.com/" target="_blank">Performance Max 2026 Guide</a>（渠道報表、Power Pack、Search Themes 50 組）</li>
+      <li>本方案方法論底稿：營銷型網站建設 SOP（四層關鍵字矩陣、GEO 11 項、廣告法違禁詞表、每頁三問、10 項安全基線、13 步驗收清單）</li>
+      <li>主推據點現況：<a href="https://wiki.sengokus.jp" target="_blank">wiki.sengokus.jp／戰國魂の野望 攻略百科</a>（2026-11-20 讀取首頁：三層世界觀、7 千用戶／40 萬瀏覽、路徑與 CTA、違禁詞）</li>
+      <li>官網現況：<a href="https://sengokus.jp" target="_blank">sengokus.jp</a>（2026-11-20 讀取首頁）</li>
+      <li>技術棧複勘：2026-11-20 讀取 HTTP 標頭、原始 HTML、<code>/articles/</code>、robots.txt 與 sitemap；據此校正本文件技術棧與 sitemap 兩處判斷（Next.js＋Vercel ISR、統一 sitemap 共 10 筆）；同日由使用者補提供 WorkBuddy 設定，確認另有需授權的發文 API，詳另附自動發文管線設計書 v2.0 第壹、貳章</li>
+    </ol>
+    <div class="callout"><span class="lbl">關於數據的誠實說明</span><p>文中的 +14%、+12%、+20%、+27%、+35% 等皆為 Google 官方內部資料或業者公開實測的<strong>平均基準</strong>，不是對你的成效保證；部分基準明確排除零售帳戶或依產業而異。功能開放進度也因帳戶而異，請以你後台實際可見的設定為準。</p></div>
+  </section>
+
+  </main>
+</div>
+
+<footer>
+  <b>戰國魂攻城團｜品牌一致性推廣策略與整合營銷計劃 v2.0</b><br>
+  2026-11-20 · 品牌守護者 · 三項決策已確認，Phase 0 定稿；配色與頁面設計稿另附<br>
+  本文件為 v2.0 定稿，實際投放前請以 Google Ads 後台可見設定與各地適用法規為準。
+</footer>
+
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var secs  = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 140, idx = 0;
+    secs.forEach(function(s,i){ if(s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a,i){ a.classList.toggle('on', i===idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
