@@ -28,3 +28,5 @@ Thumbs.db
 # ===== 生成中间产物（不入库）=====
 generated-images/
 covers/gen/*.png
+pilgrimage-articles/ushiwa-package.zip
+pilgrimage-articles/ushiwa-package/covers/
