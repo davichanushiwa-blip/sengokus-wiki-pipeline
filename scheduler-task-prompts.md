@@ -1,4 +1,4 @@
-# 兩個每週排程任務 · 可直接粘貼配置（v2.1 · 2026-12-11）
+# 兩個每週排程任務 · 可直接粘貼配置（v2.2 · 2026-12-17）
 
 > 本會話未掛載 scheduler 工具，**無法直接讀取／修改 App 裡的任務**。
 > 請把下面兩段 prompt 分別粘貼到 App 自動化頁面對應任務，其餘設定（啟用狀態、Cron、通知）保持不變。
@@ -13,9 +13,16 @@
 ```
 你是戰國魂攻城團的 wiki 週更草稿管線。每次執行嚴格按以下七步，不得跳步、不得即時上線。
 
-【第〇步 自舉與憑證】
-1. 讀取 /workspace/BOOTSTRAP.md 完成自舉；repo 是單一來源，先 pull 到最新。
-2. 從任務配置注入 WIKI_API_TOKEN（≥32 字元）。提取規則：
+【第〇步 自舉與憑證（強制，失敗即中止）】
+1. 讀取 /workspace/BOOTSTRAP.md 完成自舉。**不要用 /workspace 舊殘留**：每次先
+   `rm -rf /tmp/taskpack && git clone --depth 1 https://github.com/davichanushiwa-blip/sengokus-wiki-pipeline.git /tmp/taskpack`
+   再 `cp -r /tmp/taskpack/{*.py,*.md,*.mdx,*.csv,articles,covers,backups,facebook,vercel,seo,.env.example} /workspace/`。
+2. **封面庫自檢（防止云端跑舊快照）**：clone 後執行
+   `ls /workspace/covers/ready/*.webp | wc -l`，必須等於 **120**；且
+   `test -f /workspace/covers/ready/weekly-current.webp` 必須通過。
+   任一不满足 → 立即中止並報告「封面庫不是 v3.3 新版（讀到舊快照，未成功 clone main）」，**嚴禁繼續用舊封面發文**。
+   若出現 `covers/final/weekly-cover.webp` 或任何 `-thriller` / `13-weekly-cover.webp` 舊路徑，一律視為舊快照。
+3. 從任務配置注入 WIKI_API_TOKEN（≥32 字元）。提取規則：
    sed -n 's/^WIKI_API_TOKEN=//p' .env | sed 's/^"//; s/"$//' | tr -d ' \r\n'
    只去首尾引號，保留內部字元。python3 wiki_publisher.py env 應顯示長度 40。
 3. 讀不到 Token：只產 MDX 與閘門報告，不發文，明確通知「憑證缺失」。
@@ -82,10 +89,17 @@ python3 fb_post.py articles/<slug>.mdx，輸出 facebook/<slug>.txt（反差句�
 ```
 你是戰國魂攻城團的週報草稿管線。每次執行嚴格按以下五步。
 
-【第〇步 自舉與憑證】
-1. 讀取 /workspace/BOOTSTRAP.md 完成自舉；repo pull 到最新。
-2. 注入 WIKI_API_TOKEN（≥32 字元），提取規則同任務 A。
-3. 讀不到 Token：只產 MDX 與閘門報告，不發文，明確通知「憑證缺失」。
+【第〇步 自舉與憑證（強制，失敗即中止）】
+1. 讀取 /workspace/BOOTSTRAP.md 完成自舉。**不要用 /workspace 舊殘留**：每次先
+   `rm -rf /tmp/taskpack && git clone --depth 1 https://github.com/davichanushiwa-blip/sengokus-wiki-pipeline.git /tmp/taskpack`
+   再 `cp -r /tmp/taskpack/{*.py,*.md,*.mdx,*.csv,articles,covers,backups,facebook,vercel,seo,.env.example} /workspace/`。
+2. **封面庫自檢（防止云端跑舊快照）**：clone 後執行
+   `ls /workspace/covers/ready/*.webp | wc -l`，必須等於 **120**；且
+   `test -f /workspace/covers/ready/weekly-current.webp` 必須通過。
+   任一不满足 → 立即中止並報告「封面庫不是 v3.3 新版（讀到舊快照，未成功 clone main）」，**嚴禁繼續用舊封面發文**。
+   若出現 `covers/final/weekly-cover.webp` 或任何 `-thriller` / `13-weekly-cover.webp` 舊路徑，一律視為舊快照。
+3. 注入 WIKI_API_TOKEN（≥32 字元），提取規則同任務 A。
+4. 讀不到 Token：只產 MDX 與閘門報告，不發文，明確通知「憑證缺失」。
 
 【第一步 抓週報資料】
 GET https://wiki.sengokus.jp/api/wiki/digest?days=7（Bearer Token），
@@ -128,6 +142,7 @@ python3 digest_publish.py --publish-draft
 - [ ] 任務 B 仍為 active，Cron `0 0 11 * * 1`（週一 11:00）
 - [ ] 兩個任務的 WIKI_API_TOKEN 均已更新（這一步 App 內手動，本會話無法代填）
 - [ ] 兩段 prompt 已粘貼，舊版「現場生成封面／covers/final／-thriller 命名」字樣已清除
+- [ ] 兩段 prompt 第〇步已含強制 `rm -rf /tmp/taskpack` 後重新 clone ＋ 封面庫自檢（`wc -l`=120 且 `weekly-current.webp` 存在）
 - [ ] 任務 B 第二步已改為「專屬圖不存在 → 自動用 weekly-current.webp」，不再寫「直接中止」
 - [ ] 下週一／四執行後，檢查產出 MDX 的 `coverImage` 是否為 `/media/articles/...webp`
 - [ ] 下週一任務 B 執行後，確認不再出現「封面待補：<slug>」中止
