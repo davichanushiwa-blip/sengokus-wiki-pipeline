@@ -30,3 +30,6 @@ generated-images/
 covers/gen/*.png
 pilgrimage-articles/ushiwa-package.zip
 pilgrimage-articles/ushiwa-package/covers/
+
+# FB 专用封面产物（由 scripts/make_fb_covers.py 从 covers/ready 重建，不入库避免大文件）
+fb-covers/

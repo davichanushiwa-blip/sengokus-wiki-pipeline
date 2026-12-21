@@ -22,10 +22,15 @@
    `test -f /workspace/covers/ready/weekly-current.webp` 必須通過。
    任一不满足 → 立即中止並報告「封面庫不是 v3.3 新版（讀到舊快照，未成功 clone main）」，**嚴禁繼續用舊封面發文**。
    若出現 `covers/final/weekly-cover.webp` 或任何 `-thriller` / `13-weekly-cover.webp` 舊路徑，一律視為舊快照。
-3. 從任務配置注入 WIKI_API_TOKEN（≥32 字元）。提取規則：
-   sed -n 's/^WIKI_API_TOKEN=//p' .env | sed 's/^"//; s/"$//' | tr -d ' \r\n'
-   只去首尾引號，保留內部字元。python3 wiki_publisher.py env 應顯示長度 40。
-3. 讀不到 Token：只產 MDX 與閘門報告，不發文，明確通知「憑證缺失」。
+3. WIKI_API_TOKEN 由 **App 任務環境變數直接注入**（wiki_publisher.py 只讀 os.environ，不接受命令列參數）。
+   **有效 token 是 64 字元**（前綴 73、後綴 8e）。
+   ⚠ **不要從 clone 下來的 `.env` 檔用 sed 提取**：repo 公開、不含真實 .env（只有空值 .env.example），
+   雲端 /workspace/.env 若存在即為舊快照殘留（舊值 12／20／40 字元，全已失效）——這正是讀到 40 字元的根因。
+4. **Token 硬校驗（失敗即中止）**：執行 `python3 wiki_publisher.py env`（直接讀環境變數），輸出必須是
+   「已讀到（長度 64）」。若顯示「未設定」或「長度 40」或任何非 64 長度，
+   立即中止並報告「WIKI_API_TOKEN 無效或為舊值（應由 App 任務環境變數注入 64 字元有效值），請在 App 任務配置重新注入」，
+   **嚴禁用舊 token 發文**（必被 401 拒絕）。
+5. 讀不到 Token：只產 MDX 與閘門報告，不發文，明確通知「憑證缺失」。
 
 【第一步 取題（兩表合併競爭）】
 合併讀取 /workspace/content-queue.csv 與 /workspace/castle-pilgrimage-queue.csv，
@@ -98,7 +103,8 @@ python3 fb_post.py articles/<slug>.mdx，輸出 facebook/<slug>.txt（反差句�
    `test -f /workspace/covers/ready/weekly-current.webp` 必須通過。
    任一不满足 → 立即中止並報告「封面庫不是 v3.3 新版（讀到舊快照，未成功 clone main）」，**嚴禁繼續用舊封面發文**。
    若出現 `covers/final/weekly-cover.webp` 或任何 `-thriller` / `13-weekly-cover.webp` 舊路徑，一律視為舊快照。
-3. 注入 WIKI_API_TOKEN（≥32 字元），提取規則同任務 A。
+3. 注入 WIKI_API_TOKEN（有效值 64 字元），提取規則與 64 字元硬校驗同任務 A 第〇步：
+   `python3 wiki_publisher.py env` 必須顯示「已讀到（長度 64）」，顯示 40 或其他長度一律中止報「讀到舊 token」。
 4. 讀不到 Token：只產 MDX 與閘門報告，不發文，明確通知「憑證缺失」。
 
 【第一步 抓週報資料】

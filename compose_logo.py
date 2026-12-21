@@ -37,7 +37,7 @@ def build_logo(target_w):
     h=round(im.height*target_w/im.width)
     return im.resize((target_w,h),Image.LANCZOS)
 
-def compose(cover_path, out_path=None):
+def compose(cover_path, out_path=None, erase=None):
     cover=Image.open(cover_path).convert('RGB')
     W,H=cover.size
     arr=np.array(cover)
@@ -47,6 +47,10 @@ def compose(cover_path, out_path=None):
     # 故抹除區拉到 x 0.345／y 0.108；logo 尺寸仍固定 0.110 寬、位置 (0.020,0.018)，
     # 與既有封面像素級一致。主標自 y≈0.16 起，不受影響。
     ex0,ey0,ex1,ey1 = 0.018,0.004,0.345,0.108
+    # 單張封面若 AI 把舊 logo 畫得更高／更寬（例如三人版 route-chugoku），
+    # 可用 erase=(x0,y0,x1,y1) 覆蓋抹除區，不必改全域預設、不影響其他封面。
+    if erase:
+        ex0,ey0,ex1,ey1 = erase
     x0,y0 = int(W*0.020),int(H*0.018)
     tw = int(W*0.110)
 
@@ -66,11 +70,14 @@ def compose(cover_path, out_path=None):
     out=out_path or cover_path
     # 若原地覆蓋 webp，先存臨時 png 再轉
     result.save(out,'WEBP',quality=92,method=6)
-    print(f'合成完成: {out} ({W}x{H}), logo {logo.size} @ ({lx},{ly})')
+    print(f'合成完成: {out} ({W}x{H}), logo {logo.size} @ ({lx},{ly}), erase=({ex0},{ey0},{ex1},{ey1})')
 
 if __name__=='__main__':
     if len(sys.argv)<2:
         print(__doc__); sys.exit(1)
     src=sys.argv[1]
     out=sys.argv[sys.argv.index('--out')+1] if '--out' in sys.argv else None
-    compose(src,out)
+    erase=None
+    if '--erase' in sys.argv:
+        erase=tuple(float(x) for x in sys.argv[sys.argv.index('--erase')+1].split(','))
+    compose(src,out,erase)

@@ -155,7 +155,8 @@
 | 巡禮篇「三種解讀」寫成同一立場 | 起草時只找到一種史料 | 退回重寫：補軍記物說法＋學界質疑，或改寫成「目前只有一種記載」並在標題降低承諾 |
 | 該城查不到可靠兵力 | 小城史料少 | 不硬寫數字，改用距離、標高、正面寬度等現場可驗證的數據撐首段 |
 | 公開頁 404 但 API 顯示 published | MDX 的 `publishedAt` 填了未來時間（誤用隊列排期日）——公開頁只渲染 `publishedAt ≤ 現在` 的文章 | `publishedAt` 一律填執行當下時間（`date -Iseconds` 去掉時區秒後＋08:00）；排期日只進隊列表，不進 frontmatter |
-| Token 401 但指紋與 Vercel 一致 | 從 env.txt 提取時用 `tr -d '"'` 誤刪了 Token 內部的合法 `"` 字元 | 提取規則：`sed -n 's/^WIKI_API_TOKEN=//p' | sed 's/^"//; s/"$//' | tr -d ' \r\n'`——只去首尾引號，保留內部字元；`python3 wiki_publisher.py env` 應顯示長度 40 |
+| Token 401 但指紋與 Vercel 一致 | 讀到舊 token（舊 env.txt 是 12／20／40 字元，皆已失效）；或提取時用 `tr -d '"'` 誤刪了合法 `"` 字元 | 提取規則：`sed -n 's/^WIKI_API_TOKEN=//p' | sed 's/^"//; s/"$//' | tr -d ' \r\n'`——只去首尾引號，保留內部字元；**有效 token 是 64 字元**（前綴 73、後綴 8e），`python3 wiki_publisher.py env` 必須顯示長度 64，顯示 40 即為舊值須在 App 任務配置重新注入 |
+| 封面圖沒更新（FB/後台仍是舊圖） | 雲端任務跑舊沙箱快照，讀到 `covers/final/weekly-cover.webp` 舊路徑，沒重新 clone main | 第〇步強制 `rm -rf /tmp/taskpack` 重新 clone + 封面庫自檢（120 張、含 `weekly-current.webp`）；自檢不過即中止，嚴禁續用舊封面 |
 
 ---
 
